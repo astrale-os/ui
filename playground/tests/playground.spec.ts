@@ -1653,12 +1653,12 @@ test('theme editing, mode, history, saving, import, and export remain live', asy
       getComputedStyle(element).getPropertyValue('--ui-sidebar-ring').trim(),
     )
   await expect.poll(primaryValue).toBe('oklch(0.43 0.17 262)')
-  await expect.poll(ringValue).toBe('oklch(0.55 0.16 262)')
+  await expect.poll(ringValue).toBe('oklch(0.66 0.16 48)')
 
   await page.getByRole('button', { name: 'Dark', exact: true }).click()
   await expect(root).toHaveClass(/dark/u)
-  await expect.poll(primaryValue).toBe('oklch(0.76 0.115 262)')
-  await expect.poll(ringValue).toBe('oklch(0.7 0.13 262)')
+  await expect.poll(primaryValue).toBe('oklch(0.76 0.12 256)')
+  await expect.poll(ringValue).toBe('oklch(0.72 0.14 50)')
   await expect(root).toHaveAttribute('data-ui-theme', 'spatial')
   const paletteDarkPrimary = page
     .getByRole('combobox', { name: 'Theme' })
@@ -1674,10 +1674,10 @@ test('theme editing, mode, history, saving, import, and export remain live', asy
         ),
     )
     .toEqual([
-      'oklch(0.952 0.003 258)',
+      'oklch(0.975 0.003 258)',
       'oklch(0.43 0.17 262)',
-      'oklch(0.19 0.006 258)',
-      'oklch(0.76 0.115 262)',
+      'oklch(0.155 0.018 256)',
+      'oklch(0.76 0.12 256)',
     ])
   await page.getByRole('tab', { name: 'Colors' }).click()
   const primaryToken = page.getByLabel('Primary', { exact: true })
@@ -1693,14 +1693,14 @@ test('theme editing, mode, history, saving, import, and export remain live', asy
     colorAreaBox!.y + colorAreaBox!.height * 0.65,
     { steps: 12 },
   )
-  await expect.poll(primaryValue).not.toBe('oklch(0.76 0.115 262)')
+  await expect.poll(primaryValue).not.toBe('oklch(0.76 0.12 256)')
   await expect(studio.getByRole('button', { name: 'Undo' })).toBeDisabled()
   await page.mouse.up()
   await expect(primaryToken).toHaveValue(/^#/u)
-  await expect.poll(primaryValue).not.toBe('oklch(0.76 0.115 262)')
+  await expect.poll(primaryValue).not.toBe('oklch(0.76 0.12 256)')
   await page.keyboard.press('Escape')
   await studio.getByRole('button', { name: 'Undo' }).click()
-  await expect(primaryToken).toHaveValue('oklch(0.76 0.115 262)')
+  await expect(primaryToken).toHaveValue('oklch(0.76 0.12 256)')
   await primaryToken.fill('oklch(0.62 0.2 145)')
   await primaryToken.blur()
   await expect.poll(primaryValue).toBe('oklch(0.62 0.2 145)')
@@ -1717,8 +1717,8 @@ test('theme editing, mode, history, saving, import, and export remain live', asy
     .toBe('oklch(0.62 0.2 145)')
 
   await studio.getByRole('button', { name: 'Undo' }).click()
-  await expect(primaryToken).toHaveValue('oklch(0.76 0.115 262)')
-  await expect.poll(primaryValue).toBe('oklch(0.76 0.115 262)')
+  await expect(primaryToken).toHaveValue('oklch(0.76 0.12 256)')
+  await expect.poll(primaryValue).toBe('oklch(0.76 0.12 256)')
   await studio.getByRole('button', { name: 'Redo' }).click()
   await expect(page.getByLabel('Primary', { exact: true })).toHaveValue('oklch(0.62 0.2 145)')
   await expect.poll(primaryValue).toBe('oklch(0.62 0.2 145)')
@@ -2010,7 +2010,7 @@ test('theme editing, mode, history, saving, import, and export remain live', asy
 
   await page.getByRole('combobox', { name: 'Theme' }).click()
   await page.getByRole('option', { name: 'Spatial', exact: true }).click()
-  await expect.poll(primaryValue).toBe('oklch(0.76 0.115 262)')
+  await expect.poll(primaryValue).toBe('oklch(0.76 0.12 256)')
   const importInput = page.getByLabel('Import theme document')
   await importInput.setInputFiles({
     name: 'spatial.astrale-theme.json',
