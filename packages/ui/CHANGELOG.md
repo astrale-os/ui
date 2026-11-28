@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-beta.54](https://github.com/astrale-os/ui/compare/v1.0.0-beta.53...v1.0.0-beta.54) (2026-11-28)
+
+
+### Features
+
+* **ui:** lighten Spatial and give it a golden selection and an orange focus ring ([#265](https://github.com/astrale-os/ui/issues/265)) ([256320f](https://github.com/astrale-os/ui/commit/256320f2b655e721d0c79c1057db54f31ee3bccb))
+
 ## [1.0.0-beta.53](https://github.com/astrale-os/ui/compare/v1.0.0-beta.52...v1.0.0-beta.53) (2026-11-24)
 
 
