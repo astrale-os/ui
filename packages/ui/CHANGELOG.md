@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.0-beta.55](https://github.com/astrale-os/ui/compare/v1.0.0-beta.54...v1.0.0-beta.55) (2026-12-04)
+
+
+### Features
+
+* **ui:** give Astrale its orange logo, with files for light, dark and one color ([#267](https://github.com/astrale-os/ui/issues/267)) ([fe0ecd5](https://github.com/astrale-os/ui/commit/fe0ecd5400ffa31cff9ae831a7c7d17dcbc71c8b))
+
+
+### Bug Fixes
+
+* **deps:** patch the cross-spawn advisories ([#268](https://github.com/astrale-os/ui/issues/268)) ([d34dfd5](https://github.com/astrale-os/ui/commit/d34dfd5257d64fe17ef326039fcbe622166a1db8))
+
 ## [1.0.0-beta.54](https://github.com/astrale-os/ui/compare/v1.0.0-beta.53...v1.0.0-beta.54) (2026-11-28)
 
 
