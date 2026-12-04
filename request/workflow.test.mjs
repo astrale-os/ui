@@ -501,20 +501,21 @@ test('holds the required merge-ready status pending until the exact revision is 
 
   // Non-release pull requests get the status at once; release pull requests only from qualification.
   const status = parsedMergeReadyStatusWorkflow.jobs.status
-  assert.deepEqual(parsedMergeReadyStatusWorkflow.on.pull_request_target.types, [
-    'opened',
-    'synchronize',
-    'reopened',
-  ])
+  // GitHub blocks `pull_request_target` on public repositories, so it follows each CI request.
+  assert.deepEqual(parsedMergeReadyStatusWorkflow.on, {
+    workflow_run: { workflows: [parsedCiWorkflow.name], types: ['requested'] },
+  })
+  assert.deepEqual(parsedCiWorkflow.on.pull_request, { branches: ['main'] })
   assert.equal(
     status.if,
-    "${{ !startsWith(github.event.pull_request.head.ref, 'release-please--branches--main') }}",
+    "${{ github.event.workflow_run.event == 'pull_request' && !startsWith(github.event.workflow_run.head_branch, 'release-please--branches--main') }}",
   )
+  assert.equal(status.steps[0].env.INPUT_REVISION, '${{ github.event.workflow_run.head_sha }}')
   assert.deepEqual(status.permissions, { statuses: 'write' })
   assert.equal(
     status.steps.some((step) => step.uses),
     false,
-    'the pull_request_target job must not check out or run pull request code',
+    'the workflow_run job must not check out or run pull request code',
   )
   assert.match(status.steps[0].run, /-f state=success/u)
   assert.match(status.steps[0].run, context)
