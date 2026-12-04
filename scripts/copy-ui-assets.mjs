@@ -15,10 +15,13 @@ for (const preset of ['astrale', 'compact', 'expressive']) {
 // Presets reference their webfonts as `../fonts/…`, which resolves the same from `src/theme/presets/`
 // and from `dist/presets/`.
 await cp(new URL('src/theme/fonts/', root), new URL('fonts/', dist), { recursive: true })
-// The brand icon set (`pnpm brand:build`), without its manifest, which only `brand:check` reads.
+// The brand icon set (`pnpm brand:build`), without its manifest, which only `brand:check` reads, nor the
+// macOS icon of the night tile: its gradient weighs 260 kB, half the size limit of the package. An
+// application that needs it takes it from brand.astrale.ai or from this repository.
+const unpublished = ['manifest.json', 'tile-night/icon.icns', 'tile-night/icon.png']
 await cp(new URL('src/brand/icons/', root), new URL('brand/icons/', dist), {
   recursive: true,
-  filter: (source) => !source.endsWith('manifest.json'),
+  filter: (source) => !unpublished.some((file) => source.endsWith(file)),
 })
 
 // `source.css` is published with what it imports next to it: the animation vocabulary the

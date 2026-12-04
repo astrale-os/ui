@@ -11,7 +11,7 @@ import { ICNS_TYPES, icns, ico, png } from './raster.mjs'
  *   draws the icon on its own surface and picks it by theme (MCP `icons[].theme`): blue on light
  *   surfaces, white on dark ones.
  * - `symbol-gradient/`: the symbol in its gradient, transparent, for light and dark surfaces alike:
- *   the favicon of astrale.ai.
+ *   the favicon of astrale.ai and of the Astrale applications.
  * - `tile-night/`: the symbol in its gradient on the navy of the dark site, for a system that gives
  *   every icon a tile.
  */
@@ -38,7 +38,7 @@ const symbols = [
 const tiles = [
   { folder: 'tile-blue', color: 'white', background: 'blue', macos: true },
   { folder: 'tile-black', color: 'white', background: 'black', macos: false },
-  { folder: 'tile-night', color: 'dark', background: 'night', macos: false },
+  { folder: 'tile-night', color: 'dark', background: 'night', macos: true },
 ]
 
 /** The folders of the logo until December 2026, which brand.astrale.ai still serves under `/v1/`. */
@@ -104,6 +104,13 @@ export function iconSet({ legacy = false } = {}) {
         render: () => png(favicon, side),
       })
     }
+    // The only symbol that reads on any browser tab, so the only one browsers ask for as an ICO.
+    if (folder !== 'symbol-gradient') continue
+    files.push({
+      path: `${folder}/favicon.ico`,
+      input: `${favicon}ico:16,32,48`,
+      render: () => ico([16, 32, 48].map((side) => png(favicon, side))),
+    })
   }
   return files
 }

@@ -117,6 +117,14 @@
       "input": "b2bc56908150e2d5e9f277478f62d7dba3840439c451f433b6dcb67b7b3037eb",
       "output": "f560cbf1fdc5d4dcab2f9e66d950df2d343e581ef8a7fe80244ba888bcbeec17"
     },
+    "tile-night/icon.png": {
+      "input": "add3010ffc32b45a2625ab036a69b44328df3549bf68c65e553baebc468723a4",
+      "output": "6b704e2030d4618c04e003a6d40e417e9d6e4dbb361c1a04679eb1e6dc8c9bda"
+    },
+    "tile-night/icon.icns": {
+      "input": "dd3106a7175e1e8dab0f58b9bda29888d2b0daa56a711640863217c0dffa76ff",
+      "output": "ccc54823c2e730edad1fc501f57cc9ad9b7397188698412f4bccc84e2c5b4e57"
+    },
     "symbol-blue/favicon.svg": {
       "input": "2b8f753d352ed6cca37ce665a891c0232936f8954142f7fdba3f072c7e15fb43",
       "output": "e4b7051d86826788a99dbe3c9c189f6fa86328fb555a6eced51919acbf2f690b"
@@ -196,6 +204,10 @@
     "symbol-gradient/favicon-192.png": {
       "input": "f1862486ed362f19452af3a96f35d15c4d95c60d8b649292223a232dc2c06fd9",
       "output": "a429d87b134875c70bf17efd828195c4f6bf2194545b902acd3c4c0d17c51059"
+    },
+    "symbol-gradient/favicon.ico": {
+      "input": "f974fcdee714450edbbf26c8329489fc4318b6607ec4885da0b93bfe059b7212",
+      "output": "a7e9c504ba289b1f525e46111af9b0ae26eda002433b2f8e930a553c80316af7"
     }
   }
 }

@@ -123,18 +123,19 @@ and MCP clients only trust icons from the server's origin.
 
 | Folder        | Icon                                       | For                         |
 | ------------- | ------------------------------------------ | --------------------------- |
-| `tile-blue/`  | The white symbol on the brand blue         | Astrale applications        |
+| `tile-blue/`  | The white symbol on the brand blue         | One-color surfaces          |
 | `tile-black/` | The white symbol on black                  | The back-office             |
-| `tile-night/` | The orange symbol on the navy of the dark site | A system that tiles every icon |
-| `symbol-gradient/` | The orange symbol, transparent background | Light and dark surfaces alike |
+| `tile-night/` | The orange symbol on the navy of the dark site | Home screens and other systems that tile every icon |
+| `symbol-gradient/` | The orange symbol, transparent background | Browser tabs, on light and dark surfaces alike |
 | `symbol-blue/`  | The blue symbol, transparent background  | Light surfaces of a client  |
 | `symbol-white/` | The white symbol, transparent background | Dark surfaces of a client   |
 
 Each tile folder holds `favicon.svg`, `favicon.ico` (16, 32, 48), `favicon-{16,32,48,96,192,512}.png`
 and `apple-touch-icon.png` (180, full bleed); `tile-blue/` adds the macOS app icon, `icon.icns`
 and its 1024px `icon.png`. The symbol folders hold `favicon.svg` and
-`favicon-{16,32,48,96,192,512}.png` only (no 512 in `symbol-gradient/`): they are for a client that draws the icon on its own
-surface and picks one per theme, such as MCP `icons` with `theme: 'light'` (blue) and
+`favicon-{16,32,48,96,192,512}.png` only (`symbol-gradient/` has a `favicon.ico` too, and no 512).
+The blue and white ones are for a client that draws the icon on its own surface and picks one per
+theme, such as MCP `icons` with `theme: 'light'` (blue) and
 `theme: 'dark'` (white).
 
 ```ts
