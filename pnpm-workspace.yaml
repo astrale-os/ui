@@ -13,6 +13,9 @@ minimumReleaseAgeStrict: true
 minimumReleaseAgeIgnoreMissingTime: false
 trustLockfile: false
 minimumReleaseAgeExclude:
+  # cross-spawn 7.1.0 (2026-11-28) patches GHSA-ghv9-86vm-4v8m (critical) and GHSA-m6qr-m48x-3xhh (high),
+  # reached via domain > @astrale-os/sdk. Drop this entry after 2026-12-05.
+  - 'cross-spawn@7.1.0'
   - '@astrale-os/*'
   - '@astrale-domains/*'
   - '@astrale/*'
