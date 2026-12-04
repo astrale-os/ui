@@ -10,6 +10,10 @@ import { ICNS_TYPES, icns, ico, png } from './raster.mjs'
  * - `symbol-blue/`, `symbol-white/`: the bare symbol on a transparent background, for a client that
  *   draws the icon on its own surface and picks it by theme (MCP `icons[].theme`): blue on light
  *   surfaces, white on dark ones.
+ * - `symbol-gradient/`: the symbol in its gradient, transparent, for light and dark surfaces alike:
+ *   the favicon of astrale.ai.
+ * - `tile-night/`: the symbol in its gradient on the navy of the dark site, for a system that gives
+ *   every icon a tile.
  */
 
 /** Favicons and PWA icons: a rounded tile, legible on any tab or home screen. */
@@ -27,21 +31,27 @@ const SYMBOL = { radius: 0, glyph: 0.875 }
 const symbols = [
   { folder: 'symbol-blue', color: 'blue' },
   { folder: 'symbol-white', color: 'white' },
+  { folder: 'symbol-gradient', color: 'light' },
 ]
 
 const tiles = [
   { folder: 'tile-blue', color: 'white', background: 'blue', macos: true },
   { folder: 'tile-black', color: 'white', background: 'black', macos: false },
+  { folder: 'tile-night', color: 'dark', background: 'night', macos: true },
 ]
+
+/** The folders of the logo until December 2026, which brand.astrale.ai still serves under `/v1/`. */
+const LEGACY_FOLDERS = ['tile-blue', 'tile-black', 'symbol-blue', 'symbol-white']
 
 /**
  * Every file of the set, with what it is drawn from (`input`, to detect a stale set without
- * rendering) and how to render it.
+ * rendering) and how to render it. `legacy` is the set of the logo until December 2026.
  */
-export function iconSet() {
+export function iconSet({ legacy = false } = {}) {
   const files = []
-  for (const { folder, color, background, macos } of tiles) {
-    const favicon = tileSvg({ size: 64, color, background, ...FAVICON })
+  const included = ({ folder }) => !legacy || LEGACY_FOLDERS.includes(folder)
+  for (const { folder, color, background, macos } of tiles.filter(included)) {
+    const favicon = tileSvg({ size: 64, color, background, ...FAVICON, legacy })
     files.push({
       path: `${folder}/favicon.svg`,
       input: favicon,
@@ -59,14 +69,14 @@ export function iconSet() {
       input: `${favicon}ico:16,32,48`,
       render: () => ico([16, 32, 48].map((side) => png(favicon, side))),
     })
-    const touch = tileSvg({ size: 180, color, background, ...TOUCH })
+    const touch = tileSvg({ size: 180, color, background, ...TOUCH, legacy })
     files.push({
       path: `${folder}/apple-touch-icon.png`,
       input: `${touch}png:180`,
       render: () => png(touch, 180),
     })
     if (!macos) continue
-    const app = tileSvg({ size: 1024, color, background, ...MACOS })
+    const app = tileSvg({ size: 1024, color, background, ...MACOS, legacy })
     files.push({
       path: `${folder}/icon.png`,
       input: `${app}png:1024`,
@@ -79,8 +89,8 @@ export function iconSet() {
       render: () => icns(new Map(sides.map((side) => [side, png(app, side)]))),
     })
   }
-  for (const { folder, color } of symbols) {
-    const favicon = tileSvg({ size: 64, color, background: 'transparent', ...SYMBOL })
+  for (const { folder, color } of symbols.filter(included)) {
+    const favicon = tileSvg({ size: 64, color, background: 'transparent', ...SYMBOL, legacy })
     files.push({
       path: `${folder}/favicon.svg`,
       input: favicon,

@@ -3,9 +3,11 @@ import path from 'node:path'
 import { parseArgs } from 'node:util'
 
 import {
-  brandColors,
+  backgroundColors,
   contrastProblem,
   lockups,
+  logoColors,
+  logoFileName,
   logoSvg,
   tileSvg,
 } from '../packages/ui/src/brand/geometry.ts'
@@ -16,30 +18,33 @@ const USAGE = `Usage: pnpm brand [options]
 Generates one Astrale logo file, or one file per size.
 
   --lockup      symbol | wordmark | horizontal | stacked | tile   (default: horizontal)
-  --color       ${Object.keys(brandColors).join(' | ')}   (default: blue)
-  --background  transparent | ${Object.keys(brandColors).join(' | ')}   (default: transparent)
+  --color       ${Object.keys(logoColors).join(' | ')}   (default: light)
+                light and dark are the logo in its gradient, for a light and a dark surface
+  --background  transparent | ${Object.keys(backgroundColors).join(' | ')}   (default: transparent)
   --format      svg | png | ico | icns   (default: svg; ico and icns need --lockup tile)
   --size        pixel width, or a comma-separated list (png); tile side (tile)
   --padding     space around a lockup, in lockup units (default: its clear space on a background)
   --radius      tile corner radius over its side (default: 0.225)
   --glyph       symbol width over the tile side (default: 0.68)
+  --legacy      the logo as it was until December 2026 (blue, black or white)
   --out         output directory (default: the current directory)
 
 Examples:
   pnpm brand --lockup horizontal --color white --background black --format png --size 800,1600
-  pnpm brand --lockup tile --color white --background blue --format png --size 512
+  pnpm brand --lockup tile --color dark --background night --format png --size 512
 `
 
 const { values } = parseArgs({
   options: {
     lockup: { type: 'string', default: 'horizontal' },
-    color: { type: 'string', default: 'blue' },
+    color: { type: 'string', default: 'light' },
     background: { type: 'string', default: 'transparent' },
     format: { type: 'string', default: 'svg' },
     size: { type: 'string' },
     padding: { type: 'string' },
     radius: { type: 'string', default: '0.225' },
     glyph: { type: 'string', default: '0.68' },
+    legacy: { type: 'boolean', default: false },
     out: { type: 'string', default: '.' },
     help: { type: 'boolean', short: 'h' },
   },
@@ -55,15 +60,17 @@ if (values.help) {
   process.exit(0)
 }
 
-const { lockup, color, background, format } = values
+const { lockup, color, background, format, legacy } = values
 if (lockup !== 'tile' && !(lockup in lockups)) fail(`Unknown lockup: ${lockup}`)
-if (!(color in brandColors)) fail(`Unknown color: ${color}`)
-if (background !== 'transparent' && !(background in brandColors))
+if (!(color in logoColors)) fail(`Unknown color: ${color}`)
+if (background !== 'transparent' && !(background in backgroundColors))
   fail(`Unknown background: ${background}`)
 if (!['svg', 'png', 'ico', 'icns'].includes(format)) fail(`Unknown format: ${format}`)
 if ((format === 'ico' || format === 'icns') && lockup !== 'tile')
   fail(`${format} needs --lockup tile`)
 if (lockup === 'tile' && background === 'transparent') fail('A tile needs a --background color')
+if (legacy && (color === 'light' || color === 'dark'))
+  fail('The legacy logo has no gradient: choose blue, black or white')
 const contrast = contrastProblem(color, background)
 if (contrast !== null) fail(contrast)
 
@@ -80,6 +87,7 @@ const tile = (size) =>
     background,
     radius: Number(values.radius),
     glyph: Number(values.glyph),
+    legacy,
   })
 const svg =
   lockup === 'tile'
@@ -89,11 +97,12 @@ const svg =
         color,
         background,
         padding: values.padding === undefined ? undefined : Number(values.padding),
+        legacy,
       })
 
 // pnpm runs scripts from the repository root; INIT_CWD is where the command was typed.
 const directory = path.resolve(process.env.INIT_CWD ?? process.cwd(), values.out)
-const name = `astrale-${lockup}-${color}${background === 'transparent' ? '' : `-on-${background}`}`
+const name = `${logoFileName(lockup, color, background)}${legacy ? '-legacy' : ''}`
 const outputs = []
 if (format === 'svg') outputs.push([`${name}.svg`, Buffer.from(svg)])
 if (format === 'png') {
