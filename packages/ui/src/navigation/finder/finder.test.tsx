@@ -564,7 +564,8 @@ describe('Finder', () => {
           .map((cell) => cell.textContent),
       ).toEqual(['Name', 'State']),
     )
-    expect(rowNames()).toEqual(['Access', 'Intents', 'No name'])
+    // The rows are read after the columns: the header alone does not mean they are there.
+    await waitFor(() => expect(rowNames()).toEqual(['Access', 'Intents', 'No name']))
   })
 
   test('a new source drops the choices made in the last one, and their refusal', async () => {
