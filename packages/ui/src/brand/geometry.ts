@@ -141,13 +141,17 @@ export type LockupName = keyof typeof lockups
 /** The symbol's own bounds inside its design square, to centre it on a tile. */
 const SYMBOL_BOUNDS = { x: 6.16, y: 5.98, width: 87.68, height: 80.14 } as const
 
+/** The colors of a logo inlined in a page, where it follows the text color of its surface. */
+export type InlineColor = 'themed' | 'currentColor'
+
 export interface LogoOptions {
   readonly lockup: LockupName
   /**
-   * The colors of a file, or `currentColor` for an SVG inlined in a page, where the whole logo takes
-   * the text color of its surface.
+   * The colors of a file, or, for an SVG inlined in a page: `themed`, the symbol in its gradient and
+   * the name in the text color, as the React components draw it, or `currentColor`, the whole logo in
+   * the text color.
    */
-  readonly color: LogoColor | 'currentColor'
+  readonly color: LogoColor | InlineColor
   /** A solid surface behind the lockup, or none. Defaults to none. */
   readonly background?: BackgroundColor | 'transparent'
   /** Space around the lockup, in lockup units. Defaults to its clear space on a background, 0 without. */
@@ -163,13 +167,13 @@ const gradientDefinition = `<linearGradient id="${GRADIENT_ID}" x1="0" y1="0" x2
   .join('')}</linearGradient>`
 
 /** One part of the logo as an SVG path, and the gradient it is filled with, if any. */
-function drawPart(
-  part: Part,
-  color: LogoColor | 'currentColor',
-  transform: string,
-  legacy = false,
-) {
-  const paint = color === 'currentColor' ? color : logoColors[color][part]
+function drawPart(part: Part, color: LogoColor | InlineColor, transform: string, legacy = false) {
+  const paint =
+    color === 'themed'
+      ? { symbol: 'gradient', name: 'currentColor' }[part]
+      : color === 'currentColor'
+        ? color
+        : logoColors[color][part]
   const gradient = paint === 'gradient'
   // The legacy name is outlined for the nonzero rule.
   const rule = legacy && part === 'name' ? '' : ' fill-rule="evenodd"'
@@ -192,7 +196,7 @@ export function logoSvg({
   padding,
   legacy = false,
 }: LogoOptions): string {
-  if (color !== 'currentColor') assertContrast(color, background)
+  if (color !== 'currentColor' && color !== 'themed') assertContrast(color, background)
   const { width, height, shapes, clearSpace } = lockups[lockup] as Lockup
   const space = padding ?? (background === 'transparent' ? 0 : clearSpace)
   const outerWidth = width + 2 * space

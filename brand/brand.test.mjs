@@ -50,6 +50,9 @@ test('an inlined logo takes the text color of its page', () => {
   const svg = logoSvg({ lockup: 'horizontal', color: 'currentColor' })
   assert.equal(svg.match(/fill="currentColor"/gu)?.length, 2)
   assert.doesNotMatch(svg, /<rect/u)
+  const themed = logoSvg({ lockup: 'horizontal', color: 'themed' })
+  assert.equal(themed.match(/fill="currentColor"/gu)?.length, 1)
+  assert.equal(themed.match(/fill="url\(#astrale-gradient\)"/gu)?.length, 1)
 })
 
 test('a logo never vanishes into its background', () => {

@@ -108,7 +108,8 @@ export function Pending() {
 Pages rendered without React (server HTML, static pages) draw the logo from
 `@astrale-os/ui/brand/geometry`, which has no dependencies: `logoSvg({ lockup, color })` returns an
 SVG document (`color: 'light'` or `'dark'` for the logo on a light or a dark surface,
-`'currentColor'` for an inline logo that follows the text color),
+`'themed'` for an inline logo whose name follows the text color, `'currentColor'` when all of it
+does),
 `tileSvg(...)` an app icon, and `SYMBOL_PATH` the raw symbol. When such a page cannot load the
 preset either, `hankenGroteskFontFace` from `@astrale-os/ui/fonts/hanken-grotesk-inline` is the
 preset typeface's `@font-face` rule with its latin subset inlined (~46 kB); the page's policy then
