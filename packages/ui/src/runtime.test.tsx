@@ -304,7 +304,7 @@ describe('runtime owners', () => {
     expect(document.querySelector('[data-slot="toast-viewport"]')).toBeInTheDocument()
   })
 
-  test('brand marks are named images drawn in the surrounding text color', () => {
+  test('brand marks are named images with a gradient symbol and a name in the text color', () => {
     render(
       <>
         <AstraleMark />
@@ -323,7 +323,22 @@ describe('runtime owners', () => {
     for (const image of images) expect(image).toHaveAttribute('fill', 'currentColor')
     const stacked = document.querySelector('[data-layout="stacked"]')
     expect(stacked).toHaveAttribute('viewBox', '0 0 145.46 133.49')
-    expect(stacked?.querySelectorAll('path')).toHaveLength(2)
+    const [symbol, name] = stacked!.querySelectorAll('path')
+    const gradient = stacked!.querySelector('linearGradient')!
+    expect(symbol).toHaveAttribute('fill', `url(#${gradient.id})`)
+    expect(name).not.toHaveAttribute('fill')
+    // Each logo of a page refers to its own gradient.
+    const ids = [...document.querySelectorAll('linearGradient')].map((element) => element.id)
+    expect(new Set(ids).size).toBe(3)
+  })
+
+  test('a mono logo is drawn in the text color alone', () => {
+    render(<AstraleLogo tone="mono" />)
+
+    const logo = screen.getByRole('img', { name: 'Astrale' })
+    expect(logo).toHaveAttribute('fill', 'currentColor')
+    expect(logo.querySelector('linearGradient')).toBeNull()
+    for (const path of logo.querySelectorAll('path')) expect(path).not.toHaveAttribute('fill')
   })
 
   test('the brand loader announces its wait and spins at the page clock phase', () => {

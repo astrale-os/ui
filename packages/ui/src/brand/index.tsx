@@ -1,13 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 
 import { cn } from '#astrale-ui/class-name'
 
 import { Spinner } from '../feedback/spinner/index.js'
-import { type LockupName, lockups } from './geometry.js'
+import { type LockupName, lockups, logoSettings } from './geometry.js'
 
 /*
- * The Astrale logo, drawn in `currentColor` so it takes the text color of the surface it sits on, in
- * every preset and in dark mode. Its geometry and the generated files live in `geometry.ts`.
+ * The Astrale logo: the symbol in its gradient and the name in `currentColor`, so the name takes the
+ * text color of the surface it sits on, in every preset and in dark mode. Its geometry, its settings
+ * and the generated files live in `geometry.ts`.
  *
  * The logo and the Astrale name are trademarks of Astrale. Unlike the rest of this package, they are
  * not licensed under the MIT License.
@@ -15,13 +16,24 @@ import { type LockupName, lockups } from './geometry.js'
 
 type BrandProps = Omit<React.ComponentProps<'svg'>, 'children' | 'viewBox'>
 
+interface SymbolProps extends BrandProps {
+  /**
+   * `brand` draws the symbol in its gradient. `mono` draws it in the text color, for a surface where
+   * the gradient does not hold, such as a primary button.
+   */
+  tone?: 'brand' | 'mono'
+}
+
 function BrandImage({
   lockup,
   slot,
+  tone = 'brand',
   className,
   ...props
-}: BrandProps & { lockup: LockupName; slot: string }) {
+}: SymbolProps & { lockup: LockupName; slot: string }) {
   const { width, height, shapes } = lockups[lockup]
+  const gradient = useId()
+  const colored = tone === 'brand' && lockup !== 'wordmark'
   return (
     <svg
       data-slot={slot}
@@ -32,10 +44,18 @@ function BrandImage({
       className={className}
       {...props}
     >
+      {colored && (
+        <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
+          {logoSettings.gradient.map((stop) => (
+            <stop key={stop.offset} offset={stop.offset} stopColor={stop.color} />
+          ))}
+        </linearGradient>
+      )}
       {shapes.map((shape) => (
         <path
-          key={shape.transform}
-          fillRule={shape.evenOdd ? 'evenodd' : undefined}
+          key={shape.part}
+          fill={colored && shape.part === 'symbol' ? `url(#${gradient})` : undefined}
+          fillRule="evenodd"
           transform={shape.transform}
           d={shape.d}
         />
@@ -44,7 +64,7 @@ function BrandImage({
   )
 }
 
-function AstraleMark({ className, ...props }: BrandProps) {
+function AstraleMark({ className, ...props }: SymbolProps) {
   return (
     <BrandImage
       lockup="symbol"
@@ -73,7 +93,7 @@ function AstraleLogo({
   layout = 'horizontal',
   className,
   ...props
-}: BrandProps & { layout?: keyof typeof layoutClassName }) {
+}: SymbolProps & { layout?: keyof typeof layoutClassName }) {
   return (
     <BrandImage
       lockup={layout}

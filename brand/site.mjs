@@ -4,30 +4,33 @@ import { fileURLToPath } from 'node:url'
 import { deflateRawSync } from 'node:zlib'
 
 import {
+  backgroundColors,
   brandColors,
   contrastProblem,
   lockups,
+  logoColors,
+  logoFileName,
+  logoSettings,
   logoSvg,
   tileSvg,
-  SYMBOL_PATH,
 } from '../packages/ui/src/brand/geometry.ts'
 import { ICONS } from './build.mjs'
+import { iconSet } from './icons.mjs'
 import { png } from './raster.mjs'
 
 /*
  * Builds brand.astrale.ai into `brand/dist/`: every lockup in every brand color and background, as
  * SVG and PNG at the usual sizes, social profile formats, the app icon set, a zip of all of it, and
  * an index page. Files live under `/v<VERSION>/`: bump VERSION whenever a published file changes, so
- * a link someone already shared keeps showing what it showed.
+ * a link someone already shared keeps showing what it showed. A deployment replaces the whole site,
+ * so the build also writes the versions before it: `/v1/`, the logo until December 2026.
  */
 
-export const VERSION = 1
+export const VERSION = 2
 const ROOT = fileURLToPath(new URL('./', import.meta.url))
 const DIST = path.join(ROOT, 'dist')
 const BASE = `v${VERSION}`
 
-const colors = Object.keys(brandColors)
-const backgrounds = ['transparent', ...colors]
 const widths = {
   symbol: [64, 128, 256, 512, 1024, 2048],
   horizontal: [400, 800, 1600, 3200],
@@ -35,15 +38,21 @@ const widths = {
   wordmark: [400, 800, 1600, 3200],
 }
 
-/** Every published file, as [path under the version folder, bytes]. */
-function logoFiles() {
+/** Every lockup in every color and background, as [path under the version folder, bytes]. */
+function logoFiles(legacy = false) {
   const files = []
+  const colors = Object.keys(legacy ? brandColors : logoColors)
+  const backgrounds = ['transparent', ...Object.keys(legacy ? brandColors : backgroundColors)]
+  const names = new Set()
   for (const lockup of Object.keys(lockups)) {
     for (const color of colors) {
       for (const background of backgrounds) {
         if (contrastProblem(color, background) !== null) continue
-        const name = `astrale-${lockup}-${color}${background === 'transparent' ? '' : `-on-${background}`}`
-        const svg = logoSvg({ lockup, color, background })
+        const name = logoFileName(lockup, color, background)
+        // The symbol in its gradient is one file, for light and for dark surfaces.
+        if (names.has(name)) continue
+        names.add(name)
+        const svg = logoSvg({ lockup, color, background, legacy })
         files.push([`${lockup}/${name}.svg`, Buffer.from(svg)])
         for (const width of widths[lockup]) {
           files.push([`${lockup}/${name}-${width}px.png`, png(svg, width)])
@@ -54,22 +63,23 @@ function logoFiles() {
   return files
 }
 
-/** Social formats: the white logo on the brand blue, sized for each platform. */
-function socialFiles() {
+/**
+ * Social formats, sized for each platform: the logo on the navy of the dark site, or the white logo
+ * on the brand blue as it was until December 2026.
+ */
+function socialFiles(legacy = false) {
+  const color = legacy ? 'white' : 'dark'
+  const background = legacy ? 'blue' : 'night'
   const centered = (width, height, lockup, logoHeight) => {
-    const { width: lockupWidth, height: lockupHeight, shapes } = lockups[lockup]
+    const { width: lockupWidth, height: lockupHeight } = lockups[lockup]
     const scale = logoHeight / lockupHeight
     const x = (width - lockupWidth * scale) / 2
     const y = (height - logoHeight) / 2
-    const paths = shapes
-      .map(
-        (shape) =>
-          `<path fill="${brandColors.white}"${shape.evenOdd ? ' fill-rule="evenodd"' : ''} transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(4)}) ${shape.transform}" d="${shape.d}"/>`,
-      )
-      .join('')
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"><rect width="${width}" height="${height}" fill="${brandColors.blue}"/>${paths}</svg>\n`
+    const logo = logoSvg({ lockup, color, legacy }).replace(/^<svg[^>]*>|<\/svg>\n$/gu, '')
+    const place = `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(4)})`
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"><rect width="${width}" height="${height}" fill="${backgroundColors[background]}"/><g transform="${place}">${logo}</g></svg>\n`
   }
-  const avatar = tileSvg({ size: 512, color: 'white', background: 'blue', radius: 0, glyph: 0.56 })
+  const avatar = tileSvg({ size: 512, color, background, radius: 0, glyph: 0.56, legacy })
   return [
     ['social/astrale-avatar-512px.png', png(avatar, 512)],
     ['social/astrale-avatar.svg', Buffer.from(avatar)],
@@ -155,10 +165,10 @@ function indexPage(files) {
           .filter(([, match]) => match?.[1] === stem)
           .map(([candidate, match]) => [candidate, Number(match[2])])
           .toSorted(([, left], [, right]) => left - right)
-        // A white logo without a background is previewed on a dark checkerboard, or it would not show.
+        // A logo for dark surfaces is previewed on a dark checkerboard, or its name would not show.
         const surface =
           /-on-(\w+)$/u.exec(stem)?.[1] ??
-          (stem.endsWith('-white') ? 'transparent-dark' : 'transparent')
+          (/-(?:white|dark)$/u.test(stem) ? 'transparent-dark' : 'transparent')
         const links = [`<a href="/${BASE}/${file}">SVG</a>`]
           .concat(
             pngs.map(([candidate, width]) => `<a href="/${BASE}/${candidate}">${width}px</a>`),
@@ -178,7 +188,10 @@ function indexPage(files) {
     .filter(([file]) => file.startsWith('social/'))
     .map(([file]) => `<a href="/${BASE}/${file}">${escape(path.basename(file))}</a>`)
     .join(' ')
-  const mark = `<svg viewBox="0 0 87.68 87.68" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" transform="translate(-6.16 -2.21)" d="${SYMBOL_PATH}"/></svg>`
+  const mark = logoSvg({ lockup: 'symbol', color: 'light' }).replace(
+    '<svg ',
+    '<svg aria-hidden="true" ',
+  )
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -195,7 +208,7 @@ function indexPage(files) {
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
 header,main,footer{max-width:72rem;margin:0 auto;padding:0 1.25rem}
 header{display:flex;align-items:center;gap:.75rem;padding-top:2.5rem}
-header svg{width:2rem;height:2rem;color:var(--blue)}
+header svg{width:2rem;height:2rem}
 h1{margin:0;font-size:1.5rem}
 h2{margin:2.5rem 0 1rem;font-size:1.1rem}
 p{max-width:44rem}
@@ -217,13 +230,15 @@ code{font-size:.85em}
 <body>
 <header>${mark}<h1>Astrale brand assets</h1></header>
 <main>
-<p class="lead">The Astrale logo in the brand colors and the usual sizes. <a href="/${BASE}/astrale-logo-kit.zip">Download everything (zip)</a>.</p>
+<p class="lead">The Astrale logo in its colors and the usual sizes. <a href="/${BASE}/astrale-logo-kit.zip">Download everything (zip)</a>.</p>
 <h2>Usage</h2>
 <ul>
-<li>Colors: blue <code>${brandColors.blue}</code>, black <code>#000000</code>, white <code>#FFFFFF</code>. Use the blue or black logo on light backgrounds, the white logo on dark ones and on photos.</li>
+<li>The logo has an orange symbol. Use the <code>light</code> files on light backgrounds (name in <code>${logoColors.light.name}</code>) and the <code>dark</code> files on dark ones (name in white). The symbol alone, <code>gradient</code>, goes on both.</li>
+<li>The gradient runs from the top left to the bottom right: ${logoSettings.gradient.map((stop) => `<code>${stop.color}</code>`).join(', ')}.</li>
+<li>Where the gradient does not hold (one-color print, photos, the brand blue), use one color: blue <code>${brandColors.blue}</code> or black on light backgrounds, white on dark ones and on photos.</li>
 <li>Leave clear space around the logo of at least half the symbol's height. The smallest sizes are 16px high for the symbol and 80px wide for the horizontal logo.</li>
-<li>Do not stretch, recolor, outline or shadow the logo, and do not retype the name: it is outlined from Lexend Bold.</li>
-<li>Prefer SVG; PNGs come in the widths below. Links under <code>/${BASE}/</code> never change.</li>
+<li>Do not stretch, recolor, outline or shadow the logo, and do not retype the name: it is outlined from Lexend Bold and thinned.</li>
+<li>Prefer SVG; PNGs come in the widths below. Links under <code>/${BASE}/</code> never change. The logo before December 2026 stays under <code>/v1/</code> (<a href="/v1/astrale-logo-kit.zip">zip</a>).</li>
 <li>Applications draw the logo with <code>@astrale-os/ui/brand</code> and ship their icons from <code>@astrale-os/ui/brand/icons/</code>.</li>
 </ul>
 ${group('horizontal', 'Horizontal (primary)')}
@@ -231,7 +246,7 @@ ${group('stacked', 'Stacked')}
 ${group('symbol', 'Symbol')}
 ${group('wordmark', 'Name')}
 <section><h2>Social profiles</h2><p>${socialLinks}</p></section>
-<section><h2>App icons</h2><p><strong>Blue tile</strong> (Astrale apps): ${iconLinks('tile-blue')}</p><p><strong>Black tile</strong> (back-office): ${iconLinks('tile-black')}</p><p><strong>Blue symbol</strong> (light themes, transparent): ${iconLinks('symbol-blue')}</p><p><strong>White symbol</strong> (dark themes, transparent): ${iconLinks('symbol-white')}</p></section>
+<section><h2>App icons</h2><p><strong>Blue tile</strong> (Astrale apps): ${iconLinks('tile-blue')}</p><p><strong>Black tile</strong> (back-office): ${iconLinks('tile-black')}</p><p><strong>Night tile</strong> (the symbol in its gradient on navy): ${iconLinks('tile-night')}</p><p><strong>Gradient symbol</strong> (light and dark themes, transparent): ${iconLinks('symbol-gradient')}</p><p><strong>Blue symbol</strong> (light themes, transparent): ${iconLinks('symbol-blue')}</p><p><strong>White symbol</strong> (dark themes, transparent): ${iconLinks('symbol-white')}</p></section>
 </main>
 <footer>The Astrale logo and name are trademarks of Astrale.</footer>
 </body>
@@ -245,7 +260,7 @@ const HEADERS = `/*
   Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
-/${BASE}/*
+/v*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox
@@ -253,6 +268,18 @@ const HEADERS = `/*
 /
   Cache-Control: public, max-age=300
 `
+
+async function writeVersion(version, files) {
+  const folder = path.join(DIST, `v${version}`)
+  for (const [file, bytes] of files) {
+    await mkdir(path.dirname(path.join(folder, file)), { recursive: true })
+    await writeFile(path.join(folder, file), bytes)
+  }
+  await writeFile(
+    path.join(folder, 'astrale-logo-kit.zip'),
+    zip(files.map(([file, bytes]) => [`astrale-logo-kit/${file}`, bytes])),
+  )
+}
 
 async function build() {
   await rm(DIST, { recursive: true, force: true })
@@ -262,16 +289,14 @@ async function build() {
   for (const file of Object.keys(manifest.files)) {
     files.push([`icons/${file}`, await readFile(path.join(ICONS, file))])
   }
-  for (const [file, bytes] of files) {
-    await mkdir(path.dirname(path.join(DIST, BASE, file)), { recursive: true })
-    await writeFile(path.join(DIST, BASE, file), bytes)
-  }
-  await writeFile(
-    path.join(DIST, BASE, 'astrale-logo-kit.zip'),
-    zip(files.map(([file, bytes]) => [`astrale-logo-kit/${file}`, bytes])),
-  )
+  await writeVersion(VERSION, files)
+  await writeVersion(1, [
+    ...logoFiles(true),
+    ...socialFiles(true),
+    ...iconSet({ legacy: true }).map((file) => [`icons/${file.path}`, file.render()]),
+  ])
   for (const file of ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png']) {
-    await cp(path.join(ICONS, 'tile-blue', file), path.join(DIST, file))
+    await cp(path.join(ICONS, 'tile-night', file), path.join(DIST, file))
   }
   await writeFile(path.join(DIST, 'index.html'), indexPage(files))
   await writeFile(path.join(DIST, '_headers'), HEADERS)
@@ -279,7 +304,7 @@ async function build() {
     path.join(DIST, '404.html'),
     '<!doctype html><meta charset="utf-8"><title>Not found</title><p>Not found. The Astrale brand assets are on <a href="/">brand.astrale.ai</a>.</p>\n',
   )
-  process.stdout.write(`Built brand.astrale.ai: ${files.length} files under /${BASE}/\n`)
+  process.stdout.write(`Built brand.astrale.ai: ${files.length} files under /${BASE}/, and /v1/\n`)
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await build()

@@ -65,9 +65,11 @@ components, higher-level patterns, and blocks are installed as application-owned
 layered under `base` so component defaults, utilities, and your own unlayered CSS win over it.
 `theme.css` never installs that global reset implicitly.
 
-`@astrale-os/ui/brand` draws the Astrale logo in `currentColor`, so it takes the text color of its
-surface in every preset and in dark mode: `AstraleMark` (the symbol), `AstraleWordmark` (the name),
-and `AstraleLogo` (both, `layout="horizontal"` by default or `"stacked"`). Each is an image named
+`@astrale-os/ui/brand` draws the Astrale logo: the symbol in its orange gradient, and the name in
+`currentColor`, so it takes the text color of its surface in every preset and in dark mode.
+`AstraleMark` is the symbol, `AstraleWordmark` the name, and `AstraleLogo` both
+(`layout="horizontal"` by default or `"stacked"`). On a surface where the gradient does not hold,
+such as a primary button, `tone="mono"` draws the symbol in the text color too. Each is an image named
 "Astrale"; pass `aria-hidden` when visible text or the surrounding control already names it, such
 as a Home link with its own `aria-label`, so screen readers do not announce the name twice. Size
 them with `className` (`size-8`, `h-10 w-auto`). The logo and the Astrale name are trademarks of
@@ -105,30 +107,36 @@ export function Pending() {
 
 Pages rendered without React (server HTML, static pages) draw the logo from
 `@astrale-os/ui/brand/geometry`, which has no dependencies: `logoSvg({ lockup, color })` returns an
-SVG document (`color: 'currentColor'` for an inline logo that follows the text color),
+SVG document (`color: 'light'` or `'dark'` for the logo on a light or a dark surface,
+`'themed'` for an inline logo whose name follows the text color, `'currentColor'` when all of it
+does),
 `tileSvg(...)` an app icon, and `SYMBOL_PATH` the raw symbol. When such a page cannot load the
 preset either, `hankenGroteskFontFace` from `@astrale-os/ui/fonts/hanken-grotesk-inline` is the
 preset typeface's `@font-face` rule with its latin subset inlined (~46 kB); the page's policy then
 needs `font-src data:`.
 
-Generated files use fixed brand colors instead, exported as `brandColors` (`blue` `#003B82`, the
-brand blue; `black`; `white`). The package ships the icons an application serves
+Generated files use fixed colors, exported as `logoColors`: `light` and `dark` (the orange symbol
+with the name in ink or in white), and `blue` (`#003B82`, the brand blue), `black` and `white` in one
+color. `logoSettings` holds the settings the logo is drawn from. The package ships the icons an application serves
 itself under `@astrale-os/ui/brand/icons/`, so a new release updates them everywhere. Copy them at
 build time and serve them from the application's own origin: browsers look for `/favicon.ico` there,
 and MCP clients only trust icons from the server's origin.
 
 | Folder        | Icon                                       | For                         |
 | ------------- | ------------------------------------------ | --------------------------- |
-| `tile-blue/`  | The white symbol on the brand blue         | Astrale applications        |
+| `tile-blue/`  | The white symbol on the brand blue         | One-color surfaces          |
 | `tile-black/` | The white symbol on black                  | The back-office             |
+| `tile-night/` | The orange symbol on the navy of the dark site | Home screens and other systems that tile every icon |
+| `symbol-gradient/` | The orange symbol, transparent background | Browser tabs, on light and dark surfaces alike |
 | `symbol-blue/`  | The blue symbol, transparent background  | Light surfaces of a client  |
 | `symbol-white/` | The white symbol, transparent background | Dark surfaces of a client   |
 
 Each tile folder holds `favicon.svg`, `favicon.ico` (16, 32, 48), `favicon-{16,32,48,96,192,512}.png`
 and `apple-touch-icon.png` (180, full bleed); `tile-blue/` adds the macOS app icon, `icon.icns`
 and its 1024px `icon.png`. The symbol folders hold `favicon.svg` and
-`favicon-{16,32,48,96,192,512}.png` only: they are for a client that draws the icon on its own
-surface and picks one per theme, such as MCP `icons` with `theme: 'light'` (blue) and
+`favicon-{16,32,48,96,192,512}.png` only (`symbol-gradient/` has a `favicon.ico` too, and no 512).
+The blue and white ones are for a client that draws the icon on its own surface and picks one per
+theme, such as MCP `icons` with `theme: 'light'` (blue) and
 `theme: 'dark'` (white).
 
 ```ts

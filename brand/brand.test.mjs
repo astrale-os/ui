@@ -1,7 +1,14 @@
+import { Resvg } from '@resvg/resvg-js'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { brandColors, logoSvg, tileSvg } from '../packages/ui/src/brand/geometry.ts'
+import {
+  brandColors,
+  logoFileName,
+  logoSettings,
+  logoSvg,
+  tileSvg,
+} from '../packages/ui/src/brand/geometry.ts'
 import { checkIcons } from './build.mjs'
 import { ICNS_TYPES, icns, ico, png } from './raster.mjs'
 
@@ -9,10 +16,43 @@ test('the committed icon set is drawn from the current geometry and colors', asy
   assert.deepEqual(await checkIcons(), [])
 })
 
+test('the logo keeps its gradient on light and dark surfaces, and its name follows', () => {
+  for (const [color, ink] of [
+    ['light', '#14171D'],
+    ['dark', '#FFFFFF'],
+  ]) {
+    const svg = logoSvg({ lockup: 'horizontal', color })
+    assert.equal(svg.match(/<stop /gu).length, logoSettings.gradient.length)
+    assert.equal(svg.match(/fill="url\(#astrale-gradient\)"/gu).length, 1)
+    assert.match(svg, new RegExp(`fill="${ink}"`, 'u'))
+  }
+  assert.doesNotMatch(logoSvg({ lockup: 'horizontal', color: 'black' }), /gradient/iu)
+  assert.throws(() => logoSvg({ lockup: 'symbol', color: 'light', background: 'night' }))
+  assert.throws(() => logoSvg({ lockup: 'symbol', color: 'dark', background: 'white' }))
+  assert.equal(logoFileName('symbol', 'dark', 'night'), 'astrale-symbol-gradient-on-night')
+  assert.equal(logoFileName('stacked', 'dark', 'transparent'), 'astrale-stacked-dark')
+})
+
+test('the name is the Lexend outline thinned by the trim in the settings', () => {
+  const bounds = (legacy) =>
+    new Resvg(logoSvg({ lockup: 'wordmark', color: 'black', padding: 10, legacy })).getBBox()
+  const before = bounds(true)
+  const after = bounds(false)
+  // The bottom and right edges are rounded letters, which a trim moves by exactly its width.
+  const trim = logoSettings.name.trim / logoSettings.name.scale
+  const bottom = before.y + before.height - (after.y + after.height)
+  const right = before.x + before.width - (after.x + after.width)
+  assert.ok(Math.abs(bottom - trim) < 0.05, `bottom edge moved by ${bottom}, not ${trim}`)
+  assert.ok(Math.abs(right - trim) < 0.05, `right edge moved by ${right}, not ${trim}`)
+})
+
 test('an inlined logo takes the text color of its page', () => {
   const svg = logoSvg({ lockup: 'horizontal', color: 'currentColor' })
   assert.equal(svg.match(/fill="currentColor"/gu)?.length, 2)
   assert.doesNotMatch(svg, /<rect/u)
+  const themed = logoSvg({ lockup: 'horizontal', color: 'themed' })
+  assert.equal(themed.match(/fill="currentColor"/gu)?.length, 1)
+  assert.equal(themed.match(/fill="url\(#astrale-gradient\)"/gu)?.length, 1)
 })
 
 test('a logo never vanishes into its background', () => {

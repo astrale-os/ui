@@ -6,10 +6,13 @@ import { DownloadIcon } from 'lucide-react'
 import { useMemo, useState } from 'react'
 
 import {
-  type BrandColor,
-  brandColors,
+  type BackgroundColor,
+  backgroundColors,
   contrastProblem,
   type LockupName,
+  type LogoColor,
+  logoColors,
+  logoFileName,
   logoSvg,
   tileSvg,
 } from '../../../packages/ui/src/brand/geometry.js'
@@ -20,7 +23,7 @@ import {
  */
 
 type Lockup = LockupName | 'tile'
-type Background = BrandColor | 'transparent'
+type Background = BackgroundColor | 'transparent'
 
 const lockupLabels: Record<Lockup, string> = {
   horizontal: 'Horizontal (symbol and name)',
@@ -29,10 +32,21 @@ const lockupLabels: Record<Lockup, string> = {
   wordmark: 'Name',
   tile: 'App icon (symbol on a tile)',
 }
-const colorLabels: Record<BrandColor, string> = { blue: 'Blue', black: 'Black', white: 'White' }
-const colors = Object.keys(brandColors) as BrandColor[]
+const colorLabels: Record<LogoColor, string> = {
+  light: 'Orange, for light surfaces',
+  dark: 'Orange, for dark surfaces',
+  blue: 'Blue',
+  black: 'Black',
+  white: 'White',
+}
+const backgroundLabels: Record<BackgroundColor, string> = {
+  blue: 'Blue',
+  black: 'Black',
+  white: 'White',
+  night: 'Night',
+}
 
-function documentFor(lockup: Lockup, color: BrandColor, background: Background, width: number) {
+function documentFor(lockup: Lockup, color: LogoColor, background: Background, width: number) {
   if (lockup !== 'tile') return logoSvg({ lockup, color, background })
   if (background === 'transparent') return null
   return tileSvg({ size: width, color, background, radius: 0.225, glyph: 0.68 })
@@ -71,7 +85,7 @@ async function rasterize(svg: string, width: number): Promise<Blob> {
 
 export function BrandStudio() {
   const [lockup, setLockup] = useState<Lockup>('horizontal')
-  const [color, setColor] = useState<BrandColor>('blue')
+  const [color, setColor] = useState<LogoColor>('light')
   const [background, setBackground] = useState<Background>('transparent')
   const [width, setWidth] = useState(1024)
 
@@ -86,7 +100,7 @@ export function BrandStudio() {
     () => (problem === null ? documentFor(lockup, color, background, width) : null),
     [problem, lockup, color, background, width],
   )
-  const name = `astrale-${lockup}-${color}${background === 'transparent' ? '' : `-on-${background}`}`
+  const name = logoFileName(lockup, color, background)
   const preview = useMemo(
     () => (svg === null ? null : `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`),
     [svg],
@@ -126,11 +140,11 @@ export function BrandStudio() {
           <NativeSelect
             id="brand-color"
             value={color}
-            onChange={(event) => setColor(event.target.value as BrandColor)}
+            onChange={(event) => setColor(event.target.value as LogoColor)}
           >
-            {colors.map((value) => (
+            {(Object.keys(logoColors) as LogoColor[]).map((value) => (
               <NativeSelectOption key={value} value={value}>
-                {colorLabels[value]} ({brandColors[value]})
+                {colorLabels[value]}
               </NativeSelectOption>
             ))}
           </NativeSelect>
@@ -143,9 +157,9 @@ export function BrandStudio() {
             onChange={(event) => setBackground(event.target.value as Background)}
           >
             <NativeSelectOption value="transparent">Transparent</NativeSelectOption>
-            {colors.map((value) => (
+            {(Object.keys(backgroundColors) as BackgroundColor[]).map((value) => (
               <NativeSelectOption key={value} value={value}>
-                {colorLabels[value]} ({brandColors[value]})
+                {backgroundLabels[value]} ({backgroundColors[value]})
               </NativeSelectOption>
             ))}
           </NativeSelect>
@@ -163,7 +177,8 @@ export function BrandStudio() {
           />
           <FieldDescription>
             The SVG scales to any size. Interfaces draw the logo with{' '}
-            <code>@astrale-os/ui/brand</code> instead, in the text color of their theme.
+            <code>@astrale-os/ui/brand</code> instead, with the name in the text color of their
+            theme.
           </FieldDescription>
         </Field>
       </FieldGroup>
