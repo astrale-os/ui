@@ -31,13 +31,14 @@ const SYMBOL = { radius: 0, glyph: 0.875 }
 const symbols = [
   { folder: 'symbol-blue', color: 'blue' },
   { folder: 'symbol-white', color: 'white' },
-  { folder: 'symbol-gradient', color: 'light' },
+  // A gradient compresses badly as PNG: without its 512px file the package stays under its limit.
+  { folder: 'symbol-gradient', color: 'light', sides: FAVICON_SIDES.filter((side) => side < 512) },
 ]
 
 const tiles = [
   { folder: 'tile-blue', color: 'white', background: 'blue', macos: true },
   { folder: 'tile-black', color: 'white', background: 'black', macos: false },
-  { folder: 'tile-night', color: 'dark', background: 'night', macos: true },
+  { folder: 'tile-night', color: 'dark', background: 'night', macos: false },
 ]
 
 /** The folders of the logo until December 2026, which brand.astrale.ai still serves under `/v1/`. */
@@ -89,14 +90,14 @@ export function iconSet({ legacy = false } = {}) {
       render: () => icns(new Map(sides.map((side) => [side, png(app, side)]))),
     })
   }
-  for (const { folder, color } of symbols.filter(included)) {
+  for (const { folder, color, sides = FAVICON_SIDES } of symbols.filter(included)) {
     const favicon = tileSvg({ size: 64, color, background: 'transparent', ...SYMBOL, legacy })
     files.push({
       path: `${folder}/favicon.svg`,
       input: favicon,
       render: () => Buffer.from(favicon),
     })
-    for (const side of FAVICON_SIDES) {
+    for (const side of sides) {
       files.push({
         path: `${folder}/favicon-${side}.png`,
         input: `${favicon}png:${side}`,

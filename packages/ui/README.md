@@ -131,9 +131,9 @@ and MCP clients only trust icons from the server's origin.
 | `symbol-white/` | The white symbol, transparent background | Dark surfaces of a client   |
 
 Each tile folder holds `favicon.svg`, `favicon.ico` (16, 32, 48), `favicon-{16,32,48,96,192,512}.png`
-and `apple-touch-icon.png` (180, full bleed); `tile-blue/` and `tile-night/` add the macOS app icon, `icon.icns`
+and `apple-touch-icon.png` (180, full bleed); `tile-blue/` adds the macOS app icon, `icon.icns`
 and its 1024px `icon.png`. The symbol folders hold `favicon.svg` and
-`favicon-{16,32,48,96,192,512}.png` only: they are for a client that draws the icon on its own
+`favicon-{16,32,48,96,192,512}.png` only (no 512 in `symbol-gradient/`): they are for a client that draws the icon on its own
 surface and picks one per theme, such as MCP `icons` with `theme: 'light'` (blue) and
 `theme: 'dark'` (white).
 
