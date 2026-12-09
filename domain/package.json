@@ -68,7 +68,7 @@
     "lint": "astrale-domain lint",
     "lint:fix": "astrale-domain lint --fix",
     "package": "astrale-domain package",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "bun check --no-script -p tsconfig.json",
     "test": "vitest run --config vitest.config.ts"
   },
   "dependencies": {
