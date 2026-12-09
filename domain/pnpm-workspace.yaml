@@ -38,3 +38,8 @@ verifyDepsBeforeRun: false
 # A machine-level global virtual store relocates them outside it and silently
 # breaks type resolution, so pin the per-project store for this workspace.
 virtualStoreType: project
+
+# @astrale-os/sdk pins cross-spawn 7.0.6, which GHSA-w3gc-668g-rf8f flags (command injection on
+# Windows). Drop this once the SDK requires 7.1.1 or later.
+overrides:
+  cross-spawn: 7.1.2
