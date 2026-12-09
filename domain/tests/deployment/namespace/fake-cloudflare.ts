@@ -8,10 +8,10 @@ import {
   runtimeBindings,
 } from '@astrale-os/adapter-cloudflare/worker'
 import { cloudflareFrontDoor } from '@astrale-os/adapter-cloudflare/worker/front'
-import { generatedMaterial } from '@astrale-os/sdk/deployment/build'
+import { generatedCompactMaterial } from '@astrale-os/sdk/deployment/build/compact'
 import { createHash } from 'node:crypto'
 
-type Build = Parameters<typeof generatedMaterial>[0]
+type Build = Parameters<typeof generatedCompactMaterial>[0]
 
 /** The account and API token the fixture deploys with. Neither exists at Cloudflare. */
 export const ACCOUNT = '0123456789abcdef0123456789abcdef'
@@ -322,7 +322,7 @@ class Isolate {
       WorkerEnvironment,
       Omit<WorkerEnvironment, 'ASTRALE_SIGNING_IDENTITY'>
     >()({
-      load: async () => ({ runtime, material: generatedMaterial(build) }),
+      load: async () => ({ runtime, material: generatedCompactMaterial(build) }),
       privateKey: (env) => decodeSigningIdentity(env.ASTRALE_SIGNING_IDENTITY),
       resolveEnvironment: runtimeBindings,
       settings: deploymentSettings,
