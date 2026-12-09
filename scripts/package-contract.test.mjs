@@ -3,7 +3,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 import test from 'node:test'
 
-import { renderHankenGroteskFontFace } from './build-inline-fonts.mjs'
+import { renderGeistFontFace, renderHankenGroteskFontFace } from './build-inline-fonts.mjs'
 
 const packageRoot = 'packages/ui'
 const forbiddenRuntimeDependencies = [
@@ -120,14 +120,21 @@ test('the workspace separates its public runtime package from its control-plane 
   assert.deepEqual([...runtimeComponentNames].toSorted(), publicComponents)
 })
 
-test('the inline Hanken Grotesk font face holds the exact latin file the astrale preset loads', async () => {
+test('the inline Geist font face holds the exact latin file the astrale preset loads', async () => {
+  const { geistFontFace } = await import('../packages/ui/src/fonts/geist-inline.ts')
+  assert.equal(geistFontFace, await renderGeistFontFace(), 'run `pnpm fonts:build`')
+  const preset = await readFile(`${packageRoot}/src/theme/presets/astrale.css`, 'utf8')
+  assert.match(preset, /url\('\.\.\/fonts\/geist-latin-wght-normal\.woff2'\)/u)
+  assert.match(preset, /--ui-font-body:\s*'Geist'/u)
+  assert.match(preset, /--ui-font-heading:\s*'Geist'/u)
+})
+
+test('the inline Hanken Grotesk font face holds the exact latin file of the Spatial theme', async () => {
   const { hankenGroteskFontFace } =
     await import('../packages/ui/src/fonts/hanken-grotesk-inline.ts')
   assert.equal(hankenGroteskFontFace, await renderHankenGroteskFontFace(), 'run `pnpm fonts:build`')
-  const preset = await readFile(`${packageRoot}/src/theme/presets/astrale.css`, 'utf8')
-  assert.match(preset, /url\('\.\.\/fonts\/hanken-grotesk-latin-wght-normal\.woff2'\)/u)
-  assert.match(preset, /--ui-font-body:\s*'Hanken Grotesk'/u)
-  assert.match(preset, /--ui-font-heading:\s*'Hanken Grotesk'/u)
+  const spatial = JSON.parse(await readFile('registry/themes/spatial.astrale-theme.json', 'utf8'))
+  assert.match(spatial.typography.body.family, /^'Hanken Grotesk'/u)
 })
 
 test('runtime dependencies exclude optional composition and umbrella libraries', async () => {

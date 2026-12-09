@@ -16,6 +16,7 @@ import {
   type ThemeMode,
 } from '../theme-document/index.js'
 import {
+  cssColorOver,
   cssContrastRatio,
   formatOklch,
   gamutMap,
@@ -613,29 +614,50 @@ const markedSurfaces = ['card', 'popover'] as const satisfies readonly (keyof Th
 /** The OKLab distance at which a mark stands apart from its surface: a step the eye tells apart. */
 export const minimumMarkDistance = 0.03
 
+/** The opaque surfaces a translucent surface token can be laid over. */
+const groundSurfaces = [
+  'background',
+  'card',
+  'popover',
+] as const satisfies readonly (keyof ThemeMode)[]
+
 /**
  * Legibility every theme owes its readers, generated or authored: each text color clears 4.5:1
  * on the surface it is drawn on, status colors clear 4.5:1 as text on the background, and the
- * accent stands apart from the surfaces where it alone marks an item.
+ * accent stands apart from the surfaces where it alone marks an item. A translucent color is
+ * judged as it renders: a translucent surface over each ground surface, the weakest counting, and
+ * a translucent mark or status color over the surface beneath it.
  */
 export function themeLegibilityReasons(theme: ThemeDocument): string[] {
   return (['light', 'dark'] as const).flatMap((modeName) => {
     const mode = theme.appearance[modeName]
     const reasons: string[] = []
     for (const [surface, foreground] of textPairs) {
-      const ratio = cssContrastRatio(mode[surface], mode[foreground])
+      const translucent = (parseCssColor(mode[surface])?.alpha ?? 1) < 1
+      const ratios = (translucent ? groundSurfaces : [surface]).map((ground) => {
+        const rendered = cssColorOver(mode[surface], mode[ground])
+        const text = rendered === undefined ? undefined : cssColorOver(mode[foreground], rendered)
+        return rendered === undefined || text === undefined
+          ? undefined
+          : cssContrastRatio(rendered, text)
+      })
+      const ratio = ratios.includes(undefined)
+        ? undefined
+        : Math.min(...(ratios as readonly number[]))
       if (ratio === undefined || ratio < 4.5) {
         reasons.push(`${modeName}.${foreground} must contrast with ${surface} by 4.5:1.`)
       }
     }
     for (const token of ['success', 'info', 'warning'] as const) {
-      const ratio = cssContrastRatio(mode[token], mode.background)
+      const rendered = cssColorOver(mode[token], mode.background)
+      const ratio = rendered === undefined ? undefined : cssContrastRatio(rendered, mode.background)
       if (ratio === undefined || ratio < 4.5) {
         reasons.push(`${modeName}.${token} must contrast with background by 4.5:1.`)
       }
     }
     for (const surface of markedSurfaces) {
-      const distance = perceptualDistance(mode[surface], mode.accent)
+      const mark = cssColorOver(mode.accent, mode[surface])
+      const distance = mark === undefined ? undefined : perceptualDistance(mode[surface], mark)
       if (distance === undefined || distance < minimumMarkDistance) {
         reasons.push(
           `${modeName}.accent must stand apart from ${surface} by ${minimumMarkDistance} in OKLab.`,

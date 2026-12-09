@@ -13,8 +13,14 @@ for (const preset of ['astrale', 'compact', 'expressive']) {
   await cp(new URL(`src/theme/presets/${preset}.css`, root), new URL(`presets/${preset}.css`, dist))
 }
 // Presets reference their webfonts as `../fonts/…`, which resolves the same from `src/theme/presets/`
-// and from `dist/presets/`.
-await cp(new URL('src/theme/fonts/', root), new URL('fonts/', dist), { recursive: true })
+// and from `dist/presets/`. No preset loads Hanken Grotesk, the Spatial theme's typeface, any more:
+// its files stay in the sources, where `pnpm fonts:build` inlines them, and the package ships it
+// only inlined in `fonts/hanken-grotesk-inline`, with its license, under the 500 kB size limit.
+const sourceOnly = /\/hanken-grotesk(?:-latin(?:-ext)?-wght-normal\.woff2|\.css)$/u
+await cp(new URL('src/theme/fonts/', root), new URL('fonts/', dist), {
+  recursive: true,
+  filter: (source) => !sourceOnly.test(source),
+})
 // The brand icon set (`pnpm brand:build`), without its manifest, which only `brand:check` reads, nor the
 // macOS icon of the night tile: its gradient weighs 260 kB, half the size limit of the package. An
 // application that needs it takes it from brand.astrale.ai or from this repository.

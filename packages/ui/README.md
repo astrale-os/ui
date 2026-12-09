@@ -20,9 +20,10 @@ as the `success`, `info`, and `warning` variants. `theme.css` ships precompiled,
 component rules in `@layer components` so that your utilities always win. Dark mode is class-based:
 put `dark` on `<html>` or on any subtree, presets follow.
 
-`presets/astrale.css` is the default theme, Spatial, in light and dark, with its Hanken Grotesk
-webfont. The tokens default to its light mode, so components render as Spatial until another preset
-or theme overrides them.
+`presets/astrale.css` is the default theme, Console, in light and dark, with its Geist webfont: the
+look Shell, Admin and the domains share, tuned to the Astrale logo. The tokens default to its light
+mode, so components render as Console until another preset or theme overrides them. The registry
+keeps the other themes, Spatial included (`astrale ui add theme/spatial`).
 
 Applications that build their own stylesheet with Tailwind CSS v4 import the source entry instead.
 Their Tailwind then compiles the components' classes in the same build as their own, so a component's
@@ -111,9 +112,10 @@ SVG document (`color: 'light'` or `'dark'` for the logo on a light or a dark sur
 `'themed'` for an inline logo whose name follows the text color, `'currentColor'` when all of it
 does),
 `tileSvg(...)` an app icon, and `SYMBOL_PATH` the raw symbol. When such a page cannot load the
-preset either, `hankenGroteskFontFace` from `@astrale-os/ui/fonts/hanken-grotesk-inline` is the
-preset typeface's `@font-face` rule with its latin subset inlined (~46 kB); the page's policy then
-needs `font-src data:`.
+preset either, `geistFontFace` from `@astrale-os/ui/fonts/geist-inline` is the preset typeface's
+`@font-face` rule with its latin subset inlined (~39 kB); the page's policy then needs
+`font-src data:`. `hankenGroteskFontFace` from `@astrale-os/ui/fonts/hanken-grotesk-inline` does the
+same for Hanken Grotesk, the typeface of the Spatial theme (~46 kB).
 
 Generated files use fixed colors, exported as `logoColors`: `light` and `dark` (the orange symbol
 with the name in ink or in white), and `blue` (`#003B82`, the brand blue), `black` and `white` in one

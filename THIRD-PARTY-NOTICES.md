@@ -28,12 +28,20 @@ upstream bytes and their licenses are preserved under
 `tooling/upstream/providers/wardian/` and `tooling/upstream/providers/ascentspark/`.
 
 The `astrale` preset ships the variable latin and latin-ext subsets of
+[Geist](https://github.com/vercel/geist-font), Copyright 2024 The Geist Project Authors,
+distributed under the SIL Open Font License 1.1. The files are taken unmodified from
+`@fontsource-variable/geist@5.3.0`, and the license is preserved next to them under
+`packages/ui/src/theme/fonts/Geist-OFL.txt` (`dist/fonts/` once published).
+`packages/ui/src/fonts/geist-inline.ts` carries the same latin file, base64-encoded and unmodified.
+
+The Spatial theme's typeface,
 [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), Copyright 2021 The Hanken Grotesk
-Project Authors, distributed under the SIL Open Font License 1.1. The files are taken unmodified from
-`@fontsource-variable/hanken-grotesk@5.3.0`, and the license is preserved next to them under
-`packages/ui/src/theme/fonts/HankenGrotesk-OFL.txt` (`dist/fonts/` once published).
-`packages/ui/src/fonts/hanken-grotesk-inline.ts` carries the same latin file, base64-encoded and
-unmodified.
+Project Authors, is distributed under the SIL Open Font License 1.1. Its variable latin and latin-ext
+subsets are taken unmodified from `@fontsource-variable/hanken-grotesk@5.3.0` into
+`packages/ui/src/theme/fonts/`, with the license preserved next to them as `HankenGrotesk-OFL.txt`.
+`packages/ui/src/fonts/hanken-grotesk-inline.ts` carries the latin file, base64-encoded and
+unmodified; the published package ships that module and the license (`dist/fonts/`), not the font
+files.
 
 The runtime package composes focused React libraries including Base UI, cmdk, Input OTP, and
 react-resizable-panels. Their licenses and notices remain available in their distributed

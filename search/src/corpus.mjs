@@ -16,7 +16,8 @@ const nonvisualExports = new Set([
   './brand',
   './brand/geometry',
   './brand/icons/*',
-  // A font face string for pages that cannot load the preset, not a component.
+  // Font face strings for pages that cannot load the preset, not a component.
+  './fonts/geist-inline',
   './fonts/hanken-grotesk-inline',
   './package.json',
   './reset.css',

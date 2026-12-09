@@ -58,7 +58,7 @@ const preset = renderPresetCss(
     await readFile(path.join(directory, `${defaultThemeName}.astrale-theme.json`), 'utf8'),
   ),
   'astrale',
-  await readFile('packages/ui/src/theme/fonts/hanken-grotesk.css', 'utf8'),
+  await readFile('packages/ui/src/theme/fonts/geist.css', 'utf8'),
 )
 if (check) {
   assert.equal(await readFile(presetPath, 'utf8'), preset, `${presetPath} is stale`)

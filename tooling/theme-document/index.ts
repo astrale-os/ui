@@ -979,7 +979,7 @@ export function renderThemeCss(input: ThemeDocument): string {
 }
 
 /** The registry theme of the astrale preset, the `tokens.css` defaults, and the playground. */
-export const defaultThemeName = 'spatial'
+export const defaultThemeName = 'console'
 
 /**
  * Projects a theme as a runtime preset of the package: the document root or any element marked

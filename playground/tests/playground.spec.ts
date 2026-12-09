@@ -204,9 +204,15 @@ test('playground exposes every public runtime owner and complete visual registry
     cardRing: getComputedStyle(
       element.querySelector(':scope > [data-slot="card-content"] > [data-slot="card"]')!,
     ).boxShadow,
-    borderToken: getComputedStyle(element.closest('[data-slot="ui-playground"]')!)
-      .getPropertyValue('--ui-border')
-      .trim(),
+    // The token as a computed color, in the notation the footer's border resolves to.
+    borderToken: (() => {
+      const probe = document.createElement('div')
+      probe.style.borderTop = '1px solid var(--ui-border)'
+      element.closest('[data-slot="ui-playground"]')!.append(probe)
+      const color = getComputedStyle(probe).borderTopColor
+      probe.remove()
+      return color
+    })(),
   }))
   expect(cardWidths.card?.width).toBeGreaterThan(cardWidths.specimen * 0.8)
   expect(cardWidths.card!.top - cardWidths.outer.top).toBeGreaterThan(1)
@@ -225,7 +231,12 @@ test('playground exposes every public runtime owner and complete visual registry
         if (!root) return false
         const styles = getComputedStyle(root)
         const token = styles.getPropertyValue('--ui-chart-1').trim()
-        return token === expected && getComputedStyle(element).stroke === token
+        const probe = document.createElement('div')
+        probe.style.color = token
+        root.append(probe)
+        const color = getComputedStyle(probe).color
+        probe.remove()
+        return token === expected && getComputedStyle(element).stroke === color
       }, defaultThemeDocument.appearance.light.chart1),
     )
     .toBe(true)
@@ -1644,6 +1655,11 @@ test('theme editing, mode, history, saving, import, and export remain live', asy
   await openThemeCustomizer(page)
   const studio = page.getByLabel('Theme generator')
   const root = page.locator('[data-slot="ui-playground"]')
+  // Console is the default theme; this journey edits Spatial, which loads with an empty history.
+  await expect(root).toHaveAttribute('data-ui-theme', 'console')
+  await page.getByRole('combobox', { name: 'Theme' }).click()
+  await page.getByRole('option', { name: 'Spatial', exact: true }).click()
+  await expect(root).toHaveAttribute('data-ui-theme', 'spatial')
   const primaryValue = () =>
     root.evaluate((element) => getComputedStyle(element).getPropertyValue('--ui-primary').trim())
   const ringValue = () =>
@@ -2088,7 +2104,7 @@ test('generated provenance, locks, and edited branches survive save, reload, exp
   await page.reload()
   await openThemeCustomizer(page)
   await page.getByRole('combobox', { name: 'Theme' }).click()
-  await page.getByRole('option', { name: 'Spatial Saved' }).click()
+  await page.getByRole('option', { name: 'Console Saved' }).click()
   await expect(studio.getByRole('button', { name: 'Variation' })).toBeEnabled()
   await expect(studio.getByRole('button', { name: /^Typography /u })).toContainText(
     'Locked · Edited',

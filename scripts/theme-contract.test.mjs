@@ -150,7 +150,7 @@ function declarations(css, selector) {
 
 test('the astrale preset and the token defaults are the default theme', async () => {
   const theme = (await themes()).find(({ theme }) => theme.name === defaultThemeName).theme
-  const fontFaces = await readFile('packages/ui/src/theme/fonts/hanken-grotesk.css', 'utf8')
+  const fontFaces = await readFile('packages/ui/src/theme/fonts/geist.css', 'utf8')
   assert.equal(
     await readFile('packages/ui/src/theme/presets/astrale.css', 'utf8'),
     renderPresetCss(theme, 'astrale', fontFaces),
