@@ -460,8 +460,12 @@ test('uses TypeScript 7 with tsc throughout the rebuilt workspace', async () => 
   }
 
   for (const [file, manifest] of manifests.slice(1)) {
-    assert.match(manifest.scripts?.typecheck ?? '', /\btsc\b/u, `${file} typecheck`)
-    assert.doesNotMatch(manifest.scripts?.typecheck ?? '', /\btsgo\b/u, `${file} typecheck`)
+    assert.match(
+      manifest.scripts?.typecheck ?? '',
+      /\bbun check --no-script\b/u,
+      `${file} typecheck`,
+    )
+    assert.doesNotMatch(manifest.scripts?.typecheck ?? '', /\btsc\b|\btsgo\b/u, `${file} typecheck`)
   }
 
   const playground = manifests.find(([file]) => file === 'playground/package.json')[1]

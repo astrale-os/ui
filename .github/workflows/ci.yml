@@ -43,6 +43,10 @@ jobs:
         node-version: [24, 26]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # Type checks run `bun check`.
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version-file: .bun-version
       - uses: astrale-os/config/.github/actions/setup@bdc68eca669ad2905920492249985f251389a946
         with:
           node-version: ${{ matrix.node-version }}
@@ -150,7 +154,15 @@ jobs:
         with:
           fail-on-severity: high
           allow-licenses: 0BSD, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MIT
-          allow-dependencies-licenses: pkg:npm/victory-vendor@37.3.6
+          # Permissive licenses outside the list above, reached through @astrale-os/sdk 0.6.0-beta.91:
+          # BlueOak-1.0.0 (minimatch, sax, @isaacs/nonrecursive-glob-match) and CC0-1.0 (mdn-data).
+          allow-dependencies-licenses: >-
+            pkg:npm/victory-vendor@37.3.6,
+            pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.0,
+            pkg:npm/@isaacs/nonrecursive-glob-match@1.1.0,
+            pkg:npm/mdn-data@2.0.28,
+            pkg:npm/minimatch@11.0.10,
+            pkg:npm/sax@1.6.1
 
   playground:
     needs: plan

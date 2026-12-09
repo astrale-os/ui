@@ -6,7 +6,7 @@
     "build": "vite build",
     "build:public": "vite build --mode public",
     "dev": "vite",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "bun check --no-script -p tsconfig.json",
     "test:unit": "vitest run --config vitest.config.ts",
     "test:e2e": "playwright test",
     "test:production": "playwright test --config playwright.production.config.ts"
