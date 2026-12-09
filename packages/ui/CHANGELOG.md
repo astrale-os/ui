@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-beta.56](https://github.com/astrale-os/ui/compare/v1.0.0-beta.55...v1.0.0-beta.56) (2026-12-09)
+
+
+### Features
+
+* **ui:** Console, accordé au logo, devient le thème par défaut ([#273](https://github.com/astrale-os/ui/issues/273)) ([bd862da](https://github.com/astrale-os/ui/commit/bd862daafa52e0b406672c368cd27afe4970d672))
+
 ## [1.0.0-beta.55](https://github.com/astrale-os/ui/compare/v1.0.0-beta.54...v1.0.0-beta.55) (2026-12-04)
 
 
