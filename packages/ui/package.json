@@ -81,6 +81,11 @@
       "default": "./dist/brand/geometry.js"
     },
     "./brand/icons/*": "./dist/brand/icons/*",
+    "./fonts/geist-inline": {
+      "types": "./dist/fonts/geist-inline.d.ts",
+      "import": "./dist/fonts/geist-inline.js",
+      "default": "./dist/fonts/geist-inline.js"
+    },
     "./fonts/hanken-grotesk-inline": {
       "types": "./dist/fonts/hanken-grotesk-inline.d.ts",
       "import": "./dist/fonts/hanken-grotesk-inline.js",

@@ -54,7 +54,8 @@ function visualRuntimeAddresses(packageDocument) {
     './brand',
     './brand/geometry',
     './brand/icons/*',
-    // A font face string for pages that cannot load the preset, not a catalog component.
+    // Font face strings for pages that cannot load the preset, not a catalog component.
+    './fonts/geist-inline',
     './fonts/hanken-grotesk-inline',
     './package.json',
     './reset.css',

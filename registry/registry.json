@@ -21095,7 +21095,7 @@
       "name": "theme-console",
       "type": "registry:theme",
       "title": "Theme · Console",
-      "description": "Shell, Issues, and Admin: Geist on neutral paper, ink primary, indigo accent, and hairline elevation.",
+      "description": "The Astrale default, as Shell, Admin and the domains wear it: Geist on cool paper, the logo tile night as ink, its orange on focus rings and charts, hairline borders, and square actions.",
       "dependencies": ["@astrale-os/ui@^0.3.0-beta.0"],
       "files": [
         {

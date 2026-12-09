@@ -4,13 +4,13 @@ import { themeLegibilityReasons } from '../../../tooling/theme-generator/index.j
 import { bundledThemes, defaultTheme } from './workspace.js'
 
 describe('bundled themes', () => {
-  test('lists every registry theme with Spatial as the default', () => {
-    expect(defaultTheme.name).toBe('spatial')
+  test('lists every registry theme with Console as the default', () => {
+    expect(defaultTheme.name).toBe('console')
     expect(bundledThemes.map((theme) => theme.name)).toEqual([
-      'spatial',
       'console',
       'desktop',
       'observatory',
+      'spatial',
     ])
   })
 

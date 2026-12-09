@@ -1,7 +1,7 @@
 /*
-  Hanken Grotesk (SIL OFL 1.1, see ../fonts/HankenGrotesk-OFL.txt), the typeface of the default theme: its
-  variable latin and latin-ext subsets. `pnpm themes:build` writes these rules into the astrale
-  preset; `../fonts/` resolves the same from `fonts/` and from `presets/`.
+  Hanken Grotesk (SIL OFL 1.1, see ../fonts/HankenGrotesk-OFL.txt), the typeface of the Spatial
+  theme: its variable latin and latin-ext subsets, kept in the sources for a page that serves them.
+  `hankenGroteskFontFace` inlines the latin one; the package ships that module, not these files.
 */
 @font-face {
   font-family: 'Hanken Grotesk';
