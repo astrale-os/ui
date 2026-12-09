@@ -179,6 +179,23 @@ export function parseCssColor(source: string): SrgbColor | undefined {
   return { ...hslToSrgb(hue, saturation, lightness), alpha }
 }
 
+/**
+ * The opaque color a translucent `top` shows over an opaque `bottom`, as an `rgb()` string; an
+ * opaque `top` is returned unchanged. Translucent tokens (a hover wash, a hairline) are judged by
+ * what they render on their surface, not by their bare channels.
+ */
+export function cssColorOver(top: string, bottom: string): string | undefined {
+  const upper = parseCssColor(top)
+  if (!upper) return undefined
+  const alpha = upper.alpha ?? 1
+  if (alpha >= 1) return top
+  const lower = parseCssColor(bottom)
+  if (!lower) return undefined
+  const channel = (above: number, below: number) =>
+    roundTo((above * alpha + below * (1 - alpha)) * 255, 3)
+  return `rgb(${channel(upper.r, lower.r)} ${channel(upper.g, lower.g)} ${channel(upper.b, lower.b)})`
+}
+
 export function parseCssOklch(source: string): OklchColor | undefined {
   const match = /^oklch\((?<body>.*)\)$/u.exec(source.trim().toLowerCase())
   const parts = match?.groups?.body

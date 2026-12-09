@@ -11,6 +11,7 @@ import {
   type ThemeDocument,
 } from '../../../tooling/theme-document/index.js'
 import {
+  cssColorOver,
   cssContrastRatio,
   formatOklch,
   gamutMap,
@@ -28,6 +29,7 @@ import {
   generateThemeWithAdmission,
   replayPristineTheme,
   sampleThemeDNA,
+  themeLegibilityReasons,
 } from '../../../tooling/theme-generator/index.js'
 import { defaultTheme, useThemeWorkspace } from './workspace.js'
 
@@ -59,6 +61,29 @@ describe('theme generator', () => {
     expect(Object.values(parseCssColor(formatOklch(mapped)) ?? {}).slice(0, 3)).toEqual(
       expect.arrayContaining([expect.any(Number)]),
     )
+  })
+
+  test('judges a translucent token by the color it renders over its surface', () => {
+    expect(cssColorOver('#336699', '#ffffff')).toBe('#336699')
+    expect(cssColorOver('rgb(0 0 0 / 0.5)', '#ffffff')).toBe('rgb(127.5 127.5 127.5)')
+    const light = { ...observatory.appearance.light, accent: 'rgb(0 0 0 / 0.05)' }
+    const washed = { ...observatory, appearance: { ...observatory.appearance, light } }
+    // Bare channels would put the dark accent far from the card; rendered, it is a faint wash.
+    expect(
+      themeLegibilityReasons({
+        ...washed,
+        appearance: { ...washed.appearance, light: { ...light, accent: 'rgb(0 0 0 / 0.005)' } },
+      }),
+    ).toContain('light.accent must stand apart from card by 0.03 in OKLab.')
+    expect(
+      themeLegibilityReasons({
+        ...washed,
+        appearance: {
+          ...washed.appearance,
+          light: { ...light, accentForeground: 'rgb(0 0 0 / 0.2)' },
+        },
+      }),
+    ).toContain('light.accentForeground must contrast with accent by 4.5:1.')
   })
 
   test('samples the same DNA and complete admitted document for the same seed', () => {
