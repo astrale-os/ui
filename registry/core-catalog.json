@@ -6647,6 +6647,13 @@
     "variantCount": 1
   },
   {
+    "address": "theme/console-logo",
+    "title": "Theme · Console · Logo",
+    "classification": "theme",
+    "family": "console-logo",
+    "variantCount": 1
+  },
+  {
     "address": "theme/desktop",
     "title": "Theme · Desktop",
     "classification": "theme",

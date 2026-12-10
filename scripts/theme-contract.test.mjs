@@ -102,7 +102,7 @@ test('every starter round-trips and projects to exact consumer-owned light and d
   const documents = await themes()
   assert.deepEqual(
     documents.map(({ theme }) => theme.name),
-    ['console', 'desktop', 'observatory', 'spatial'],
+    ['console-logo', 'console', 'desktop', 'observatory', 'spatial'],
   )
   const schema = JSON.parse(await readFile('schemas/theme.schema.json', 'utf8'))
   const validate = new Ajv2020({ strict: false }).compile(schema)

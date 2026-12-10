@@ -21,9 +21,10 @@ component rules in `@layer components` so that your utilities always win. Dark m
 put `dark` on `<html>` or on any subtree, presets follow.
 
 `presets/astrale.css` is the default theme, Console, in light and dark, with its Geist webfont: the
-look Shell, Admin and the domains share, tuned to the Astrale logo. The tokens default to its light
-mode, so components render as Console until another preset or theme overrides them. The registry
-keeps the other themes, Spatial included (`astrale ui add theme/spatial`).
+look Shell, Admin and the domains share, token for token, so they need no theme of their own. The
+tokens default to its light mode, so components render as Console until another preset or theme
+overrides them. The registry keeps the other themes: Console · Logo, the same look tuned to the
+Astrale logo (`astrale ui add theme/console-logo`), and Spatial (`astrale ui add theme/spatial`).
 
 Applications that build their own stylesheet with Tailwind CSS v4 import the source entry instead.
 Their Tailwind then compiles the components' classes in the same build as their own, so a component's

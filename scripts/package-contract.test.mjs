@@ -125,8 +125,9 @@ test('the inline Geist font face holds the exact latin file the astrale preset l
   assert.equal(geistFontFace, await renderGeistFontFace(), 'run `pnpm fonts:build`')
   const preset = await readFile(`${packageRoot}/src/theme/presets/astrale.css`, 'utf8')
   assert.match(preset, /url\('\.\.\/fonts\/geist-latin-wght-normal\.woff2'\)/u)
-  assert.match(preset, /--ui-font-body:\s*'Geist'/u)
-  assert.match(preset, /--ui-font-heading:\s*'Geist'/u)
+  // The stacks name the face the preset loads; the Shell's own 'Geist Variable' may come first.
+  assert.match(preset, /--ui-font-body:[^;]*'Geist'/u)
+  assert.match(preset, /--ui-font-heading:[^;]*'Geist'/u)
 })
 
 test('the inline Hanken Grotesk font face holds the exact latin file of the Spatial theme', async () => {
