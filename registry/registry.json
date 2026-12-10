@@ -21092,10 +21092,30 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "theme-console-logo",
+      "type": "registry:theme",
+      "title": "Theme · Console · Logo",
+      "description": "Console tuned to the logo: Geist on cool paper, the logo tile night as ink, its orange on focus rings and charts, hairline borders, and square actions.",
+      "dependencies": ["@astrale-os/ui@^0.3.0-beta.0"],
+      "files": [
+        {
+          "path": "registry/themes/console-logo.css",
+          "type": "registry:file",
+          "target": "components/astrale/theme/console-logo.css"
+        }
+      ],
+      "meta": {
+        "canonicalAddress": "theme/console-logo",
+        "ownership": "consumer-source",
+        "document": "console-logo.astrale-theme.json"
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "theme-console",
       "type": "registry:theme",
       "title": "Theme · Console",
-      "description": "The Astrale default, as Shell, Admin and the domains wear it: Geist on cool paper, the logo tile night as ink, its orange on focus rings and charts, hairline borders, and square actions.",
+      "description": "The Astrale default, as Shell, Admin and the domains wear it: Geist on a light grey page, white cards, ink-black primary actions, one indigo accent for focus, counters and soft tags, and a blue-grey dark mode.",
       "dependencies": ["@astrale-os/ui@^0.3.0-beta.0"],
       "files": [
         {

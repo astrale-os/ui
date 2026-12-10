@@ -10,34 +10,34 @@
 :root {
   /* The light mode of the default theme, Console: what components read where no preset applies. */
   --ui-background: #f6f6f8;
-  --ui-foreground: #0e1426;
+  --ui-foreground: #1b1d22;
   --ui-card: #ffffff;
   --ui-card-foreground: var(--ui-foreground);
   --ui-popover: #ffffff;
   --ui-popover-foreground: var(--ui-foreground);
-  --ui-primary: #0b1226;
+  --ui-primary: #1b1d22;
   --ui-primary-foreground: #ffffff;
-  --ui-secondary: #f1f1f3;
-  --ui-secondary-foreground: var(--ui-foreground);
-  --ui-muted: #f1f1f3;
-  --ui-muted-foreground: #62677a;
-  --ui-accent: rgb(8 15 36 / 0.045);
-  --ui-accent-foreground: #0e1426;
-  --ui-destructive: #b8352f;
+  --ui-secondary: #f1f1ef;
+  --ui-secondary-foreground: #464b56;
+  --ui-muted: #f1f1ef;
+  --ui-muted-foreground: #8a8f9a;
+  --ui-accent: rgb(79 98 232 / 0.1);
+  --ui-accent-foreground: #3f50c9;
+  --ui-destructive: #d9534f;
   --ui-destructive-foreground: #ffffff;
-  --ui-success: #16805a;
+  --ui-success: #1f9d6b;
   --ui-success-foreground: #ffffff;
   --ui-info: #4f62e8;
   --ui-info-foreground: #ffffff;
-  --ui-warning: #996617;
+  --ui-warning: #cf8a1f;
   --ui-warning-foreground: #ffffff;
-  --ui-border: rgb(8 15 36 / 0.08);
-  --ui-input: rgb(8 15 36 / 0.14);
-  --ui-ring: rgb(234 106 58 / 0.55);
-  --ui-chart-1: #ea6a3a;
-  --ui-chart-2: #2b4a8f;
-  --ui-chart-3: #3f9d77;
-  --ui-chart-4: #d68a24;
+  --ui-border: rgb(17 22 40 / 0.075);
+  --ui-input: rgb(17 22 40 / 0.13);
+  --ui-ring: rgb(79 98 232 / 0.55);
+  --ui-chart-1: #4f78e0;
+  --ui-chart-2: #3f9d77;
+  --ui-chart-3: #d68a24;
+  --ui-chart-4: #e5674f;
   --ui-chart-5: #8a62d6;
   --ui-radius: 0.5rem;
   --ui-radius-panel: 0.875rem;
@@ -50,11 +50,11 @@
   --ui-control-padding: 0.625rem;
   /* Inset and gap of cards, dialogs, alert dialogs, sheets, and drawers. */
   --ui-panel-spacing: 1rem;
-  /* The astrale preset loads Geist (not Geist Mono); without it each stack falls back to the system. */
-  --ui-font-body: 'Geist', 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-  --ui-font-heading: 'Geist', 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-  --ui-font-mono:
-    'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* The astrale preset loads Geist as 'Geist' (not Geist Mono); an app that also loads the variable
+     fontsource packages gets them first. Without either, each stack falls back to the system. */
+  --ui-font-body: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --ui-font-heading: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --ui-font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --ui-tracking-body: 0;
   --ui-tracking-heading: -0.01em;
   --ui-leading-body: 1.5;
@@ -65,7 +65,7 @@
   --ui-weight-label: 500;
   /* Shadow tokens compose with ring shadows in one `box-shadow` list: a shadowless value is the
      transparent `0 0 #0000`, never `none`, which would drop the ring with it. */
-  --ui-shadow-control: 0 0 0 0.5px rgb(17 22 40 / 0.08), 0 1px 2px rgb(17 22 40 / 0.05);
+  --ui-shadow-control: 0 1px 2px rgb(0 0 0 / 0.04);
   --ui-shadow-panel:
     0 0 0 0.5px rgb(17 22 40 / 0.08), 0 8px 24px -4px rgb(17 22 40 / 0.14),
     0 30px 60px -20px rgb(17 22 40 / 0.22);

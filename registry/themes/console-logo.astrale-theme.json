@@ -1,0 +1,137 @@
+{
+  "$schema": "https://raw.githubusercontent.com/astrale-os/ui/main/schemas/theme.schema.json",
+  "version": 8,
+  "name": "console-logo",
+  "label": "Console · Logo",
+  "description": "Console tuned to the logo: Geist on cool paper, the logo tile night as ink, its orange on focus rings and charts, hairline borders, and square actions.",
+  "appearance": {
+    "light": {
+      "background": "#f6f6f8",
+      "foreground": "#0e1426",
+      "card": "#ffffff",
+      "cardForeground": "#0e1426",
+      "popover": "#ffffff",
+      "popoverForeground": "#0e1426",
+      "primary": "#0b1226",
+      "primaryForeground": "#ffffff",
+      "secondary": "#f1f1f3",
+      "secondaryForeground": "#0e1426",
+      "muted": "#f1f1f3",
+      "mutedForeground": "#62677a",
+      "accent": "rgb(8 15 36 / 0.045)",
+      "accentForeground": "#0e1426",
+      "destructive": "#b8352f",
+      "destructiveForeground": "#ffffff",
+      "success": "#16805a",
+      "successForeground": "#ffffff",
+      "info": "#4f62e8",
+      "infoForeground": "#ffffff",
+      "warning": "#996617",
+      "warningForeground": "#ffffff",
+      "border": "rgb(8 15 36 / 0.08)",
+      "input": "rgb(8 15 36 / 0.14)",
+      "ring": "rgb(234 106 58 / 0.55)",
+      "chart1": "#ea6a3a",
+      "chart2": "#2b4a8f",
+      "chart3": "#3f9d77",
+      "chart4": "#d68a24",
+      "chart5": "#8a62d6",
+      "sidebar": "#f6f6f8",
+      "sidebarForeground": "#0e1426",
+      "sidebarPrimary": "#0b1226",
+      "sidebarPrimaryForeground": "#ffffff",
+      "sidebarAccent": "rgb(8 15 36 / 0.045)",
+      "sidebarAccentForeground": "#0e1426",
+      "sidebarBorder": "rgb(8 15 36 / 0.08)",
+      "sidebarRing": "rgb(234 106 58 / 0.55)"
+    },
+    "dark": {
+      "background": "#0a1124",
+      "foreground": "#edf0f7",
+      "card": "#0f182e",
+      "cardForeground": "#edf0f7",
+      "popover": "#142038",
+      "popoverForeground": "#edf0f7",
+      "primary": "#edf0f7",
+      "primaryForeground": "#0a1124",
+      "secondary": "#17223b",
+      "secondaryForeground": "#edf0f7",
+      "muted": "#17223b",
+      "mutedForeground": "#8e98b0",
+      "accent": "rgb(255 255 255 / 0.06)",
+      "accentForeground": "#edf0f7",
+      "destructive": "#f08a85",
+      "destructiveForeground": "#0a1124",
+      "success": "#3fbf8a",
+      "successForeground": "#0a1124",
+      "info": "#9eaaff",
+      "infoForeground": "#0a1124",
+      "warning": "#e0a443",
+      "warningForeground": "#0a1124",
+      "border": "rgb(255 255 255 / 0.08)",
+      "input": "rgb(255 255 255 / 0.13)",
+      "ring": "rgb(247 164 86 / 0.6)",
+      "chart1": "#f7a456",
+      "chart2": "#7c9bf0",
+      "chart3": "#5fbf98",
+      "chart4": "#e7a54a",
+      "chart5": "#a98ae6",
+      "sidebar": "#0a1124",
+      "sidebarForeground": "#edf0f7",
+      "sidebarPrimary": "#edf0f7",
+      "sidebarPrimaryForeground": "#0a1124",
+      "sidebarAccent": "rgb(255 255 255 / 0.06)",
+      "sidebarAccentForeground": "#edf0f7",
+      "sidebarBorder": "rgb(255 255 255 / 0.08)",
+      "sidebarRing": "rgb(247 164 86 / 0.6)"
+    }
+  },
+  "typography": {
+    "body": {
+      "family": "'Geist', 'Geist Variable', ui-sans-serif, system-ui, sans-serif",
+      "tracking": "0",
+      "leading": "1.5",
+      "weight": 400
+    },
+    "heading": {
+      "family": "'Geist', 'Geist Variable', ui-sans-serif, system-ui, sans-serif",
+      "tracking": "-0.01em",
+      "leading": "1.2",
+      "weight": 600
+    },
+    "label": {
+      "weight": 500
+    },
+    "mono": "'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace"
+  },
+  "geometry": {
+    "radius": "0.5rem",
+    "panelRadius": "0.875rem",
+    "actionRadius": null
+  },
+  "density": {
+    "control": "2.25rem",
+    "controlSmall": "2rem",
+    "controlLarge": "2.5rem",
+    "controlPadding": "0.625rem",
+    "panelSpacing": "1rem"
+  },
+  "effects": {
+    "light": {
+      "controlShadow": "0 0 0 0.5px rgb(17 22 40 / 0.08), 0 1px 2px rgb(17 22 40 / 0.05)",
+      "panelShadow": "0 0 0 0.5px rgb(17 22 40 / 0.08), 0 8px 24px -4px rgb(17 22 40 / 0.14), 0 30px 60px -20px rgb(17 22 40 / 0.22)",
+      "overlayShadow": "0 4px 6px -1px oklch(0 0 0 / 0.1), 0 2px 4px -2px oklch(0 0 0 / 0.1)",
+      "backdrop": "oklch(0 0 0 / 0.1)"
+    },
+    "dark": {
+      "controlShadow": "0 0 0 0.5px rgb(255 255 255 / 0.1)",
+      "panelShadow": "0 0 0 0.5px rgb(255 255 255 / 0.1), 0 8px 24px -4px rgb(0 0 0 / 0.45), 0 30px 60px -20px rgb(0 0 0 / 0.6)",
+      "overlayShadow": "0 4px 6px -1px oklch(0 0 0 / 0.1), 0 2px 4px -2px oklch(0 0 0 / 0.1)",
+      "backdrop": "oklch(0 0 0 / 0.1)"
+    }
+  },
+  "motion": {
+    "fast": "120ms",
+    "standard": "180ms"
+  }
+}

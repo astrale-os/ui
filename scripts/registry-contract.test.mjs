@@ -655,7 +655,7 @@ test('externally sourced compositions are exact admitted intake owners', async (
   const addresses = root.items.map((item) => item.meta.canonicalAddress)
   assert.deepEqual(
     addresses.filter((address) => address.startsWith('theme/')),
-    ['theme/console', 'theme/desktop', 'theme/observatory', 'theme/spatial'],
+    ['theme/console-logo', 'theme/console', 'theme/desktop', 'theme/observatory', 'theme/spatial'],
   )
   const externalOwners = root.items
     .filter(
