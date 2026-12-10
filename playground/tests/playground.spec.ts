@@ -99,6 +99,61 @@ const expectedSceneIds = globSync(
     return `${kind}/${composition[2]}/${match.groups!.subject}#${scene}`
   })
   .sort()
+type AxeViolation = Awaited<ReturnType<AxeBuilder['analyze']>>['violations'][number]
+type ThemeMode = 'light' | 'dark'
+
+/**
+ * Console reproduces the Shell's look exactly, and in light mode the Shell's muted text and its
+ * tinted status text fall short of 4.5:1 (see `knownShortfalls` in bundled-themes.test.tsx). These
+ * are the exact text and surface pairs that shortfall paints; any other pair, theme or mode still
+ * fails.
+ */
+const knownContrastShortfalls: Readonly<
+  Record<string, Partial<Record<ThemeMode, readonly string[]>>>
+> = {
+  console: {
+    light: [
+      // Muted text (#8a8f9a) on the card, the muted surface, the page and the studio panel.
+      '#8a8f9a on #ffffff',
+      '#8a8f9a on #f1f1ef',
+      '#8a8f9a on #f6f6f8',
+      '#8a8f9a on #f9f9f8',
+      // Inactive tab text (foreground at 60%) on the muted tab list.
+      '#717274 on #f1f1ef',
+      // Sidebar group labels (sidebar foreground at 70%) on the sidebar.
+      '#7b7e87 on #f6f6f8',
+      // Destructive text on its own 10% tint, the destructive badge.
+      '#d9534f on #fbeeed',
+    ],
+    dark: [
+      // Destructive text on its own 10% tint, the destructive badge.
+      '#e5736f on #432d30',
+    ],
+  },
+}
+
+/** The axe violations left once a theme's known contrast shortfalls are set aside. */
+function unexpectedViolations(
+  violations: readonly AxeViolation[],
+  theme: string,
+  mode: ThemeMode,
+): AxeViolation[] {
+  const known = new Set(knownContrastShortfalls[theme]?.[mode] ?? [])
+  if (known.size === 0) return [...violations]
+  return violations
+    .map((violation) => {
+      if (violation.id !== 'color-contrast') return violation
+      const nodes = violation.nodes.filter((node) => {
+        const data = node.any.find((check) => check.id === 'color-contrast')?.data as
+          | { fgColor?: string; bgColor?: string }
+          | undefined
+        return !known.has(`${data?.fgColor} on ${data?.bgColor}`)
+      })
+      return { ...violation, nodes }
+    })
+    .filter((violation) => violation.nodes.length > 0)
+}
+
 async function downloadText(download: Download) {
   const stream = await download.createReadStream()
   const chunks: Buffer[] = []
@@ -915,7 +970,7 @@ test('status monitor presents responsive availability and incident details', asy
   const contrast = await new AxeBuilder({ page })
     .include('[data-preview-address="block/observability/status-monitor"]')
     .analyze()
-  expect(contrast.violations).toEqual([])
+  expect(unexpectedViolations(contrast.violations, defaultThemeName, 'light')).toEqual([])
 
   if (isDesktop) {
     await preview.getByLabel('May 19, 2026: Warning').click()
@@ -1039,7 +1094,7 @@ test('the Finder marks its place and its active row against its own surface, in 
         .include('[data-preview-address="block/finder/node-browser"]')
         .withRules(['color-contrast'])
         .analyze()
-      expect(audit.violations, label).toEqual([])
+      expect(unexpectedViolations(audit.violations, defaultThemeName, mode), label).toEqual([])
     }
   }
 })
@@ -1389,7 +1444,7 @@ test('environment variable type badges keep token contrast and visible labels', 
     .include('[data-preview-address="block/secrets/env-variables"][data-preview-scene="default"]')
     .withRules(['color-contrast'])
     .analyze()
-  expect(contrast.violations).toEqual([])
+  expect(unexpectedViolations(contrast.violations, defaultThemeName, 'light')).toEqual([])
 })
 
 test('catalog specimens own their interaction without navigating the playground', async ({
@@ -2388,8 +2443,8 @@ test('all starter modes have no serious structural violations and Astrale preset
         )
         .toBe(expected[mode])
       const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
-      const serious = results.violations.filter((violation) =>
-        ['critical', 'serious'].includes(violation.impact ?? ''),
+      const serious = unexpectedViolations(results.violations, expected.slug, mode).filter(
+        (violation) => ['critical', 'serious'].includes(violation.impact ?? ''),
       )
       expect(serious, `${starter} ${mode}`).toEqual([])
     }
@@ -2439,9 +2494,11 @@ test('every canonical family is serious-violation-free across representative the
           .analyze()
         expect
           .soft(
-            results.violations.filter((violation) =>
-              ['critical', 'serious'].includes(violation.impact ?? ''),
-            ),
+            unexpectedViolations(
+              results.violations,
+              starterThemeDocuments.find((theme) => theme.label === starter)!.name,
+              mode === 'Light' ? 'light' : 'dark',
+            ).filter((violation) => ['critical', 'serious'].includes(violation.impact ?? '')),
             `${starter} ${mode} ${kind}`,
           )
           .toEqual([])
