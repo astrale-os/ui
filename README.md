@@ -1,3 +1,5 @@
+<img src="icon.png" width="64" height="64" alt="">
+
 # Astrale UI
 
 Astrale UI is one public React runtime package, an owned shadcn-compatible source registry, and its
