@@ -55,9 +55,9 @@
   --ui-control-height-lg: 2.5rem;
   --ui-control-padding: 0.625rem;
   --ui-panel-spacing: 1rem;
-  --ui-font-body: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --ui-font-heading: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --ui-font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --ui-font-body: 'Geist', 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --ui-font-heading: 'Geist', 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --ui-font-mono: 'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --ui-tracking-body: 0;
   --ui-tracking-heading: -0.01em;
   --ui-leading-body: 1.5;

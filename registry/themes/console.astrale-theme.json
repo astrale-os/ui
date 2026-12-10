@@ -88,13 +88,13 @@
   },
   "typography": {
     "body": {
-      "family": "'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif",
+      "family": "'Geist', 'Geist Variable', ui-sans-serif, system-ui, sans-serif",
       "tracking": "0",
       "leading": "1.5",
       "weight": 400
     },
     "heading": {
-      "family": "'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif",
+      "family": "'Geist', 'Geist Variable', ui-sans-serif, system-ui, sans-serif",
       "tracking": "-0.01em",
       "leading": "1.2",
       "weight": 600
@@ -102,7 +102,7 @@
     "label": {
       "weight": 500
     },
-    "mono": "'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace"
+    "mono": "'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace"
   },
   "geometry": {
     "radius": "0.5rem",

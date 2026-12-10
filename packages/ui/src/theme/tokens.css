@@ -52,9 +52,10 @@
   --ui-panel-spacing: 1rem;
   /* The astrale preset loads Geist as 'Geist' (not Geist Mono); an app that also loads the variable
      fontsource packages gets them first. Without either, each stack falls back to the system. */
-  --ui-font-body: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --ui-font-heading: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --ui-font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --ui-font-body: 'Geist', 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --ui-font-heading: 'Geist', 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --ui-font-mono:
+    'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --ui-tracking-body: 0;
   --ui-tracking-heading: -0.01em;
   --ui-leading-body: 1.5;
