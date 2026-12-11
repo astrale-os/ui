@@ -13,7 +13,7 @@ import { ICNS_TYPES, icns, ico, png } from './raster.mjs'
  * - `symbol-gradient/`: the symbol in its gradient, transparent, for light and dark surfaces alike:
  *   the favicon of astrale.ai and of the Astrale applications.
  * - `tile-night/`: the symbol in its gradient on the navy of the dark site, for a system that gives
- *   every icon a tile.
+ *   every icon a tile. Its macOS icon is the desktop app's, with a larger symbol (`MACOS_NIGHT`).
  */
 
 /** Favicons and PWA icons: a rounded tile, legible on any tab or home screen. */
@@ -22,6 +22,12 @@ const FAVICON = { radius: 0.225, glyph: 0.68 }
 const TOUCH = { radius: 0, glyph: 0.6 }
 /** The macOS app icon: an 824px tile on Apple's 1024px grid. */
 const MACOS = { radius: 0.225, glyph: 0.6, inset: 100 }
+/**
+ * The night tile's macOS icon, the desktop app's: the symbol fills 74% of the tile, as the marks of
+ * the apps beside it in the Dock do, and is raised halfway to its ring so it looks centred. It was
+ * drawn as `MACOS` until December 2026.
+ */
+const MACOS_NIGHT = { ...MACOS, glyph: 0.74, optical: 0.5 }
 
 const FAVICON_SIDES = [16, 32, 48, 96, 192, 512]
 
@@ -36,9 +42,9 @@ const symbols = [
 ]
 
 const tiles = [
-  { folder: 'tile-blue', color: 'white', background: 'blue', macos: true },
-  { folder: 'tile-black', color: 'white', background: 'black', macos: false },
-  { folder: 'tile-night', color: 'dark', background: 'night', macos: true },
+  { folder: 'tile-blue', color: 'white', background: 'blue', macos: MACOS },
+  { folder: 'tile-black', color: 'white', background: 'black', macos: null },
+  { folder: 'tile-night', color: 'dark', background: 'night', macos: MACOS_NIGHT },
 ]
 
 /** The folders of the logo until December 2026, which brand.astrale.ai still serves under `/v1/`. */
@@ -46,9 +52,10 @@ const LEGACY_FOLDERS = ['tile-blue', 'tile-black', 'symbol-blue', 'symbol-white'
 
 /**
  * Every file of the set, with what it is drawn from (`input`, to detect a stale set without
- * rendering) and how to render it. `legacy` is the set of the logo until December 2026.
+ * rendering) and how to render it. `legacy` is the set of the logo until December 2026, and `v2` the
+ * set brand.astrale.ai publishes under `/v2/`: every macOS icon drawn as `MACOS`.
  */
-export function iconSet({ legacy = false } = {}) {
+export function iconSet({ legacy = false, v2 = false } = {}) {
   const files = []
   const included = ({ folder }) => !legacy || LEGACY_FOLDERS.includes(folder)
   for (const { folder, color, background, macos } of tiles.filter(included)) {
@@ -77,7 +84,7 @@ export function iconSet({ legacy = false } = {}) {
       render: () => png(touch, 180),
     })
     if (!macos) continue
-    const app = tileSvg({ size: 1024, color, background, ...MACOS, legacy })
+    const app = tileSvg({ size: 1024, color, background, ...(v2 ? MACOS : macos), legacy })
     files.push({
       path: `${folder}/icon.png`,
       input: `${app}png:1024`,

@@ -23,10 +23,11 @@ import { png } from './raster.mjs'
  * SVG and PNG at the usual sizes, social profile formats, the app icon set, a zip of all of it, and
  * an index page. Files live under `/v<VERSION>/`: bump VERSION whenever a published file changes, so
  * a link someone already shared keeps showing what it showed. A deployment replaces the whole site,
- * so the build also writes the versions before it: `/v1/`, the logo until December 2026.
+ * so the build also writes the versions before it: `/v1/`, the logo until December 2026, and `/v2/`,
+ * the files until the night tile's macOS icon got a larger symbol.
  */
 
-export const VERSION = 2
+export const VERSION = 3
 const ROOT = fileURLToPath(new URL('./', import.meta.url))
 const DIST = path.join(ROOT, 'dist')
 const BASE = `v${VERSION}`
@@ -238,7 +239,7 @@ code{font-size:.85em}
 <li>Where the gradient does not hold (one-color print, photos, the brand blue), use one color: blue <code>${brandColors.blue}</code> or black on light backgrounds, white on dark ones and on photos.</li>
 <li>Leave clear space around the logo of at least half the symbol's height. The smallest sizes are 16px high for the symbol and 80px wide for the horizontal logo.</li>
 <li>Do not stretch, recolor, outline or shadow the logo, and do not retype the name: it is outlined from Lexend Bold and thinned.</li>
-<li>Prefer SVG; PNGs come in the widths below. Links under <code>/${BASE}/</code> never change. The logo before December 2026 stays under <code>/v1/</code> (<a href="/v1/astrale-logo-kit.zip">zip</a>).</li>
+<li>Prefer SVG; PNGs come in the widths below. Links under <code>/${BASE}/</code> never change. Earlier files stay under <code>/v2/</code> (<a href="/v2/astrale-logo-kit.zip">zip</a>), and the logo before December 2026 under <code>/v1/</code> (<a href="/v1/astrale-logo-kit.zip">zip</a>).</li>
 <li>Applications draw the logo with <code>@astrale-os/ui/brand</code> and ship their icons from <code>@astrale-os/ui/brand/icons/</code>.</li>
 </ul>
 ${group('horizontal', 'Horizontal (primary)')}
@@ -290,6 +291,11 @@ async function build() {
     files.push([`icons/${file}`, await readFile(path.join(ICONS, file))])
   }
   await writeVersion(VERSION, files)
+  await writeVersion(2, [
+    ...logoFiles(),
+    ...socialFiles(),
+    ...iconSet({ v2: true }).map((file) => [`icons/${file.path}`, file.render()]),
+  ])
   await writeVersion(1, [
     ...logoFiles(true),
     ...socialFiles(true),
@@ -304,7 +310,9 @@ async function build() {
     path.join(DIST, '404.html'),
     '<!doctype html><meta charset="utf-8"><title>Not found</title><p>Not found. The Astrale brand assets are on <a href="/">brand.astrale.ai</a>.</p>\n',
   )
-  process.stdout.write(`Built brand.astrale.ai: ${files.length} files under /${BASE}/, and /v1/\n`)
+  process.stdout.write(
+    `Built brand.astrale.ai: ${files.length} files under /${BASE}/, and /v2/ and /v1/\n`,
+  )
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await build()

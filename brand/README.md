@@ -61,6 +61,11 @@ as `@astrale-os/ui/brand/icons/`. `pnpm brand:check` (part of `pnpm check`) fail
 set no longer matches the geometry, the colors or the renderer, or when a file was edited by hand.
 Change the set in `icons.mjs`, then run `pnpm brand:build` and commit the result.
 
+The macOS icons sit on Apple's 1024px grid, an 824px tile. The night tile's, the desktop app's icon,
+draws the symbol at 74% of the tile, as the apps beside it in the Dock draw theirs, and raises it
+halfway from the centre of its bounds to the centre of its ring (`optical: 0.5` in `tileSvg`), so it
+looks centred. The blue tile's keeps 60%.
+
 PNG rendering uses `@resvg/resvg-js`; ICO and ICNS files are assembled in `raster.mjs`, so the
 generator runs the same on Linux CI and macOS.
 
@@ -68,10 +73,11 @@ generator runs the same on Linux CI and macOS.
 
 `pnpm brand:site` builds the public brand site into `brand/dist/`: every lockup in every allowed
 color and background (SVG, and PNG at the usual widths), social profile formats, the app icon set,
-a zip of everything and an index page with the usage rules. Files live under `/v2/`; bump
+a zip of everything and an index page with the usage rules. Files live under `/v3/`; bump
 `VERSION` in `site.mjs` whenever a published file changes, so links already shared keep working. A
-deployment replaces the whole site, so the build also writes `/v1/`, byte for byte as it was: a new
-version must keep writing the ones before it.
+deployment replaces the whole site, so the build also writes `/v2/` and `/v1/`, byte for byte as they
+were: a new version must keep writing the ones before it. `/v2/` differs from `/v3/` only in the night
+tile's macOS icon, which then drew the symbol at 60% of the tile.
 
 Cloudflare deploys the site (`brand/wrangler.jsonc`, Worker `astrale-brand`) through Workers
 Builds, connected to this repository: on each push to main that changes `brand/` or

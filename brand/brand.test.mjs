@@ -10,6 +10,7 @@ import {
   tileSvg,
 } from '../packages/ui/src/brand/geometry.ts'
 import { checkIcons } from './build.mjs'
+import { iconSet } from './icons.mjs'
 import { ICNS_TYPES, icns, ico, png } from './raster.mjs'
 
 test('the committed icon set is drawn from the current geometry and colors', async () => {
@@ -88,6 +89,38 @@ test('a symbol icon has no tile, so the client surface shows through', () => {
   })
   assert.doesNotMatch(svg, /<rect/u)
   assert.match(svg, /^<svg [^>]*viewBox="0 0 64 64"[^>]*><path fill="#FFFFFF"/u)
+})
+
+test('a tile centres the bounds of its symbol, or raises it toward its ring', () => {
+  // Where a tile puts a point of the design square, from its transform.
+  const place = (optical) => {
+    const svg = tileSvg({
+      size: 1024,
+      color: 'dark',
+      background: 'night',
+      radius: 0.225,
+      glyph: 0.74,
+      inset: 100,
+      optical,
+    })
+    const [, , y, scale] = svg
+      .match(/translate\(([\d.]+) ([\d.]+)\) scale\(([\d.]+)\)/u)
+      .map(Number)
+    return (point) => y + point * scale
+  }
+  // The bounds run from 5.98 to 86.12; the ring is centred on 50.
+  assert.ok(Math.abs(place(0)((5.98 + 86.12) / 2) - 512) < 0.02)
+  assert.ok(Math.abs(place(1)(50) - 512) < 0.02)
+  assert.ok(Math.abs(place(0.5)(50) - 512 - ((50 - 46.05) / 2) * 6.9544) < 0.02)
+})
+
+test('brand.astrale.ai /v2/ differs from the current set only in the night macOS icon', () => {
+  const inputs = (set) => new Map(set.map((file) => [file.path, file.input]))
+  const now = inputs(iconSet())
+  const before = inputs(iconSet({ v2: true }))
+  assert.deepEqual([...before.keys()], [...now.keys()])
+  const changed = [...now.keys()].filter((file) => now.get(file) !== before.get(file))
+  assert.deepEqual(changed, ['tile-night/icon.png', 'tile-night/icon.icns'])
 })
 
 test('ICO and ICNS files hold the PNG images they declare', () => {
