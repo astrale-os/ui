@@ -141,6 +141,12 @@ export type LockupName = keyof typeof lockups
 /** The symbol's own bounds inside its design square, to centre it on a tile. */
 const SYMBOL_BOUNDS = { x: 6.16, y: 5.98, width: 87.68, height: 80.14 } as const
 
+/**
+ * The height of the centre of the symbol's ring, which is also its centre of mass: the middle of the
+ * design square, 3.95 units below the middle of the symbol's bounds.
+ */
+const SYMBOL_RING_Y = 50
+
 /** The colors of a logo inlined in a page, where it follows the text color of its surface. */
 export type InlineColor = 'themed' | 'currentColor'
 
@@ -225,6 +231,12 @@ export interface TileOptions {
   readonly glyph: number
   /** Transparent margin between the canvas edge and the tile, in pixels (the macOS icon grid). */
   readonly inset?: number
+  /**
+   * How far the symbol is raised from the centre of its bounds toward the centre of its ring, which
+   * sits lower: 0 centres the bounds on the tile, 1 the ring. The symbol is wider at the bottom, so
+   * centring its bounds leaves it looking low on a large tile. Defaults to 0.
+   */
+  readonly optical?: number
   /** Draws the symbol as it was until December 2026. Defaults to false. */
   readonly legacy?: boolean
 }
@@ -237,13 +249,15 @@ export function tileSvg({
   radius,
   glyph,
   inset = 0,
+  optical = 0,
   legacy = false,
 }: TileOptions): string {
   assertContrast(color, background)
   const side = size - 2 * inset
   const scale = (side * glyph) / SYMBOL_BOUNDS.width
   const x = inset + (side - SYMBOL_BOUNDS.width * scale) / 2 - SYMBOL_BOUNDS.x * scale
-  const y = inset + (side - SYMBOL_BOUNDS.height * scale) / 2 - SYMBOL_BOUNDS.y * scale
+  const raise = optical * (SYMBOL_RING_Y - (SYMBOL_BOUNDS.y + SYMBOL_BOUNDS.height / 2)) * scale
+  const y = inset + (side - SYMBOL_BOUNDS.height * scale) / 2 - SYMBOL_BOUNDS.y * scale - raise
   const corner = radius > 0 ? ` rx="${round(side * radius)}"` : ''
   const surface =
     background === 'transparent'
