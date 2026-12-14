@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.0.0-beta.57](https://github.com/astrale-os/ui/compare/v1.0.0-beta.56...v1.0.0-beta.57) (2026-12-11)
+
+
+### Features
+
+* **ui:** draw the symbol larger on the desktop app's macOS icon ([#280](https://github.com/astrale-os/ui/issues/280)) ([0f05c93](https://github.com/astrale-os/ui/commit/0f05c939e89867cc3c337499f51d75ed9d24dcad))
+* **ui:** le thème Console par défaut reprend exactement le look du Shell ([#278](https://github.com/astrale-os/ui/issues/278)) ([de663cb](https://github.com/astrale-os/ui/commit/de663cbb5b330e825da83899f010b3cf8e523456))
+
+
+### Bug Fixes
+
+* **ui:** les tests du playground tolèrent les contrastes connus du thème Console ([#279](https://github.com/astrale-os/ui/issues/279)) ([c02a971](https://github.com/astrale-os/ui/commit/c02a971c0130f3e52166432e569aa7210dfd92c6))
+
+
+### Documentation
+
+* add the repository icon ([#276](https://github.com/astrale-os/ui/issues/276)) ([a872769](https://github.com/astrale-os/ui/commit/a872769e418488458049f54e1ee303abc48a2f2c))
+
 ## [1.0.0-beta.56](https://github.com/astrale-os/ui/compare/v1.0.0-beta.55...v1.0.0-beta.56) (2026-12-09)
 
 
