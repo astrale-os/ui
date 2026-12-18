@@ -166,7 +166,8 @@ test('the current set adds the orange and gradient tiles, and keeps the blue and
     }
   }
   assert.ok(now.has('tile-orange/favicon.svg'))
-  assert.ok(now.has('tile-gradient/icon.icns'))
+  assert.ok(!now.has('tile-gradient/icon.icns'))
+  assert.ok(inputs(iconSet({ site: true })).has('tile-gradient/icon.icns'))
   assert.ok(!now.has('tile-night/icon.icns'))
   assert.ok(!now.has('symbol-gradient/favicon.svg'))
 })

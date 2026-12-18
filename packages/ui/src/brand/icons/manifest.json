@@ -153,50 +153,6 @@
       "input": "b35bc42944b52e2dc9b6b154117a3c09769bc7464ec816442a953dccc5e0f784",
       "output": "b6e2c7c2226ae33ae40b233966b876df8a6148787c9d736efd93b39065ac6071"
     },
-    "tile-gradient/favicon.svg": {
-      "input": "a097d980d7b2e226f651803ebb54c278a8eea4edc4b37b3b313703f72b034683",
-      "output": "251f81e6ef5ac5cf7ced2a469acd15901fbd826356bb09fffcb4a404eb1f82df"
-    },
-    "tile-gradient/favicon-16.png": {
-      "input": "c57cf5cda9671ddc406ad014211453bd12581be7d66153e476a7cda0585e8a47",
-      "output": "01ca3b906aba7b605677ef2474e7b55af7ed131e5044a390bf95e3be8a4e458e"
-    },
-    "tile-gradient/favicon-32.png": {
-      "input": "3c8918afd37fc0251be19134c4a3680a638a1c63a9e43d67bcbcb19dc5709962",
-      "output": "e6de0750307667b5a06b135937d54ff6474d96ffc296d556c0a69c97a944c649"
-    },
-    "tile-gradient/favicon-48.png": {
-      "input": "672b5d49780fd7bba3a93836957cf6d48c3ee718adf6e700df46e4586209df57",
-      "output": "ada643a432462855b520eee7d41778e37df914d37523903375eaccd93a4b9b7e"
-    },
-    "tile-gradient/favicon-96.png": {
-      "input": "58cfacb99fafb988d886117d10a15d92318c865c42646a7c18f5b432537d95fa",
-      "output": "7a99dbddeb86fd31adafd83292e5ab0bd1e374a8fd3e4921c2516b44d7e40d66"
-    },
-    "tile-gradient/favicon-192.png": {
-      "input": "5fe18bc6d1b613d6ac3b8881604a9521db5e4d13518332f1f00a9803a8c42a1c",
-      "output": "979327f7b41148e7d5ae19ce7328c6f02571c9316a1b6535f185a6127d8c38bb"
-    },
-    "tile-gradient/favicon-512.png": {
-      "input": "380a20dcf6b7cc319c81aa8132c1d7ff54bc6a6235fdd2313e80168349ac7690",
-      "output": "d95ef055fd380a14ec6072815ecef9b0408930ef4b5215c70bb087cb0f4582d1"
-    },
-    "tile-gradient/favicon.ico": {
-      "input": "3dd09b7a4e6b212249c3a46d3cc2266db83a4ad1225782e9d3a4c3dc6f4b0f15",
-      "output": "6b39d3b40273a50f58b11ef96501fb58484619338e12e6089506f31d1e1aa5e3"
-    },
-    "tile-gradient/apple-touch-icon.png": {
-      "input": "6bf283ea3fc5cfdb363e044e8d175f8011eb68f7a183dea46aeca1b5eae1e12a",
-      "output": "fc4ad46feca760aa3fb8627d64ee3924319b568a948fabb576a231f810d94ec0"
-    },
-    "tile-gradient/icon.png": {
-      "input": "963bec88fbda88bb68050762fae72b7b96f2bc0143f52a0cc5410132604c93b5",
-      "output": "8c9391c31173d1fc9f089889fb6f768e5c08e1a998221f296294a7109cde045b"
-    },
-    "tile-gradient/icon.icns": {
-      "input": "a752a66adb47af4bb9d4e532b11a219dd0159b17103f29c5088c75e8dbd15150",
-      "output": "6bd1b70b64764ca5223325bc5b9e3f1ce9cd021fc8bb7e9913801eb26b00c6a4"
-    },
     "symbol-blue/favicon.svg": {
       "input": "2b8f753d352ed6cca37ce665a891c0232936f8954142f7fdba3f072c7e15fb43",
       "output": "e4b7051d86826788a99dbe3c9c189f6fa86328fb555a6eced51919acbf2f690b"

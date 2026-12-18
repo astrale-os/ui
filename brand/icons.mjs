@@ -15,7 +15,9 @@ import { ICNS_TYPES, icns, ico, png } from './raster.mjs'
  *   touch and PWA icon of astrale.ai and of the Astrale applications.
  * - `tile-night/`: the orange symbol on the navy of the dark site.
  * - `tile-gradient/`: the white symbol on the traditional orange gradient. Its macOS icon is the
- *   desktop app's, with a larger symbol (`MACOS_NIGHT`).
+ *   desktop app's, with a larger symbol (`MACOS_NIGHT`). A gradient compresses badly as PNG, so this
+ *   tile is published on brand.astrale.ai only (`siteOnly`): in the package it would take it over its
+ *   size limit.
  */
 
 /** Favicons and PWA icons: a rounded tile, legible on any tab or home screen. */
@@ -47,7 +49,13 @@ const tiles = [
   { folder: 'tile-black', color: 'white', background: 'black', macos: null },
   { folder: 'tile-orange', color: 'white', background: 'orange', macos: null, favicon: true },
   { folder: 'tile-night', color: 'dark', background: 'night', macos: null },
-  { folder: 'tile-gradient', color: 'white', background: 'gradient', macos: MACOS_NIGHT },
+  {
+    folder: 'tile-gradient',
+    color: 'white',
+    background: 'gradient',
+    macos: MACOS_NIGHT,
+    siteOnly: true,
+  },
 ]
 
 /**
@@ -73,12 +81,14 @@ const LEGACY_FOLDERS = ['tile-blue', 'tile-black', 'symbol-blue', 'symbol-white'
  * Every file of the set, with what it is drawn from (`input`, to detect a stale set without
  * rendering) and how to render it. `legacy` is the set of the logo until December 2026; `v3` the set
  * before the safety orange, which brand.astrale.ai publishes under `/v3/`; and `v2` the one under
- * `/v2/`, the same with every macOS icon drawn as `MACOS`.
+ * `/v2/`, the same with every macOS icon drawn as `MACOS`. `site` adds the tiles published on
+ * brand.astrale.ai only.
  */
-export function iconSet({ legacy = false, v2 = false, v3 = false } = {}) {
+export function iconSet({ legacy = false, v2 = false, v3 = false, site = false } = {}) {
   const files = []
   const gradient = v2 || v3
-  const included = ({ folder }) => !legacy || LEGACY_FOLDERS.includes(folder)
+  const included = ({ folder, siteOnly = false }) =>
+    (!legacy || LEGACY_FOLDERS.includes(folder)) && (site || !siteOnly)
   const tileList = gradient || legacy ? gradientTiles : tiles
   const symbolList = gradient || legacy ? gradientSymbols : symbols
   for (const { folder, color, background, macos, favicon: small = false } of tileList.filter(

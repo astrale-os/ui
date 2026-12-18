@@ -306,6 +306,10 @@ async function build() {
   for (const file of Object.keys(manifest.files)) {
     files.push([`icons/${file}`, await readFile(path.join(ICONS, file))])
   }
+  // And the tiles too heavy for the package.
+  for (const file of iconSet({ site: true })) {
+    if (!(file.path in manifest.files)) files.push([`icons/${file.path}`, file.render()])
+  }
   await writeVersion(VERSION, files)
   await writeVersion(3, [
     ...logoFiles({ gradient: true }),
