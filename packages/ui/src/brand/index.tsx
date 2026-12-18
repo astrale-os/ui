@@ -1,12 +1,12 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { cn } from '#astrale-ui/class-name'
 
 import { Spinner } from '../feedback/spinner/index.js'
-import { type LockupName, lockups, logoSettings } from './geometry.js'
+import { brandColors, type LockupName, lockups } from './geometry.js'
 
 /*
- * The Astrale logo: the symbol in its gradient and the name in `currentColor`, so the name takes the
+ * The Astrale logo: the symbol in safety orange and the name in `currentColor`, so the name takes the
  * text color of the surface it sits on, in every preset and in dark mode. Its geometry, its settings
  * and the generated files live in `geometry.ts`.
  *
@@ -18,8 +18,8 @@ type BrandProps = Omit<React.ComponentProps<'svg'>, 'children' | 'viewBox'>
 
 interface SymbolProps extends BrandProps {
   /**
-   * `brand` draws the symbol in its gradient. `mono` draws it in the text color, for a surface where
-   * the gradient does not hold, such as a primary button.
+   * `brand` draws the symbol in safety orange. `mono` draws it in the text color, for a surface where
+   * the orange does not hold, such as a primary button.
    */
   tone?: 'brand' | 'mono'
 }
@@ -32,7 +32,6 @@ function BrandImage({
   ...props
 }: SymbolProps & { lockup: LockupName; slot: string }) {
   const { width, height, shapes } = lockups[lockup]
-  const gradient = useId()
   const colored = tone === 'brand' && lockup !== 'wordmark'
   return (
     <svg
@@ -44,17 +43,10 @@ function BrandImage({
       className={className}
       {...props}
     >
-      {colored && (
-        <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
-          {logoSettings.gradient.map((stop) => (
-            <stop key={stop.offset} offset={stop.offset} stopColor={stop.color} />
-          ))}
-        </linearGradient>
-      )}
       {shapes.map((shape) => (
         <path
           key={shape.part}
-          fill={colored && shape.part === 'symbol' ? `url(#${gradient})` : undefined}
+          fill={colored && shape.part === 'symbol' ? brandColors.orange : undefined}
           fillRule="evenodd"
           transform={shape.transform}
           d={shape.d}

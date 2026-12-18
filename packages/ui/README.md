@@ -67,10 +67,10 @@ components, higher-level patterns, and blocks are installed as application-owned
 layered under `base` so component defaults, utilities, and your own unlayered CSS win over it.
 `theme.css` never installs that global reset implicitly.
 
-`@astrale-os/ui/brand` draws the Astrale logo: the symbol in its orange gradient, and the name in
+`@astrale-os/ui/brand` draws the Astrale logo: the symbol in safety orange (`#FF5F00`), and the name in
 `currentColor`, so it takes the text color of its surface in every preset and in dark mode.
 `AstraleMark` is the symbol, `AstraleWordmark` the name, and `AstraleLogo` both
-(`layout="horizontal"` by default or `"stacked"`). On a surface where the gradient does not hold,
+(`layout="horizontal"` by default or `"stacked"`). On a surface where the orange does not hold,
 such as a primary button, `tone="mono"` draws the symbol in the text color too. Each is an image named
 "Astrale"; pass `aria-hidden` when visible text or the surrounding control already names it, such
 as a Home link with its own `aria-label`, so screen readers do not announce the name twice. Size
@@ -129,15 +129,18 @@ and MCP clients only trust icons from the server's origin.
 | ------------- | ------------------------------------------ | --------------------------- |
 | `tile-blue/`  | The white symbol on the brand blue         | One-color surfaces          |
 | `tile-black/` | The white symbol on black                  | The back-office             |
-| `tile-night/` | The orange symbol on the navy of the dark site | Home screens and other systems that tile every icon |
-| `symbol-gradient/` | The orange symbol, transparent background | Browser tabs, on light and dark surfaces alike |
+| `tile-orange/` | The white symbol on safety orange, with a smaller disc | Browser tabs, home screens and PWAs of the Astrale apps |
+| `tile-night/` | The orange symbol on the navy of the dark site | Systems that tile every icon on a dark ground |
+| `symbol-orange/` | The orange symbol, transparent background | Light and dark surfaces alike |
 | `symbol-blue/`  | The blue symbol, transparent background  | Light surfaces of a client  |
 | `symbol-white/` | The white symbol, transparent background | Dark surfaces of a client   |
 
 Each tile folder holds `favicon.svg`, `favicon.ico` (16, 32, 48), `favicon-{16,32,48,96,192,512}.png`
-and `apple-touch-icon.png` (180, full bleed); `tile-blue/` and `tile-night/` add the macOS app icon,
-`icon.icns` and its 1024px `icon.png`. The night one, the desktop app's, draws the symbol larger. The symbol folders hold `favicon.svg` and
-`favicon-{16,32,48,96,192,512}.png` only (`symbol-gradient/` has a `favicon.ico` too, and no 512).
+and `apple-touch-icon.png` (180, full bleed); `tile-blue/` adds the macOS app icon,
+`icon.icns` and its 1024px `icon.png`. The desktop app's macOS icon, the white symbol on the traditional orange gradient,
+is on [brand.astrale.ai](https://brand.astrale.ai) (`tile-gradient/`): too heavy for the package. The orange tile draws
+the disc inside the symbol smaller (`logoSettings.symbol.faviconDisc`), so its ring still reads on a 16px tab. The symbol
+folders hold `favicon.svg` and `favicon-{16,32,48,96,192,512}.png` only (`symbol-orange/` has a `favicon.ico` too).
 The blue and white ones are for a client that draws the icon on its own surface and picks one per
 theme, such as MCP `icons` with `theme: 'light'` (blue) and
 `theme: 'dark'` (white).

@@ -19,7 +19,7 @@ Generates one Astrale logo file, or one file per size.
 
   --lockup      symbol | wordmark | horizontal | stacked | tile   (default: horizontal)
   --color       ${Object.keys(logoColors).join(' | ')}   (default: light)
-                light and dark are the logo in its gradient, for a light and a dark surface
+                light and dark are the logo in safety orange, for a light and a dark surface
   --background  transparent | ${Object.keys(backgroundColors).join(' | ')}   (default: transparent)
   --format      svg | png | ico | icns   (default: svg; ico and icns need --lockup tile)
   --size        pixel width, or a comma-separated list (png); tile side (tile)
@@ -70,7 +70,7 @@ if ((format === 'ico' || format === 'icns') && lockup !== 'tile')
   fail(`${format} needs --lockup tile`)
 if (lockup === 'tile' && background === 'transparent') fail('A tile needs a --background color')
 if (legacy && (color === 'light' || color === 'dark'))
-  fail('The legacy logo has no gradient: choose blue, black or white')
+  fail('The legacy logo has no orange: choose blue, black or white')
 const contrast = contrastProblem(color, background)
 if (contrast !== null) fail(contrast)
 
