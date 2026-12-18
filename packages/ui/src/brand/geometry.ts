@@ -14,11 +14,17 @@
  * name: `WORDMARK_PATH` is an outline, redrawn with `pnpm brand:name` after a change to `name`.
  */
 export const logoSettings = {
-  /** The round hole of the symbol and the disc inside it: radii, in the 100-unit design square. */
-  symbol: { hole: 26, disc: 18 },
+  /**
+   * The round hole of the symbol and the disc inside it: radii, in the 100-unit design square. A
+   * favicon draws a smaller disc (`faviconDisc`), so the ring between them still reads at 16 px.
+   */
+  symbol: { hole: 26, disc: 18, faviconDisc: 16 },
   /** Thickness taken off every edge of the name's letters, in units of the horizontal lockup. */
   name: { trim: 0.7, scale: 0.690094 },
-  /** The symbol's gradient, from the top left corner of its bounds to the bottom right one. */
+  /**
+   * The traditional orange, a gradient from the top left corner to the bottom right one: the tile of
+   * the macOS app icon. The logo itself is drawn in `brandColors.orange`.
+   */
   gradient: [
     { offset: 0, color: '#F7A456' },
     { offset: 0.5, color: '#EA6A3A' },
@@ -33,9 +39,15 @@ const SYMBOL_OUTLINE =
 const circle = (radius: number) =>
   `M${50 - radius} 50A${radius} ${radius} 0 1 0 ${50 + radius} 50A${radius} ${radius} 0 1 0 ${50 - radius} 50Z`
 
+/** The symbol with a disc of `disc`: the nut, its hole and the disc inside. Even-odd rule. */
+const symbolPath = (disc: number) =>
+  SYMBOL_OUTLINE + circle(logoSettings.symbol.hole) + circle(disc)
+
 /** The symbol: the nut, its hole and the disc inside. Fill it with the even-odd rule. */
-export const SYMBOL_PATH =
-  SYMBOL_OUTLINE + circle(logoSettings.symbol.hole) + circle(logoSettings.symbol.disc)
+export const SYMBOL_PATH = symbolPath(logoSettings.symbol.disc)
+
+/** The symbol of a favicon, with the smaller disc that keeps its ring legible on a browser tab. */
+export const FAVICON_SYMBOL_PATH = symbolPath(logoSettings.symbol.faviconDisc)
 
 /**
  * "Astrale" outlined in Lexend Bold and thinned by `logoSettings.name.trim`, baseline at y = 0.
@@ -54,8 +66,12 @@ export const LEGACY_SYMBOL_PATH = SYMBOL_OUTLINE + circle(22)
 export const LEGACY_WORDMARK_PATH =
   'M17.18 0L-0.10 0L28.39-72.00L43.20-72.00L71.49 0L53.79 0L48.65-13.78L22.32-13.78L17.18 0ZM27.26-26.95L43.82-26.95L40.22-36.51Q39.39-38.67 38.57-41.14Q37.75-43.61 36.93-46.29L36.93-46.29Q36.21-48.45 35.59-50.61L35.59-50.61Q34.87-48.34 34.25-46.29L34.25-46.29Q33.43-43.82 32.50-41.40Q31.58-38.98 30.75-36.41L30.75-36.41L27.26-26.95ZM97.10 1.03L97.10 1.03Q89.07 1.03 82.95-1.54Q76.83-4.11 73.23-8.43L73.23-8.43L83.21-17.07Q86.40-13.89 90.41-12.39Q94.42-10.90 98.02-10.90L98.02-10.90Q99.46-10.90 100.59-11.21Q101.73-11.52 102.50-12.09Q103.27-12.65 103.68-13.42Q104.09-14.19 104.09-15.22L104.09-15.22Q104.09-17.28 102.24-18.41L102.24-18.41Q101.31-18.93 99.15-19.65Q96.99-20.37 93.60-21.29L93.60-21.29Q88.77-22.53 85.22-24.22Q81.67-25.92 79.41-28.18L79.41-28.18Q77.35-30.34 76.22-32.97Q75.09-35.59 75.09-38.88L75.09-38.88Q75.09-42.69 76.89-45.77Q78.69-48.86 81.72-51.12Q84.75-53.38 88.71-54.57Q92.67-55.75 96.89-55.75L96.89-55.75Q101.42-55.75 105.53-54.72Q109.65-53.69 113.19-51.84Q116.74-49.99 119.52-47.42L119.52-47.42L110.88-37.75Q109.03-39.50 106.71-40.89Q104.40-42.27 101.93-43.10Q99.46-43.92 97.41-43.92L97.41-43.92Q95.86-43.92 94.68-43.66Q93.50-43.41 92.67-42.84Q91.85-42.27 91.44-41.50Q91.03-40.73 91.03-39.70L91.03-39.70Q91.03-38.67 91.59-37.75Q92.16-36.82 93.19-36.21L93.19-36.21Q94.22-35.59 96.48-34.82Q98.74-34.05 102.65-32.91L102.65-32.91Q107.49-31.58 110.98-29.93Q114.48-28.29 116.54-26.02L116.54-26.02Q118.18-24.27 119.01-21.96Q119.83-19.65 119.83-16.97L119.83-16.97Q119.83-11.73 116.90-7.66Q113.97-3.60 108.82-1.29Q103.68 1.03 97.10 1.03ZM150.58 0L134.13 0L134.13-40.22L124.46-40.22L124.46-54.62L134.13-54.62L134.13-68.40L150.58-68.40L150.58-54.62L161.18-54.62L161.18-40.22L150.58-40.22L150.58 0ZM187.10 0L170.54 0L170.54-54.62L186.17-54.62L186.48-46.29Q187.10-47.21 187.92-48.14L187.92-48.14Q190.70-51.63 194.50-53.69Q198.31-55.75 202.63-55.75L202.63-55.75Q204.48-55.75 206.07-55.44Q207.67-55.13 209.01-54.72L209.01-54.72L204.48-36.51Q203.35-37.23 201.45-37.70Q199.54-38.16 197.49-38.16L197.49-38.16Q195.22-38.16 193.27-37.39Q191.31-36.62 189.98-35.18Q188.64-33.74 187.87-31.78Q187.10-29.83 187.10-27.36L187.10-27.36L187.10 0ZM235.23 0.93L235.23 0.93Q228.34 0.93 222.94-2.73Q217.54-6.38 214.35-12.81Q211.17-19.23 211.17-27.36L211.17-27.36Q211.17-35.69 214.35-42.07Q217.54-48.45 223.10-52.10Q228.65-55.75 235.75-55.75L235.75-55.75Q239.66-55.75 242.90-54.62Q246.14-53.49 248.61-51.53L248.61-51.53Q250.56-49.89 252-48.03L252-48.03L252-54.62L268.35-54.62L268.35 0L251.69 0L251.69-6.48Q250.15-4.73 248.19-3.29L248.19-3.29Q245.52-1.34 242.23-0.21Q238.94 0.93 235.23 0.93ZM239.76-12.96L239.76-12.96Q243.57-12.96 246.34-14.71Q249.12-16.46 250.66-19.70Q252.21-22.94 252.21-27.36Q252.21-31.78 250.66-35.02Q249.12-38.26 246.34-40.06Q243.57-41.86 239.76-41.86L239.76-41.86Q236.06-41.86 233.33-40.06Q230.61-38.26 229.06-35.02Q227.52-31.78 227.52-27.36Q227.52-22.94 229.06-19.70Q230.61-16.46 233.33-14.71Q236.06-12.96 239.76-12.96ZM299.42 0L282.96 0L282.96-76.11L299.42-76.11L299.42 0ZM339.12 1.03L339.12 1.03Q330.07 1.03 323.38-2.62Q316.70-6.27 312.99-12.60Q309.29-18.93 309.29-27.05L309.29-27.05Q309.29-33.33 311.35-38.57Q313.41-43.82 317.11-47.67Q320.81-51.53 325.90-53.64Q330.99-55.75 337.06-55.75L337.06-55.75Q342.82-55.75 347.61-53.69Q352.39-51.63 355.89-47.93Q359.38-44.23 361.23-39.19Q363.09-34.15 362.88-28.18L362.88-28.18L362.78-23.76L325.23-23.76Q325.75-22.01 326.67-20.47L326.67-20.47Q328.53-17.07 332.18-15.22Q335.83-13.37 340.87-13.37L340.87-13.37Q344.37-13.37 347.09-14.40Q349.82-15.43 353.01-17.90L353.01-17.90L360.72-6.99Q357.53-4.22 353.93-2.47Q350.33-0.72 346.58 0.15Q342.82 1.03 339.12 1.03ZM325.23-33.02L325.23-33.02L347.66-33.02L347.66-33.12Q347.45-35.69 346.06-37.70Q344.67-39.70 342.41-40.83Q340.15-41.97 337.27-41.97L337.27-41.97Q333.26-41.97 330.43-40.37Q327.60-38.78 326.16-35.79L326.16-35.79Q325.54-34.46 325.23-33.02Z'
 
-/** The solid colors of the brand. `blue` is the brand blue, fixed apart from any theme. */
+/**
+ * The solid colors of the brand. `orange` is the safety orange of the symbol, and `blue` the brand
+ * blue; both are fixed apart from any theme.
+ */
 export const brandColors = {
+  orange: '#FF5F00',
   blue: '#003B82',
   black: '#000000',
   white: '#FFFFFF',
@@ -70,12 +86,12 @@ export type BackgroundColor = keyof typeof backgroundColors
 
 /**
  * The colors of generated logo files. `light` and `dark` are the logo itself, for a light and for a
- * dark surface: the symbol in its gradient, the name in ink or in white. The others draw all of it
- * in one color, for a surface or a print where the gradient does not hold.
+ * dark surface: the symbol in orange, the name in ink or in white. The others draw all of it in one
+ * color, for a surface or a print where the orange does not hold.
  */
 export const logoColors = {
-  light: { symbol: 'gradient', name: '#14171D' },
-  dark: { symbol: 'gradient', name: brandColors.white },
+  light: { symbol: brandColors.orange, name: '#14171D' },
+  dark: { symbol: brandColors.orange, name: brandColors.white },
   blue: { symbol: brandColors.blue, name: brandColors.blue },
   black: { symbol: brandColors.black, name: brandColors.black },
   white: { symbol: brandColors.white, name: brandColors.white },
@@ -153,7 +169,7 @@ export type InlineColor = 'themed' | 'currentColor'
 export interface LogoOptions {
   readonly lockup: LockupName
   /**
-   * The colors of a file, or, for an SVG inlined in a page: `themed`, the symbol in its gradient and
+   * The colors of a file, or, for an SVG inlined in a page: `themed`, the symbol in orange and
    * the name in the text color, as the React components draw it, or `currentColor`, the whole logo in
    * the text color.
    */
@@ -164,6 +180,8 @@ export interface LogoOptions {
   readonly padding?: number
   /** Draws the logo as it was until December 2026. Defaults to false. */
   readonly legacy?: boolean
+  /** Draws the symbol in the traditional gradient, as until the safety orange. Defaults to false. */
+  readonly gradient?: boolean
 }
 
 const GRADIENT_ID = 'astrale-gradient'
@@ -172,26 +190,42 @@ const gradientDefinition = `<linearGradient id="${GRADIENT_ID}" x1="0" y1="0" x2
   .map(({ offset, color }) => `<stop offset="${offset}" stop-color="${color}"/>`)
   .join('')}</linearGradient>`
 
+interface PartOptions {
+  readonly legacy?: boolean
+  /** The symbol with its favicon disc. */
+  readonly favicon?: boolean
+  /** The symbol in the traditional gradient where it would be orange. */
+  readonly gradient?: boolean
+}
+
 /** One part of the logo as an SVG path, and the gradient it is filled with, if any. */
-function drawPart(part: Part, color: LogoColor | InlineColor, transform: string, legacy = false) {
-  const paint =
+function drawPart(
+  part: Part,
+  color: LogoColor | InlineColor,
+  transform: string,
+  { legacy = false, favicon = false, gradient = false }: PartOptions = {},
+) {
+  const orange =
     color === 'themed'
-      ? { symbol: 'gradient', name: 'currentColor' }[part]
+      ? { symbol: brandColors.orange, name: 'currentColor' }[part]
       : color === 'currentColor'
         ? color
         : logoColors[color][part]
-  const gradient = paint === 'gradient'
+  const shaded = gradient && part === 'symbol' && orange === brandColors.orange
+  const paint = shaded ? `url(#${GRADIENT_ID})` : orange
   // The legacy name is outlined for the nonzero rule.
   const rule = legacy && part === 'name' ? '' : ' fill-rule="evenodd"'
   const d =
     part === 'symbol'
       ? legacy
         ? LEGACY_SYMBOL_PATH
-        : SYMBOL_PATH
+        : favicon
+          ? FAVICON_SYMBOL_PATH
+          : SYMBOL_PATH
       : legacy
         ? LEGACY_WORDMARK_PATH
         : WORDMARK_PATH
-  return `${gradient ? gradientDefinition : ''}<path fill="${gradient ? `url(#${GRADIENT_ID})` : paint}"${rule} transform="${transform}" d="${d}"/>`
+  return `${shaded ? gradientDefinition : ''}<path fill="${paint}"${rule} transform="${transform}" d="${d}"/>`
 }
 
 /** A lockup as a standalone SVG document, at one CSS pixel per lockup unit. */
@@ -201,6 +235,7 @@ export function logoSvg({
   background = 'transparent',
   padding,
   legacy = false,
+  gradient = false,
 }: LogoOptions): string {
   if (color !== 'currentColor' && color !== 'themed') assertContrast(color, background)
   const { width, height, shapes, clearSpace } = lockups[lockup] as Lockup
@@ -213,7 +248,10 @@ export function logoSvg({
       : `<rect width="${round(outerWidth)}" height="${round(outerHeight)}" fill="${backgroundColors[background]}"/>`
   const drawing = shapes
     .map(({ part, transform }) =>
-      drawPart(part, color, `translate(${round(space)} ${round(space)}) ${transform}`, legacy),
+      drawPart(part, color, `translate(${round(space)} ${round(space)}) ${transform}`, {
+        legacy,
+        gradient,
+      }),
     )
     .join('')
   return svgDocument(outerWidth, outerHeight, surface + drawing)
@@ -223,8 +261,11 @@ export interface TileOptions {
   /** Side of the square canvas, in pixels. */
   readonly size: number
   readonly color: LogoColor
-  /** The tile's color, or none: the bare symbol on a transparent square. */
-  readonly background: BackgroundColor | 'transparent'
+  /**
+   * The tile's color, `gradient` for the traditional orange (`logoSettings.gradient`), or none: the
+   * bare symbol on a transparent square.
+   */
+  readonly background: TileBackground
   /** Corner radius over the tile side; 0 draws a square. */
   readonly radius: number
   /** Symbol width over the tile side. */
@@ -237,9 +278,16 @@ export interface TileOptions {
    * centring its bounds leaves it looking low on a large tile. Defaults to 0.
    */
   readonly optical?: number
+  /** Draws the symbol with its smaller favicon disc (`logoSettings.symbol.faviconDisc`). */
+  readonly favicon?: boolean
   /** Draws the symbol as it was until December 2026. Defaults to false. */
   readonly legacy?: boolean
+  /** Draws an orange symbol in the traditional gradient, as until the safety orange. */
+  readonly gradient?: boolean
 }
+
+/** What a tile can be filled with: a surface color, the traditional orange gradient, or nothing. */
+export type TileBackground = BackgroundColor | 'gradient' | 'transparent'
 
 /** The symbol centred on a solid tile, or on a transparent square: an app icon or a favicon. */
 export function tileSvg({
@@ -250,7 +298,9 @@ export function tileSvg({
   glyph,
   inset = 0,
   optical = 0,
+  favicon = false,
   legacy = false,
+  gradient = false,
 }: TileOptions): string {
   assertContrast(color, background)
   const side = size - 2 * inset
@@ -262,53 +312,56 @@ export function tileSvg({
   const surface =
     background === 'transparent'
       ? ''
-      : `<rect x="${round(inset)}" y="${round(inset)}" width="${round(side)}" height="${round(side)}"${corner} fill="${backgroundColors[background]}"/>`
+      : background === 'gradient'
+        ? `${gradientDefinition}<rect x="${round(inset)}" y="${round(inset)}" width="${round(side)}" height="${round(side)}"${corner} fill="url(#${GRADIENT_ID})"/>`
+        : `<rect x="${round(inset)}" y="${round(inset)}" width="${round(side)}" height="${round(side)}"${corner} fill="${backgroundColors[background]}"/>`
   return svgDocument(
     size,
     size,
     surface +
-      drawPart(
-        'symbol',
-        color,
-        `translate(${round(x)} ${round(y)}) scale(${round(scale, 4)})`,
+      drawPart('symbol', color, `translate(${round(x)} ${round(y)}) scale(${round(scale, 4)})`, {
         legacy,
-      ),
+        favicon,
+        gradient: gradient && background !== 'gradient',
+      }),
   )
 }
 
 /**
  * Why a logo cannot sit on a background, or null when it can. Blue and black are too close to read
- * on each other (2:1), and so is the end of the gradient on the brand blue (2.2:1): the logo goes
- * in white there.
+ * on each other (2:1), and so is the orange symbol on the brand blue: the logo goes in white there.
+ * On an orange tile, solid or gradient, only white reads.
  */
-export function contrastProblem(
-  color: LogoColor,
-  background: BackgroundColor | 'transparent',
-): string | null {
+export function contrastProblem(color: LogoColor, background: TileBackground): string | null {
   if (background === 'transparent') return null
   const needsWhite = color === 'light' || color === 'blue' || color === 'black'
-  const readable = needsWhite
-    ? background === 'white'
-    : background !== 'white' && !(color === 'dark' && background === 'blue')
+  const readable =
+    background === 'orange' || background === 'gradient'
+      ? color === 'white'
+      : needsWhite
+        ? background === 'white'
+        : background !== 'white' && !(color === 'dark' && background === 'blue')
   return readable ? null : `A ${color} logo lacks contrast on a ${background} background.`
 }
 
-function assertContrast(color: LogoColor, background: BackgroundColor | 'transparent'): void {
+function assertContrast(color: LogoColor, background: TileBackground): void {
   const problem = contrastProblem(color, background)
   if (problem !== null) throw new Error(problem)
 }
 
 /**
  * The name of a generated logo file, without its extension. The symbol alone is the same for light
- * and dark surfaces, so it is named after its gradient.
+ * and dark surfaces, so it is named after its orange, or its gradient in the files drawn before.
  */
 export function logoFileName(
   lockup: LockupName | 'tile',
   color: LogoColor,
-  background: BackgroundColor | 'transparent',
+  background: TileBackground,
+  gradient = false,
 ): string {
-  const gradient = logoColors[color].name !== logoColors[color].symbol
-  const shown = gradient && (lockup === 'symbol' || lockup === 'tile') ? 'gradient' : color
+  const twoColors = logoColors[color].name !== logoColors[color].symbol
+  const symbolName = gradient ? 'gradient' : 'orange'
+  const shown = twoColors && (lockup === 'symbol' || lockup === 'tile') ? symbolName : color
   return `astrale-${lockup}-${shown}${background === 'transparent' ? '' : `-on-${background}`}`
 }
 

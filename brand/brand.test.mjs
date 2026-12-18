@@ -17,21 +17,54 @@ test('the committed icon set is drawn from the current geometry and colors', asy
   assert.deepEqual(await checkIcons(), [])
 })
 
-test('the logo keeps its gradient on light and dark surfaces, and its name follows', () => {
+test('the logo keeps its safety orange on light and dark surfaces, and its name follows', () => {
   for (const [color, ink] of [
     ['light', '#14171D'],
     ['dark', '#FFFFFF'],
   ]) {
     const svg = logoSvg({ lockup: 'horizontal', color })
-    assert.equal(svg.match(/<stop /gu).length, logoSettings.gradient.length)
-    assert.equal(svg.match(/fill="url\(#astrale-gradient\)"/gu).length, 1)
+    assert.doesNotMatch(svg, /gradient/iu)
+    assert.equal(svg.match(new RegExp(`fill="${brandColors.orange}"`, 'gu')).length, 1)
     assert.match(svg, new RegExp(`fill="${ink}"`, 'u'))
+    // The files published before the safety orange keep the gradient.
+    const before = logoSvg({ lockup: 'horizontal', color, gradient: true })
+    assert.equal(before.match(/<stop /gu).length, logoSettings.gradient.length)
+    assert.equal(before.match(/fill="url\(#astrale-gradient\)"/gu).length, 1)
   }
-  assert.doesNotMatch(logoSvg({ lockup: 'horizontal', color: 'black' }), /gradient/iu)
+  assert.doesNotMatch(
+    logoSvg({ lockup: 'horizontal', color: 'black', gradient: true }),
+    /gradient/iu,
+  )
   assert.throws(() => logoSvg({ lockup: 'symbol', color: 'light', background: 'night' }))
   assert.throws(() => logoSvg({ lockup: 'symbol', color: 'dark', background: 'white' }))
-  assert.equal(logoFileName('symbol', 'dark', 'night'), 'astrale-symbol-gradient-on-night')
+  assert.equal(logoFileName('symbol', 'dark', 'night'), 'astrale-symbol-orange-on-night')
+  assert.equal(logoFileName('symbol', 'dark', 'night', true), 'astrale-symbol-gradient-on-night')
   assert.equal(logoFileName('stacked', 'dark', 'transparent'), 'astrale-stacked-dark')
+})
+
+test('a favicon is the white symbol on safety orange, with a smaller disc', () => {
+  const favicon = tileSvg({
+    size: 64,
+    color: 'white',
+    background: 'orange',
+    radius: 0.225,
+    glyph: 0.68,
+    favicon: true,
+  })
+  assert.match(
+    favicon,
+    new RegExp(`<rect [^>]*fill="${brandColors.orange}"/><path fill="#FFFFFF"`, 'u'),
+  )
+  const disc = logoSettings.symbol.faviconDisc
+  assert.match(favicon, new RegExp(`M${50 - disc} 50A${disc} ${disc} `, 'u'))
+  assert.throws(() =>
+    tileSvg({ size: 64, color: 'light', background: 'orange', radius: 0, glyph: 0.6 }),
+  )
+  const app = tileSvg({ size: 64, color: 'white', background: 'gradient', radius: 0, glyph: 0.6 })
+  assert.match(app, /<linearGradient [^>]*>.*<rect [^>]*fill="url\(#astrale-gradient\)"/u)
+  assert.throws(() =>
+    tileSvg({ size: 64, color: 'dark', background: 'gradient', radius: 0, glyph: 0.6 }),
+  )
 })
 
 test('the name is the Lexend outline thinned by the trim in the settings', () => {
@@ -53,7 +86,7 @@ test('an inlined logo takes the text color of its page', () => {
   assert.doesNotMatch(svg, /<rect/u)
   const themed = logoSvg({ lockup: 'horizontal', color: 'themed' })
   assert.equal(themed.match(/fill="currentColor"/gu)?.length, 1)
-  assert.equal(themed.match(/fill="url\(#astrale-gradient\)"/gu)?.length, 1)
+  assert.equal(themed.match(new RegExp(`fill="${brandColors.orange}"`, 'gu'))?.length, 1)
 })
 
 test('a logo never vanishes into its background', () => {
@@ -114,13 +147,28 @@ test('a tile centres the bounds of its symbol, or raises it toward its ring', ()
   assert.ok(Math.abs(place(0.5)(50) - 512 - ((50 - 46.05) / 2) * 6.9544) < 0.02)
 })
 
-test('brand.astrale.ai /v2/ differs from the current set only in the night macOS icon', () => {
+test('brand.astrale.ai /v2/ differs from /v3/ only in the night macOS icon', () => {
+  const inputs = (set) => new Map(set.map((file) => [file.path, file.input]))
+  const v3 = inputs(iconSet({ v3: true }))
+  const v2 = inputs(iconSet({ v2: true }))
+  assert.deepEqual([...v2.keys()], [...v3.keys()])
+  const changed = [...v3.keys()].filter((file) => v3.get(file) !== v2.get(file))
+  assert.deepEqual(changed, ['tile-night/icon.png', 'tile-night/icon.icns'])
+})
+
+test('the current set adds the orange and gradient tiles, and keeps the blue and black ones', () => {
   const inputs = (set) => new Map(set.map((file) => [file.path, file.input]))
   const now = inputs(iconSet())
-  const before = inputs(iconSet({ v2: true }))
-  assert.deepEqual([...before.keys()], [...now.keys()])
-  const changed = [...now.keys()].filter((file) => now.get(file) !== before.get(file))
-  assert.deepEqual(changed, ['tile-night/icon.png', 'tile-night/icon.icns'])
+  const v3 = inputs(iconSet({ v3: true }))
+  for (const file of v3.keys()) {
+    if (/^(tile-blue|tile-black|symbol-blue|symbol-white)\//u.test(file)) {
+      assert.equal(now.get(file), v3.get(file), file)
+    }
+  }
+  assert.ok(now.has('tile-orange/favicon.svg'))
+  assert.ok(now.has('tile-gradient/icon.icns'))
+  assert.ok(!now.has('tile-night/icon.icns'))
+  assert.ok(!now.has('symbol-gradient/favicon.svg'))
 })
 
 test('ICO and ICNS files hold the PNG images they declare', () => {

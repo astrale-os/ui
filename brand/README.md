@@ -12,16 +12,19 @@ This folder is repository tooling: it is not published, only what it generates i
 | --------------- | --------------------------------------- | ------------------------------------------------------------------- |
 | `symbol.hole`   | `26`                                    | Radius of the round hole. It was 22: the edge around it is thinner  |
 | `symbol.disc`   | `18`                                    | Radius of the disc in the hole, which leaves an empty ring of 8     |
+| `symbol.faviconDisc` | `16`                              | The disc of the favicons, smaller so the ring reads at 16px         |
 | `name.trim`     | `0.7`                                   | Thickness taken off every edge of the letters, in lockup units      |
-| `gradient`      | `#F7A456`, `#EA6A3A` (half), `#CC3E2A`  | The symbol's gradient, from its top left corner to its bottom right |
+| `gradient`      | `#F7A456`, `#EA6A3A` (half), `#CC3E2A`  | The traditional orange: the tile of the desktop app's macOS icon    |
+
+The symbol's color is `brandColors.orange`, safety orange `#FF5F00`.
 
 The symbol is a nut in a 100-unit square centred on (50, 50); its outside edge has not changed. The
 name is "Astrale" in Lexend Bold, outlined (`LEGACY_WORDMARK_PATH`), then thinned. In color, the name is
-`#14171D` on light surfaces and white on dark ones; the symbol keeps its gradient on both.
+`#14171D` on light surfaces and white on dark ones; the symbol keeps its orange on both.
 
 To change the logo:
 
-1. Edit `logoSettings`. The symbol and the gradient follow at once.
+1. Edit `logoSettings` or `brandColors`. The symbol and its colors follow at once.
 2. After a change to `name`, run `pnpm brand:name` (it needs [uv](https://docs.astral.sh/uv/)): it
    redraws `WORDMARK_PATH` from the Lexend outline. `name.py` says how.
 3. Run `pnpm brand:build`, and bump `VERSION` in `site.mjs` (see below).
@@ -42,7 +45,7 @@ pnpm brand --help
 | -------------- | ---------------------------------------------------------- |
 | `--lockup`     | `symbol`, `wordmark`, `horizontal`, `stacked`, `tile`      |
 | `--color`      | `light` and `dark` (the logo on a light or a dark surface), or one color: `blue` (`#003B82`), `black`, `white` |
-| `--background` | `transparent`, `blue`, `black`, `white`, `night` (`#080F24`) |
+| `--background` | `transparent`, `orange` (`#FF5F00`), `blue`, `black`, `white`, `night` (`#080F24`) |
 | `--format`     | `svg`, `png`, `ico` and `icns` (the last two with `tile`)  |
 | `--size`       | PNG width, or a comma-separated list; the side of a tile   |
 | `--padding`    | Space around a lockup; defaults to its clear space on a background |
@@ -61,7 +64,7 @@ as `@astrale-os/ui/brand/icons/`. `pnpm brand:check` (part of `pnpm check`) fail
 set no longer matches the geometry, the colors or the renderer, or when a file was edited by hand.
 Change the set in `icons.mjs`, then run `pnpm brand:build` and commit the result.
 
-The macOS icons sit on Apple's 1024px grid, an 824px tile. The night tile's, the desktop app's icon,
+The macOS icons sit on Apple's 1024px grid, an 824px tile. The gradient tile's, the desktop app's icon,
 draws the symbol at 74% of the tile, as the apps beside it in the Dock draw theirs, and raises it
 halfway from the centre of its bounds to the centre of its ring (`optical: 0.5` in `tileSvg`), so it
 looks centred. The blue tile's keeps 60%.
@@ -73,11 +76,12 @@ generator runs the same on Linux CI and macOS.
 
 `pnpm brand:site` builds the public brand site into `brand/dist/`: every lockup in every allowed
 color and background (SVG, and PNG at the usual widths), social profile formats, the app icon set,
-a zip of everything and an index page with the usage rules. Files live under `/v3/`; bump
+a zip of everything and an index page with the usage rules. Files live under `/v4/`; bump
 `VERSION` in `site.mjs` whenever a published file changes, so links already shared keep working. A
-deployment replaces the whole site, so the build also writes `/v2/` and `/v1/`, byte for byte as they
-were: a new version must keep writing the ones before it. `/v2/` differs from `/v3/` only in the night
-tile's macOS icon, which then drew the symbol at 60% of the tile.
+deployment replaces the whole site, so the build also writes `/v3/`, `/v2/` and `/v1/`, byte for byte
+as they were: a new version must keep writing the ones before it (`gradient: true` in `logoSvg` and
+`tileSvg`, `iconSet({ v3: true })`). `/v3/` is the logo in its gradient, before the safety orange;
+`/v2/` differs from it only in the night tile's macOS icon, which then drew the symbol at 60% of the tile.
 
 Cloudflare deploys the site (`brand/wrangler.jsonc`, Worker `astrale-brand`) through Workers
 Builds, connected to this repository: on each push to main that changes `brand/` or
