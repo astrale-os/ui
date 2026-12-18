@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-beta.58](https://github.com/astrale-os/ui/compare/v1.0.0-beta.57...v1.0.0-beta.58) (2026-12-18)
+
+
+### Features
+
+* **ui:** draw the logo in safety orange, with an orange favicon tile ([#282](https://github.com/astrale-os/ui/issues/282)) ([5ac48b8](https://github.com/astrale-os/ui/commit/5ac48b8af0b2b322ebd08d1f116b8bcd22714649))
+
 ## [1.0.0-beta.57](https://github.com/astrale-os/ui/compare/v1.0.0-beta.56...v1.0.0-beta.57) (2026-12-11)
 
 
