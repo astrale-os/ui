@@ -102,7 +102,7 @@ jobs:
           bun-version-file: .bun-version
       - name: Run the complete non-browser qualification
         run: |
-          pnpm check
+          pnpm verify
           pnpm test:components
           pnpm test:registry-behavior
           pnpm test:security

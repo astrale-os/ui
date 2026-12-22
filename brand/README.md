@@ -60,7 +60,7 @@ playground's **Logo** sheet does the same in the browser, for SVG and PNG.
 ## The icon set
 
 `pnpm brand:build` writes the icons applications serve to `packages/ui/src/brand/icons/`, published
-as `@astrale-os/ui/brand/icons/`. `pnpm brand:check` (part of `pnpm check`) fails when the committed
+as `@astrale-os/ui/brand/icons/`. `pnpm brand:check` (part of `pnpm verify`) fails when the committed
 set no longer matches the geometry, the colors or the renderer, or when a file was edited by hand.
 Change the set in `icons.mjs`, then run `pnpm brand:build` and commit the result.
 
