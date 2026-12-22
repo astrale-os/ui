@@ -58,17 +58,17 @@ jobs:
           case "$CI_SCOPE" in
             docs-only) pnpm format:check ;;
             domain-only) pnpm format:check && pnpm domain:check ;;
-            request-tooling) pnpm format:check && pnpm lint && pnpm request:check ;;
+            request-tooling) pnpm format:check && pnpm lint:code && pnpm request:check ;;
             family-scoped)
               pnpm build
               pnpm format:check
-              pnpm lint
+              pnpm lint:code
               pnpm typecheck
               pnpm request:check
               pnpm registry:check
               pnpm playground:typecheck
               ;;
-            global-ui) pnpm check ;;
+            global-ui) pnpm verify ;;
           esac
 
   package-and-registry:
@@ -112,7 +112,7 @@ jobs:
       - run: pnpm --dir domain install --frozen-lockfile
       - run: pnpm --dir domain typecheck
       - run: pnpm --dir domain test
-      - run: pnpm --dir domain lint
+      - run: pnpm --dir domain lint:code
       - run: pnpm --dir domain build
       - run: pnpm --dir domain package
 

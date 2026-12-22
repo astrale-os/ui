@@ -527,7 +527,7 @@ jobs:
               pnpm playground:typecheck
               ;;
             global-ui)
-              pnpm check
+              pnpm verify
               pnpm test:registry-behavior
               ;;
             *) echo "Unknown qualification plan: $plan" >&2; exit 1 ;;
@@ -580,7 +580,7 @@ jobs:
               pnpm test:registry-behavior
               pnpm playground:typecheck
               ;;
-            global-ui) pnpm check && pnpm test:registry-behavior ;;
+            global-ui) pnpm verify && pnpm test:registry-behavior ;;
             *) echo "Unknown qualification plan: $plan" >&2; exit 1 ;;
           esac
       - name: Preserve the consumed successful fallback before preview

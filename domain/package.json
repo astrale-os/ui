@@ -65,7 +65,7 @@
   "scripts": {
     "deploy": "astrale-domain deploy",
     "build": "astrale-domain build",
-    "lint": "astrale-domain lint",
+    "lint:code": "astrale-domain lint",
     "lint:fix": "astrale-domain lint --fix",
     "package": "astrale-domain package",
     "typecheck": "bun check --no-script -p tsconfig.json",

@@ -55,7 +55,7 @@ test('the workspace separates its public runtime package from its control-plane 
   const workspace = await readFile('pnpm-workspace.yaml', 'utf8')
 
   assert.equal(root.private, true)
-  assert.match(root.scripts.check, /^pnpm build && /u)
+  assert.match(root.scripts.verify, /^pnpm build && /u)
   assert.equal(manifest.name, '@astrale-os/ui')
   assert.equal(manifest.private, undefined)
   assert.equal(manifest.license, 'MIT')

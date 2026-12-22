@@ -126,7 +126,7 @@ for the UI ecosystem's authenticated request coordination and SDK-backed graph b
 ```bash
 bash scripts/setup/setup.sh
 pnpm playground:dev
-pnpm check
+pnpm verify
 pnpm qualify
 ```
 
