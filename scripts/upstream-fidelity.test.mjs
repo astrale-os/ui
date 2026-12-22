@@ -158,9 +158,13 @@ test('owned bodies match upstream after reversing declared adaptations and impor
       await writeFile(sourceTarget, source)
       await writeFile(restoredTarget, await readFile(hook.implementation, 'utf8'))
     }
-    const formatted = spawnSync('pnpm', ['exec', 'oxfmt', '--write', temporary], {
-      encoding: 'utf8',
-    })
+    const formatted = spawnSync(
+      'bun',
+      ['fmt', '--no-script', '--config', path.resolve('oxfmt.config.ts'), temporary],
+      {
+        encoding: 'utf8',
+      },
+    )
     assert.equal(formatted.status, 0, formatted.stderr)
     for (const component of provenance.components) {
       const name = `${component.address.slice(8)}.tsx`
@@ -270,9 +274,13 @@ test('the React Aria color picker differs only by owned imports and formatting',
       await writeFile(path.join(temporary, 'source', filename), source)
       await writeFile(path.join(temporary, 'implementation', filename), implementation)
     }
-    const formatted = spawnSync('pnpm', ['exec', 'oxfmt', '--write', temporary], {
-      encoding: 'utf8',
-    })
+    const formatted = spawnSync(
+      'bun',
+      ['fmt', '--no-script', '--config', path.resolve('oxfmt.config.ts'), temporary],
+      {
+        encoding: 'utf8',
+      },
+    )
     assert.equal(formatted.status, 0, formatted.stderr)
     for (const filename of Object.keys(reactAriaProvenance.files)) {
       assert.equal(
@@ -311,9 +319,13 @@ test('the status heatmap differs only by owned imports and formatting', async ()
       await writeFile(path.join(temporary, 'source', filename), source)
       await writeFile(path.join(temporary, 'implementation', filename), implementation)
     }
-    const formatted = spawnSync('pnpm', ['exec', 'oxfmt', '--write', temporary], {
-      encoding: 'utf8',
-    })
+    const formatted = spawnSync(
+      'bun',
+      ['fmt', '--no-script', '--config', path.resolve('oxfmt.config.ts'), temporary],
+      {
+        encoding: 'utf8',
+      },
+    )
     assert.equal(formatted.status, 0, formatted.stderr)
     for (const filename of Object.keys(heatmapProvenance.files)) {
       assert.equal(
@@ -536,9 +548,13 @@ test('the 8StarLabs status monitor has only the declared Astrale adaptation', as
       await writeFile(path.join(temporary, 'source', filename), source)
       await writeFile(path.join(temporary, 'implementation', filename), implementation)
     }
-    const formatted = spawnSync('pnpm', ['exec', 'oxfmt', '--write', temporary], {
-      encoding: 'utf8',
-    })
+    const formatted = spawnSync(
+      'bun',
+      ['fmt', '--no-script', '--config', path.resolve('oxfmt.config.ts'), temporary],
+      {
+        encoding: 'utf8',
+      },
+    )
     assert.equal(formatted.status, 0, formatted.stderr)
     for (const filename of Object.keys(statusMonitorProvenance.files)) {
       assert.equal(
@@ -983,9 +999,13 @@ test('the chadcn environment variables block has only the declared Astrale adapt
       await writeFile(path.join(temporary, 'source', filename), source)
       await writeFile(path.join(temporary, 'implementation', filename), implementation)
     }
-    const formatted = spawnSync('pnpm', ['exec', 'oxfmt', '--write', temporary], {
-      encoding: 'utf8',
-    })
+    const formatted = spawnSync(
+      'bun',
+      ['fmt', '--no-script', '--config', path.resolve('oxfmt.config.ts'), temporary],
+      {
+        encoding: 'utf8',
+      },
+    )
     assert.equal(formatted.status, 0, formatted.stderr)
     for (const [filename, file] of Object.entries(envVariablesProvenance.files)) {
       if (!file.implementation) continue
@@ -1688,9 +1708,13 @@ test('the Logpilot log viewer has only the declared Astrale adaptation', async (
       await writeFile(path.join(temporary, 'source', filename), source)
       await writeFile(path.join(temporary, 'implementation', filename), implementation)
     }
-    const formatted = spawnSync('pnpm', ['exec', 'oxfmt', '--write', temporary], {
-      encoding: 'utf8',
-    })
+    const formatted = spawnSync(
+      'bun',
+      ['fmt', '--no-script', '--config', path.resolve('oxfmt.config.ts'), temporary],
+      {
+        encoding: 'utf8',
+      },
+    )
     assert.equal(formatted.status, 0, formatted.stderr)
     for (const [filename, file] of Object.entries(logViewerProvenance.files)) {
       if (!file.implementation) continue

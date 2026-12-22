@@ -1,6 +1,4 @@
-import { defineConfig } from 'oxlint'
-
-export default defineConfig({
+export default {
   rules: {
     'no-unused-vars': [
       'error',
@@ -51,4 +49,4 @@ export default defineConfig({
       },
     },
   ],
-})
+}

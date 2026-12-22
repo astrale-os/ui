@@ -52,8 +52,8 @@ for (const items of coreFamilies.values()) {
 }
 await writeFile('registry/core-catalog.json', `${JSON.stringify(coreCatalog, null, 2)}\n`, 'utf8')
 const format = spawnSync(
-  'pnpm',
-  ['exec', 'oxfmt', '--write', 'registry/registry.json', 'registry/core-catalog.json'],
+  'bun',
+  ['fmt', '--no-script', 'registry/registry.json', 'registry/core-catalog.json'],
   { encoding: 'utf8' },
 )
 assert.equal(format.status, 0, format.stderr || format.stdout)

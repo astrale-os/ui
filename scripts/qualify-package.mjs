@@ -157,7 +157,7 @@ try {
       'react@19.2.8',
       'react-dom@19.2.8',
       'vite@8.1.1',
-      'typescript@7.0.2',
+      'typescript@7.1.2',
       '@types/react@19.2.18',
       '@types/react-dom@19.2.3',
     ],
