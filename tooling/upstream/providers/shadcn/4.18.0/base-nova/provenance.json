@@ -366,7 +366,8 @@
       "implementation": "packages/ui/src/menu/context-menu/index.tsx",
       "adaptation": "astrale-revision",
       "adaptationNotes": [
-        "Bind the floating layer to the public --ui-z-floating token (50, the upstream value) so floating elements keep stacking by mount order while the toast viewport sits above them."
+        "Bind the floating layer to the public --ui-z-floating token (50, the upstream value) so floating elements keep stacking by mount order while the toast viewport sits above them.",
+        "Make a group label outside its group render inside a group it adds, instead of failing the whole View with the Base UI MenuGroupContext error #31; inside a Group or RadioGroup it renders as upstream."
       ],
       "disposition": "owned-runtime"
     },
@@ -447,7 +448,8 @@
       "implementation": "packages/ui/src/menu/dropdown-menu/index.tsx",
       "adaptation": "astrale-revision",
       "adaptationNotes": [
-        "Bind the floating layer to the public --ui-z-floating token (50, the upstream value) so floating elements keep stacking by mount order while the toast viewport sits above them."
+        "Bind the floating layer to the public --ui-z-floating token (50, the upstream value) so floating elements keep stacking by mount order while the toast viewport sits above them.",
+        "Make a group label outside its group render inside a group it adds, instead of failing the whole View with the Base UI MenuGroupContext error #31; inside a Group or RadioGroup it renders as upstream."
       ],
       "disposition": "owned-runtime"
     },
