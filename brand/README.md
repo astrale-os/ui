@@ -83,9 +83,9 @@ as they were: a new version must keep writing the ones before it (`gradient: tru
 `tileSvg`, `iconSet({ v3: true })`). `/v3/` is the logo in its gradient, before the safety orange;
 `/v2/` differs from it only in the night tile's macOS icon, which then drew the symbol at 60% of the tile.
 
-Cloudflare deploys the site (`brand/wrangler.jsonc`, Worker `astrale-brand`) through Workers
+Cloudflare deploys the site (`brand/cloudflare.config.ts`, Worker `astrale-brand`) through Workers
 Builds, connected to this repository: on each push to main that changes `brand/` or
 `packages/ui/src/brand/`, it runs `pnpm install --frozen-lockfile && pnpm brand:site` (build variable `NODE_VERSION=26`), then
-`npx --yes wrangler@4.123.0 deploy --config brand/wrangler.jsonc`. The build settings live on the Worker in the
+`cd brand && npx --yes cf@1.1.0 deploy dist`. The build settings live on the Worker in the
 Cloudflare dashboard (Settings > Build), and no Cloudflare credential is stored in GitHub.
 `.github/workflows/brand.yml` only checks that the site still builds, on pull requests and on main.
