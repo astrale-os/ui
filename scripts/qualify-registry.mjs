@@ -159,7 +159,7 @@ try {
             '@types/react': '19.2.18',
             '@types/react-dom': '19.2.3',
             tailwindcss: '4.3.3',
-            typescript: '7.0.2',
+            typescript: '7.1.2',
           },
           packageManager: 'pnpm@12.1.0',
         },

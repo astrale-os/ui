@@ -436,8 +436,8 @@ test('tracks the strict lock policy and pinned repository toolchain', async () =
   assert.equal(tarballs.length, 2)
   assert.deepEqual([...new Set(tarballs.map((value) => new URL(value).protocol))], ['https:'])
   assert.deepEqual([...new Set(tarballs.map((value) => new URL(value).hostname))], ['npm.jsr.io'])
-  assert.equal(root.devDependencies.oxfmt, '0.67.0')
-  assert.equal(root.devDependencies.oxlint, '1.78.0')
+  assert.equal(root.devDependencies.oxfmt, undefined)
+  assert.equal(root.devDependencies.oxlint, undefined)
 })
 
 test('uses TypeScript 7 with tsc throughout the rebuilt workspace', async () => {
@@ -451,7 +451,7 @@ test('uses TypeScript 7 with tsc throughout the rebuilt workspace', async () => 
   )
 
   for (const [file, manifest] of manifests) {
-    assert.equal(manifest.devDependencies?.typescript, '7.0.2', `${file} TypeScript version`)
+    assert.equal(manifest.devDependencies?.typescript, '7.1.2', `${file} TypeScript version`)
     assert.equal(
       manifest.devDependencies?.['@typescript/native-preview'],
       undefined,

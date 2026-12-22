@@ -116,7 +116,7 @@ await writeFile(
     2,
   )}\n`,
 )
-const format = spawnSync('pnpm', ['exec', 'oxfmt', '--write', 'registry/components'], {
+const format = spawnSync('bun', ['fmt', '--no-script', 'registry/components'], {
   encoding: 'utf8',
 })
 assert.equal(format.status, 0, format.stderr || format.stdout)

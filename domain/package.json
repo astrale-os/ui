@@ -72,16 +72,14 @@
     "test": "vitest run --config vitest.config.ts"
   },
   "dependencies": {
-    "@astrale-os/sdk": "0.6.0-beta.91",
+    "@astrale-os/sdk": "0.6.0-beta.114",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@astrale-os/adapter-cloudflare": "0.5.0-beta.246",
-    "@astrale-os/ox": ">=0.1.4 <1.0.0",
+    "@astrale-os/adapter-cloudflare": "0.5.0-beta.269",
     "@types/node": "^24.10.0",
-    "bun": "1.4.4",
-    "oxlint": "1.79.0",
-    "typescript": "7.0.2",
+    "bun": "1.5.0",
+    "typescript": "7.1.2",
     "vitest": "^5.0.5"
   },
   "engines": {

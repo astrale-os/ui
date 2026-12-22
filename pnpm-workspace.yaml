@@ -13,11 +13,16 @@ minimumReleaseAgeStrict: true
 minimumReleaseAgeIgnoreMissingTime: false
 trustLockfile: false
 minimumReleaseAgeExclude:
+  # Our own packages.
   - '@astrale-os/*'
   - '@astrale-domains/*'
   - '@astrale/*'
   - '@jsr/astrale__*'
-  - 'create-astrale-domain'
+  # Bun and TypeScript: the only third-party exceptions.
+  - bun
+  - '@oven/*'
+  - typescript
+  - '@typescript/*'
 
 # Never install implicitly before `pnpm run` or `pnpm exec`.
 verifyDepsBeforeRun: false

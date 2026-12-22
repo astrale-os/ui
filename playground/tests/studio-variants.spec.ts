@@ -22,6 +22,10 @@ function groupBy<T>(values: readonly T[], key: (value: T) => string) {
   return groups
 }
 
+// TypeScript 7.1 types this registry JSON loosely: name the fields read here.
+const registryItems = registry.items as ReadonlyArray<{
+  meta: { provider: string; canonicalAddress: string }
+}>
 const byKind = groupBy(catalog, (item) => item.address.split('/')[0]!)
 const runtimeComponentAddresses = Object.entries(uiPackage.exports)
   .filter(
@@ -29,11 +33,12 @@ const runtimeComponentAddresses = Object.entries(uiPackage.exports)
       entrypoint !== '.' &&
       entrypoint !== './class-name' &&
       typeof target === 'object' &&
+      target !== null &&
       'import' in target,
   )
   .map(([entrypoint]) => `component/${entrypoint.slice(2)}`)
 const publicByKind = groupBy(
-  registry.items.filter(
+  registryItems.filter(
     (item) =>
       item.meta.provider !== '@astrale-os/ui' &&
       /^(?:component|pattern|block)\//u.test(item.meta.canonicalAddress),

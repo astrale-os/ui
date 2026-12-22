@@ -27,6 +27,10 @@ const registryThemes: string[] = [
   ...starterThemeDocuments.filter((theme) => theme.name !== defaultThemeName),
 ].map((theme) => theme.label)
 
+// TypeScript 7.1 types this registry JSON loosely: name the fields read here.
+const registryItems = registry.items as ReadonlyArray<{
+  meta: { provider: string; canonicalAddress: string }
+}>
 const runtimeAddresses = Object.entries(uiPackage.exports)
   .filter(
     ([entrypoint, target]) =>
@@ -37,10 +41,11 @@ const runtimeAddresses = Object.entries(uiPackage.exports)
       // Inline font faces serve pages that cannot load the preset; they are not components.
       !entrypoint.startsWith('./fonts/') &&
       typeof target === 'object' &&
+      target !== null &&
       'import' in target,
   )
   .map(([entrypoint]) => `component/${entrypoint.slice(2)}`)
-const visualRegistryAddresses = registry.items
+const visualRegistryAddresses = registryItems
   .filter((item) => item.meta.provider !== '@astrale-os/ui')
   .map((item) => item.meta.canonicalAddress)
   .filter((address) => /^(?:component|pattern|block)\//u.test(address))
