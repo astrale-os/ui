@@ -47,8 +47,16 @@ function DropdownMenuContent({
   )
 }
 
-function DropdownMenuGroup({ ...props }: MenuPrimitive.Group.Props) {
-  return <MenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />
+// A group label needs its group: Base UI throws (error #31) and the whole View fails
+// when one renders outside it, so DropdownMenuLabel adds the group it is missing.
+const DropdownMenuGroupPresence = React.createContext(false)
+
+function DropdownMenuGroup({ children, ...props }: MenuPrimitive.Group.Props) {
+  return (
+    <MenuPrimitive.Group data-slot="dropdown-menu-group" {...props}>
+      <DropdownMenuGroupPresence.Provider value>{children}</DropdownMenuGroupPresence.Provider>
+    </MenuPrimitive.Group>
+  )
 }
 
 function DropdownMenuLabel({
@@ -58,7 +66,7 @@ function DropdownMenuLabel({
 }: MenuPrimitive.GroupLabel.Props & {
   inset?: boolean
 }) {
-  return (
+  const label = (
     <MenuPrimitive.GroupLabel
       data-slot="dropdown-menu-label"
       data-inset={inset}
@@ -68,6 +76,12 @@ function DropdownMenuLabel({
       )}
       {...props}
     />
+  )
+  const insideGroup = React.useContext(DropdownMenuGroupPresence)
+  return insideGroup ? (
+    label
+  ) : (
+    <MenuPrimitive.Group data-slot="dropdown-menu-group">{label}</MenuPrimitive.Group>
   )
 }
 
@@ -179,8 +193,12 @@ function DropdownMenuCheckboxItem({
   )
 }
 
-function DropdownMenuRadioGroup({ ...props }: MenuPrimitive.RadioGroup.Props) {
-  return <MenuPrimitive.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />
+function DropdownMenuRadioGroup({ children, ...props }: MenuPrimitive.RadioGroup.Props) {
+  return (
+    <MenuPrimitive.RadioGroup data-slot="dropdown-menu-radio-group" {...props}>
+      <DropdownMenuGroupPresence.Provider value>{children}</DropdownMenuGroupPresence.Provider>
+    </MenuPrimitive.RadioGroup>
+  )
 }
 
 function DropdownMenuRadioItem({

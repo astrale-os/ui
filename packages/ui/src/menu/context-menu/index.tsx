@@ -55,8 +55,16 @@ function ContextMenuContent({
   )
 }
 
-function ContextMenuGroup({ ...props }: ContextMenuPrimitive.Group.Props) {
-  return <ContextMenuPrimitive.Group data-slot="context-menu-group" {...props} />
+// A group label needs its group: Base UI throws (error #31) and the whole View fails
+// when one renders outside it, so ContextMenuLabel adds the group it is missing.
+const ContextMenuGroupPresence = React.createContext(false)
+
+function ContextMenuGroup({ children, ...props }: ContextMenuPrimitive.Group.Props) {
+  return (
+    <ContextMenuPrimitive.Group data-slot="context-menu-group" {...props}>
+      <ContextMenuGroupPresence.Provider value>{children}</ContextMenuGroupPresence.Provider>
+    </ContextMenuPrimitive.Group>
+  )
 }
 
 function ContextMenuLabel({
@@ -66,7 +74,7 @@ function ContextMenuLabel({
 }: ContextMenuPrimitive.GroupLabel.Props & {
   inset?: boolean
 }) {
-  return (
+  const label = (
     <ContextMenuPrimitive.GroupLabel
       data-slot="context-menu-label"
       data-inset={inset}
@@ -76,6 +84,12 @@ function ContextMenuLabel({
       )}
       {...props}
     />
+  )
+  const insideGroup = React.useContext(ContextMenuGroupPresence)
+  return insideGroup ? (
+    label
+  ) : (
+    <ContextMenuPrimitive.Group data-slot="context-menu-group">{label}</ContextMenuPrimitive.Group>
   )
 }
 
@@ -171,8 +185,12 @@ function ContextMenuCheckboxItem({
   )
 }
 
-function ContextMenuRadioGroup({ ...props }: ContextMenuPrimitive.RadioGroup.Props) {
-  return <ContextMenuPrimitive.RadioGroup data-slot="context-menu-radio-group" {...props} />
+function ContextMenuRadioGroup({ children, ...props }: ContextMenuPrimitive.RadioGroup.Props) {
+  return (
+    <ContextMenuPrimitive.RadioGroup data-slot="context-menu-radio-group" {...props}>
+      <ContextMenuGroupPresence.Provider value>{children}</ContextMenuGroupPresence.Provider>
+    </ContextMenuPrimitive.RadioGroup>
+  )
 }
 
 function ContextMenuRadioItem({
