@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-beta.59](https://github.com/astrale-os/ui/compare/v1.0.0-beta.58...v1.0.0-beta.59) (2026-12-22)
+
+
+### Bug Fixes
+
+* **components:** keep a menu label outside its group from failing the View ([#288](https://github.com/astrale-os/ui/issues/288)) ([6efe83c](https://github.com/astrale-os/ui/commit/6efe83ca12799c076272d3ce65f9c16714c8f555))
+
 ## [1.0.0-beta.58](https://github.com/astrale-os/ui/compare/v1.0.0-beta.57...v1.0.0-beta.58) (2026-12-18)
 
 
