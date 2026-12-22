@@ -251,10 +251,27 @@ const revisions = new Map([
     {
       notes: [
         'Bind the floating layer to the public --ui-z-floating token (50, the upstream value) so floating elements keep stacking by mount order while the toast viewport sits above them.',
+        'Make a group label outside its group render inside a group it adds, instead of failing the whole View with the Base UI MenuGroupContext error #31; inside a Group or RadioGroup it renders as upstream.',
       ],
       replacements: [
         ['isolate z-50 outline-none', 'isolate z-(--ui-z-floating) outline-none'],
         ["'z-50 max-h-(--available-height)", "'z-(--ui-z-floating) max-h-(--available-height)"],
+        [
+          'function ContextMenuGroup({ ...props }: ContextMenuPrimitive.Group.Props) {\n  return (\n    <ContextMenuPrimitive.Group data-slot="context-menu-group" {...props} />\n  )\n}',
+          '// A group label needs its group: Base UI throws (error #31) and the whole View fails\n// when one renders outside it, so ContextMenuLabel adds the group it is missing.\nconst ContextMenuGroupPresence = React.createContext(false)\n\nfunction ContextMenuGroup({ children, ...props }: ContextMenuPrimitive.Group.Props) {\n  return (\n    <ContextMenuPrimitive.Group data-slot="context-menu-group" {...props}>\n      <ContextMenuGroupPresence.Provider value>{children}</ContextMenuGroupPresence.Provider>\n    </ContextMenuPrimitive.Group>\n  )\n}',
+        ],
+        [
+          '}) {\n  return (\n    <ContextMenuPrimitive.GroupLabel',
+          '}) {\n  const label = (\n    <ContextMenuPrimitive.GroupLabel',
+        ],
+        [
+          '  )\n}\n\nfunction ContextMenuItem(',
+          '  )\n  const insideGroup = React.useContext(ContextMenuGroupPresence)\n  return insideGroup ? (\n    label\n  ) : (\n    <ContextMenuPrimitive.Group data-slot="context-menu-group">{label}</ContextMenuPrimitive.Group>\n  )\n}\n\nfunction ContextMenuItem(',
+        ],
+        [
+          'function ContextMenuRadioGroup({\n  ...props\n}: ContextMenuPrimitive.RadioGroup.Props) {\n  return (\n    <ContextMenuPrimitive.RadioGroup\n      data-slot="context-menu-radio-group"\n      {...props}\n    />\n  )\n}',
+          'function ContextMenuRadioGroup({ children, ...props }: ContextMenuPrimitive.RadioGroup.Props) {\n  return (\n    <ContextMenuPrimitive.RadioGroup data-slot="context-menu-radio-group" {...props}>\n      <ContextMenuGroupPresence.Provider value>{children}</ContextMenuGroupPresence.Provider>\n    </ContextMenuPrimitive.RadioGroup>\n  )\n}',
+        ],
       ],
     },
   ],
@@ -310,10 +327,27 @@ const revisions = new Map([
     {
       notes: [
         'Bind the floating layer to the public --ui-z-floating token (50, the upstream value) so floating elements keep stacking by mount order while the toast viewport sits above them.',
+        'Make a group label outside its group render inside a group it adds, instead of failing the whole View with the Base UI MenuGroupContext error #31; inside a Group or RadioGroup it renders as upstream.',
       ],
       replacements: [
         ['isolate z-50 outline-none', 'isolate z-(--ui-z-floating) outline-none'],
         ["'z-50 max-h-(--available-height)", "'z-(--ui-z-floating) max-h-(--available-height)"],
+        [
+          'function DropdownMenuGroup({ ...props }: MenuPrimitive.Group.Props) {\n  return <MenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />\n}',
+          '// A group label needs its group: Base UI throws (error #31) and the whole View fails\n// when one renders outside it, so DropdownMenuLabel adds the group it is missing.\nconst DropdownMenuGroupPresence = React.createContext(false)\n\nfunction DropdownMenuGroup({ children, ...props }: MenuPrimitive.Group.Props) {\n  return (\n    <MenuPrimitive.Group data-slot="dropdown-menu-group" {...props}>\n      <DropdownMenuGroupPresence.Provider value>{children}</DropdownMenuGroupPresence.Provider>\n    </MenuPrimitive.Group>\n  )\n}',
+        ],
+        [
+          '}) {\n  return (\n    <MenuPrimitive.GroupLabel',
+          '}) {\n  const label = (\n    <MenuPrimitive.GroupLabel',
+        ],
+        [
+          '  )\n}\n\nfunction DropdownMenuItem(',
+          '  )\n  const insideGroup = React.useContext(DropdownMenuGroupPresence)\n  return insideGroup ? (\n    label\n  ) : (\n    <MenuPrimitive.Group data-slot="dropdown-menu-group">{label}</MenuPrimitive.Group>\n  )\n}\n\nfunction DropdownMenuItem(',
+        ],
+        [
+          'function DropdownMenuRadioGroup({ ...props }: MenuPrimitive.RadioGroup.Props) {\n  return (\n    <MenuPrimitive.RadioGroup\n      data-slot="dropdown-menu-radio-group"\n      {...props}\n    />\n  )\n}',
+          'function DropdownMenuRadioGroup({ children, ...props }: MenuPrimitive.RadioGroup.Props) {\n  return (\n    <MenuPrimitive.RadioGroup data-slot="dropdown-menu-radio-group" {...props}>\n      <DropdownMenuGroupPresence.Provider value>{children}</DropdownMenuGroupPresence.Provider>\n    </MenuPrimitive.RadioGroup>\n  )\n}',
+        ],
       ],
     },
   ],
