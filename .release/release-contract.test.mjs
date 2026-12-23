@@ -418,7 +418,15 @@ test('tracks the strict lock policy and pinned repository toolchain', async () =
   assert.match(workspace, /^minimumReleaseAgeStrict: true$/mu)
   assert.match(workspace, /^minimumReleaseAgeIgnoreMissingTime: false$/mu)
   assert.match(workspace, /^trustLockfile: false$/mu)
-  assert.doesNotMatch(workspace, /^overrides:/mu)
+  // An override is allowed only as a patched version of a transitive package, listed here.
+  const overrides = workspace.match(/^overrides:\n((?:[ \t]+.*(?:\n|$))*)/mu)?.[1] ?? ''
+  assert.deepEqual(
+    overrides
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith('#')),
+    ['es-toolkit@<1.53.1: ^1.53.1', 'svgo>css-select: ^7.0.0', 'domutils@<4.1.0: ^4.1.0'],
+  )
   assert.match(lock, /^lockfileVersion:/mu)
   assert.doesNotMatch(lock, /npm\.pkg\.github\.com/u)
   const locatorValues = [...lock.matchAll(/^\s+(?:specifier|version|tarball):\s+([^\s]+)$/gmu)].map(
