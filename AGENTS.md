@@ -1,6 +1,6 @@
 # Astrale UI
 
-Astrale OS is a graph-based operating system. This autonomous repository is the `ui` submodule of the Astrale workspace and owns `@astrale-os/ui`, its semantic themes, source registry, playground, and UI control-plane Domain.
+Astrale OS is a graph-based operating system. This autonomous repository is the `ui` submodule of the Astrale workspace and owns `@astrale-os/ui`, its semantic themes, source registry, and playground.
 
 ## Repository boundaries
 

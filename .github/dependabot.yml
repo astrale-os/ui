@@ -3,7 +3,6 @@
 # workspace lockfile: it bumps that package.json alone and the frozen install fails in CI.
 #
 # Starting from the workspace root updates every affected package.json and pnpm-lock.yaml together.
-# `domain/` also keeps its own lockfile for standalone installs, so it gets its own entry.
 # `open-pull-requests-limit: 0` turns off routine version updates; security updates keep their own
 # limit. pnpm's `minimumReleaseAge` still applies: a fix published less than 7 days ago waits.
 version: 2
@@ -11,7 +10,6 @@ updates:
   - package-ecosystem: npm
     directories:
       - /
-      - /domain
     schedule:
       interval: weekly
     open-pull-requests-limit: 0

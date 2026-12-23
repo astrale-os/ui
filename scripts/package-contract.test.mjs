@@ -49,7 +49,7 @@ function cssBlock(source, prelude) {
   assert.fail(`unclosed CSS block for ${prelude}`)
 }
 
-test('the workspace separates its public runtime package from its control-plane Domain', async () => {
+test('the workspace publishes its runtime package alone', async () => {
   const root = JSON.parse(await readFile('package.json', 'utf8'))
   const manifest = JSON.parse(await readFile(`${packageRoot}/package.json`, 'utf8'))
   const workspace = await readFile('pnpm-workspace.yaml', 'utf8')

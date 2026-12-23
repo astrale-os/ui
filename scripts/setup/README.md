@@ -2,7 +2,7 @@
 
 The launcher downloads the [Config setup archive](https://github.com/astrale-os/config/tree/main/setup),
 pinned by version and SHA-256 in `setup.lock`; `repo.sh` selects the profile.
-Setup prepares jq, the four workspace packages, the Domain’s separate pnpm version, the library build and the playground’s pinned Chromium. Browser clients and two browser skills are enabled; Astrale CLI is disabled.
+Setup prepares jq, the three workspace packages, the library build and the playground’s pinned Chromium. Browser clients and two browser skills are enabled; Astrale CLI is disabled.
 Node and pnpm follow repository declarations. Product scripts own builds and tests.
 
 - Prepare: `bash scripts/setup/setup.sh`.
