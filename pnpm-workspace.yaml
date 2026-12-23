@@ -2,7 +2,6 @@ packages:
   - 'packages/*'
   - 'registry'
   - 'playground'
-  - 'domain'
 
 linkWorkspacePackages: true
 strictPeerDependencies: true
@@ -52,6 +51,3 @@ virtualStoreType: project
 overrides:
   # recharts
   es-toolkit@<1.53.1: ^1.53.1
-  # svgo (@astrale-os/sdk): css-select 7 is the first to accept the patched domutils 4.
-  svgo>css-select: ^7.0.0
-  domutils@<4.1.0: ^4.1.0

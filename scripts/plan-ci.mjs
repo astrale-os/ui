@@ -15,9 +15,6 @@ export function planCi(files) {
   if (normalized.every((file) => documentation.test(file))) {
     return { plan: 'docs-only', families: [], files: normalized }
   }
-  if (normalized.every((file) => file.startsWith('domain/') || documentation.test(file))) {
-    return { plan: 'domain-only', families: [], files: normalized }
-  }
   if (normalized.every((file) => requestTooling.test(file) || documentation.test(file))) {
     return { plan: 'request-tooling', families: [], files: normalized }
   }

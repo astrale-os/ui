@@ -2,8 +2,7 @@
 
 # Astrale UI
 
-Astrale UI is one public React runtime package, an owned shadcn-compatible source registry, and its
-narrow ecosystem control-plane Domain.
+Astrale UI is one public React runtime package and an owned shadcn-compatible source registry.
 
 - `@astrale-os/ui` provides accessible runtime components and semantic theme contracts.
 - `component/*` registry items provide exact dependency-heavy or app-owned component source.
@@ -11,7 +10,6 @@ narrow ecosystem control-plane Domain.
 - `block/*` registry items provide complete, off-the-shelf feature-region source.
 - `theme/*` registry items provide portable light/dark character source that projects to CSS.
 - `astrale ui` initializes projects and installs source from one immutable release snapshot.
-- `ui.astrale.ai` owns authenticated, idempotent UI requests without copying registry or search data.
 
 Base UI is the internal behavioral engine and Nova is the pinned shadcn style profile. Neither is
 part of Astrale's public API. Runtime components preserve stable `data-slot` anatomy and expose
@@ -112,14 +110,12 @@ registry/
   blocks/<family>/           complete application-region compositions
   themes/                    portable documents and generated consumer-owned CSS
 playground/                  complete living catalog and theme-authoring workbench
-domain/                      independently deployable UI request control-plane Domain
 tooling/theme-document/      portable admission and deterministic CSS projection
 .history/public-ui-v1/       migration goal, decisions, defects, and acceptance ledgers
 ```
 
 Application product policy such as docks, taskbars, windows, routing, arbitrary data fetching,
-storage, and analytics does not belong in the runtime or registry. `domain/` is the explicit owner
-for the UI ecosystem's authenticated request coordination and SDK-backed graph behavior.
+storage, and analytics does not belong in the runtime or registry.
 
 ## Development
 
@@ -143,10 +139,7 @@ accessibility/interaction tests.
 
 `@astrale-os/ui` is the repository's only Release Please component and public npm package, using
 `v<version>` tags. Its trusted workflow admits the exact tag, SHA, and package version before public
-npm publication and contains no token fallback. The private `domain/` workspace deploys each release
-as one immutable deployment in the platform dispatch namespace (`pnpm --dir domain run deploy
-<environment>`); operators install a printed deployment URL into each target Kernel
-(`domain/README.md`).
+npm publication and contains no token fallback.
 
 ## License
 

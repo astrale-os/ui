@@ -22,8 +22,6 @@ test('keeps CI and release qualification on the supported contract', async () =>
   assert.match(mergeReady, /playwright test --shard=\$\{\{ matrix\.shard \}\}\/4/u)
   assert.match(ci, /pnpm test:security/u)
   assert.match(ci, /pnpm audit --prod --audit-level high/u)
-  assert.match(ci, /pnpm --dir domain install --frozen-lockfile/u)
-  assert.match(ci, /pnpm --dir domain package/u)
   assert.match(ci, /security:\s*[\s\S]*?permissions:\s*\n\s+contents:\s*read\s*\n\s+steps:/u)
   assert.match(
     ci,
@@ -60,13 +58,12 @@ test('keeps CI and release qualification on the supported contract', async () =>
   )
 })
 
-test('publishes only the runtime while the control-plane Domain stays private', async () => {
+test('publishes only the runtime', async () => {
   const [release, publish] = await Promise.all([
     readFile('.github/workflows/release.yml', 'utf8'),
     readFile('.github/workflows/publish.yml', 'utf8'),
   ])
   const manifest = JSON.parse(await readFile('packages/ui/package.json', 'utf8'))
-  const domainManifest = JSON.parse(await readFile('domain/package.json', 'utf8'))
   const rootManifest = JSON.parse(await readFile('package.json', 'utf8'))
   const releaseConfig = JSON.parse(await readFile('.release-please-config.json', 'utf8'))
   const releaseManifest = JSON.parse(await readFile('.release-please-manifest.json', 'utf8'))
@@ -238,7 +235,7 @@ test('publishes only the runtime while the control-plane Domain stays private', 
   assert.equal(releaseConfig.packages['.'].component, 'ui')
   assert.equal(releaseConfig.packages['.']['package-name'], '@astrale-os/ui')
   assert.equal(releaseConfig.packages['.']['changelog-path'], 'packages/ui/CHANGELOG.md')
-  assert.deepEqual(releaseConfig.packages['.']['exclude-paths'], ['.history', '.release', 'domain'])
+  assert.deepEqual(releaseConfig.packages['.']['exclude-paths'], ['.history', '.release'])
   assert.deepEqual(releaseConfig.packages['.']['extra-files'], [
     {
       type: 'json',
@@ -361,17 +358,6 @@ test "$(gh api "repos/\${GITHUB_REPOSITORY}/releases/tags/v\${EXPECTED_VERSION}"
   assert.equal(manifest.name, '@astrale-os/ui')
   assert.equal(manifest.publishConfig.registry, 'https://registry.npmjs.org')
   assert.equal(manifest.publishConfig.access, 'public')
-  assert.equal(domainManifest.name, '@astrale-domains/ui')
-  assert.equal(domainManifest.private, true)
-  assert.equal(domainManifest.repository.url, 'git+https://github.com/astrale-os/ui.git')
-  assert.equal(domainManifest.repository.directory, 'domain')
-  assert.deepEqual(Object.keys(domainManifest.publishConfig).toSorted(), [
-    'exports',
-    'imports',
-    'main',
-    'types',
-  ])
-  assert.equal(domainManifest.scripts.prepack, undefined)
 })
 
 test('declares one credential-free public registry policy for local package operations', async () => {
@@ -425,7 +411,7 @@ test('tracks the strict lock policy and pinned repository toolchain', async () =
       .split('\n')
       .map((line) => line.trim())
       .filter((line) => line && !line.startsWith('#')),
-    ['es-toolkit@<1.53.1: ^1.53.1', 'svgo>css-select: ^7.0.0', 'domutils@<4.1.0: ^4.1.0'],
+    ['es-toolkit@<1.53.1: ^1.53.1'],
   )
   assert.match(lock, /^lockfileVersion:/mu)
   assert.doesNotMatch(lock, /npm\.pkg\.github\.com/u)
