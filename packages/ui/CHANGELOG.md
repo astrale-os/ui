@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-beta.60](https://github.com/astrale-os/ui/compare/v1.0.0-beta.59...v1.0.0-beta.60) (2026-12-23)
+
+
+### Documentation
+
+* **request:** drop the removed CLI path from the request docs ([#293](https://github.com/astrale-os/ui/issues/293)) ([f1e2846](https://github.com/astrale-os/ui/commit/f1e28467cc2a1df05a0488f9068498dbcb9cb958))
+
 ## [1.0.0-beta.59](https://github.com/astrale-os/ui/compare/v1.0.0-beta.58...v1.0.0-beta.59) (2026-12-22)
 
 
