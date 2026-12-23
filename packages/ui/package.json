@@ -31,7 +31,6 @@
   "types": "./dist/index.d.ts",
   "imports": {
     "#astrale-ui/class-name": "./dist/class-name.js",
-    "#astrale-ui/icon": "./dist/icon/index.js",
     "#astrale-ui/*": "./dist/*/index.js"
   },
   "exports": {

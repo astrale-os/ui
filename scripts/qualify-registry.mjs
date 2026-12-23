@@ -161,7 +161,7 @@ try {
             tailwindcss: '4.3.3',
             typescript: '7.1.2',
           },
-          packageManager: 'pnpm@12.1.0',
+          packageManager: 'pnpm@12.29.0',
         },
         null,
         2,

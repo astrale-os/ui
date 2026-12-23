@@ -45,3 +45,13 @@ allowBuilds:
 # A machine-level global virtual store relocates them outside it and silently
 # breaks type resolution, so pin the per-project store for this workspace.
 virtualStoreType: project
+
+# Patched versions of transitive packages whose parents still accept a vulnerable one.
+# The release contract lists the same lines: remove one from both once its parent requires
+# the patched version itself.
+overrides:
+  # recharts
+  es-toolkit@<1.53.1: ^1.53.1
+  # svgo (@astrale-os/sdk): css-select 7 is the first to accept the patched domutils 4.
+  svgo>css-select: ^7.0.0
+  domutils@<4.1.0: ^4.1.0
