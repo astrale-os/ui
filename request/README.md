@@ -44,7 +44,7 @@ credential-free qualification job, and `UI_REQUEST_GITHUB_TOKEN` exists only in 
 non-executing publisher job. One eligible failure may use Opus once. Authentication, permission,
 quota, rate-limit, and unknown outcomes never escalate.
 `UI_REQUEST_AGENT_PROVIDER` may instead select the qualified Copilot or Cursor adapter as trusted
-configuration. Public issues and the CLI never carry those values.
+configuration. Public issues never carry those values.
 
 Provider task success means only that one PR exists. Existing CI, provenance/license admission,
 visual review, merge, release, and publication remain authoritative. The preview origin is isolated

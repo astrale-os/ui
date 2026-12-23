@@ -41,7 +41,7 @@ matching remote run or confirm absence; ambiguity remains blocked.
 
 Each provider/store operation has its own abort timeout, independent of the bounded polling wait.
 Provider-specific credential composition is isolated to mutually exclusive trusted workflow steps;
-the issue, label gate, CLI, dispatcher, job, and persisted record remain provider-neutral. Accepted
+the issue, label gate, dispatcher, job, and persisted record remain provider-neutral. Accepted
 request data may direct product intent but cannot alter repository policy, provenance admission,
 credential separation, tools, or qualification.
 
