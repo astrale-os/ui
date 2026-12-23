@@ -1,4 +1,4 @@
-import { stateMachine, type EventOf, type StateOf } from '@astrale-os/sdk/state'
+import { stateMachine, type StateOf } from '@astrale-os/sdk/state'
 
 export const requestSubmission = stateMachine({
   initial: 'pending',
@@ -16,4 +16,3 @@ export const requestSubmission = stateMachine({
 })
 
 export type RequestSubmission = StateOf<typeof requestSubmission>
-export type RequestSubmissionEvent = EventOf<typeof requestSubmission>

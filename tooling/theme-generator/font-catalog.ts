@@ -1,5 +1,3 @@
-import { THEME_FONT_CATALOG_VERSION } from '../theme-document/index.js'
-
 export type FontKind = 'sans' | 'serif' | 'mono'
 export type FontPersonality = 'humanist' | 'neutral' | 'editorial' | 'book' | 'technical'
 
@@ -13,8 +11,6 @@ export interface GeneratorFont {
   readonly roles: readonly ('body' | 'heading' | 'terminal')[]
   readonly weights: readonly number[]
 }
-
-export const generatorFontCatalogVersion = THEME_FONT_CATALOG_VERSION
 
 export const generatorFontCatalog = [
   {

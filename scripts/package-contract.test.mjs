@@ -91,7 +91,6 @@ test('the workspace separates its public runtime package from its control-plane 
   assert.deepEqual(Object.keys(manifest.imports).toSorted(), [
     '#astrale-ui/*',
     '#astrale-ui/class-name',
-    '#astrale-ui/icon',
   ])
 
   for (const [subpath, target] of Object.entries(manifest.exports)) {

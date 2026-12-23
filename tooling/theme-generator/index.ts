@@ -1031,5 +1031,5 @@ export function replayPristineTheme(
   return parseThemeDocument({ ...theme, ...generated })
 }
 
-export { deriveSeed, seedFromBytes } from './random.js'
-export { generatorFontCatalog, generatorFontCatalogVersion } from './font-catalog.js'
+export { deriveSeed } from './random.js'
+export { generatorFontCatalog } from './font-catalog.js'

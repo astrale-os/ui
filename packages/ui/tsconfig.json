@@ -6,7 +6,6 @@
     "jsx": "react-jsx",
     "paths": {
       "#astrale-ui/class-name": ["./src/class-name.ts"],
-      "#astrale-ui/icon": ["./src/icon/index.tsx"],
       "#astrale-ui/*": ["./src/*/index.tsx", "./src/*/index.ts"]
     }
   },

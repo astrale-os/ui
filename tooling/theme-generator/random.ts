@@ -32,11 +32,6 @@ export function deriveSeed(seed: string, scope: string): string {
   return `${hex(hash())}${hex(hash())}${hex(hash())}${hex(hash())}`
 }
 
-export function seedFromBytes(bytes: Uint8Array): string {
-  if (bytes.length !== 16) throw new Error('A theme generator seed requires exactly 16 bytes.')
-  return [...bytes].map((value) => value.toString(16).padStart(2, '0')).join('')
-}
-
 export class SeededRandom {
   private readonly state: Uint32Array
   private spareNormal: number | undefined
