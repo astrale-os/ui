@@ -119,6 +119,7 @@ test('publishes only the runtime', async () => {
       'actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c',
       'actions/setup-node@820762786026740c76f36085b0efc47a31fe5020',
       'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a',
+      'astrale-os/config/.github/actions/licenses@c4bd6ee10c7d36d94c51783f1cae69a02dea8584',
       `astrale-os/config/.github/actions/publish/packages@${configSha}`,
       `astrale-os/config/.github/actions/release@${configSha}`,
       `astrale-os/config/.github/actions/setup@${configSha}`,
