@@ -26,6 +26,7 @@ Generates one Astrale logo file, or one file per size.
   --padding     space around a lockup, in lockup units (default: its clear space on a background)
   --radius      tile corner radius over its side (default: 0.225)
   --glyph       symbol width over the tile side (default: 0.68)
+  --optical     how far the symbol of a tile is raised to look centred, 0 to 1 (default: 0)
   --legacy      the logo as it was until December 2026 (blue, black or white)
   --out         output directory (default: the current directory)
 
@@ -44,6 +45,7 @@ const { values } = parseArgs({
     padding: { type: 'string' },
     radius: { type: 'string', default: '0.225' },
     glyph: { type: 'string', default: '0.68' },
+    optical: { type: 'string', default: '0' },
     legacy: { type: 'boolean', default: false },
     out: { type: 'string', default: '.' },
     help: { type: 'boolean', short: 'h' },
@@ -87,6 +89,7 @@ const tile = (size) =>
     background,
     radius: Number(values.radius),
     glyph: Number(values.glyph),
+    optical: Number(values.optical),
     legacy,
   })
 const svg =

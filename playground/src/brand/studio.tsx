@@ -36,12 +36,14 @@ const colorLabels: Record<LogoColor, string> = {
   light: 'Orange, for light surfaces',
   dark: 'Orange, for dark surfaces',
   blue: 'Blue',
+  violet: 'Violet, for development',
   black: 'Black',
   white: 'White',
 }
 const backgroundLabels: Record<BackgroundColor, string> = {
   orange: 'Safety orange',
   blue: 'Blue',
+  violet: 'Violet, for development',
   black: 'Black',
   white: 'White',
   night: 'Night',

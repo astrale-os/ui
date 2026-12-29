@@ -67,6 +67,23 @@ test('a favicon is the white symbol on safety orange, with a smaller disc', () =
   )
 })
 
+test('a development icon is the production one on violet, and stays out of the public kit', () => {
+  const tile = (background) =>
+    tileSvg({ size: 64, color: 'white', background, radius: 0.225, glyph: 0.68, favicon: true })
+  assert.equal(tile('violet'), tile('orange').replace(brandColors.orange, brandColors.violet))
+  assert.throws(() =>
+    tileSvg({ size: 64, color: 'violet', background: 'night', radius: 0, glyph: 0.6 }),
+  )
+  assert.throws(() =>
+    tileSvg({ size: 64, color: 'dark', background: 'violet', radius: 0, glyph: 0.6 }),
+  )
+  const folders = (options) => new Set(iconSet(options).map((file) => file.path.split('/')[0]))
+  assert.ok(folders().has('tile-violet'))
+  for (const options of [{ site: true }, { v3: true }, { v2: true }, { legacy: true }]) {
+    assert.ok(!folders(options).has('tile-violet'))
+  }
+})
+
 test('the name is the Lexend outline thinned by the trim in the settings', () => {
   const bounds = (legacy) =>
     new Resvg(logoSvg({ lockup: 'wordmark', color: 'black', padding: 10, legacy })).getBBox()

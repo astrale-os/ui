@@ -117,6 +117,42 @@
       "input": "5a7f1011f7e0ba6fdc71339f401cca7200dcee7d651f1ce08d5d9b0ef58a6776",
       "output": "3101a6c879a374899df3bd35e95207af511dbe39a0e0bb1a49465a215b1b973d"
     },
+    "tile-violet/favicon.svg": {
+      "input": "0d12182a278fece1305d3a36db6c4248bdc310ada06a534c11a1b97571da68e8",
+      "output": "8a3b1fd8667d8f4a346efffaa3236ea2c374f0f677d45502ede78a9f4d5064d2"
+    },
+    "tile-violet/favicon-16.png": {
+      "input": "43c20972c8adc981e8fbe7f5f450765f59ffe31b5124088fb2c872c65d7b50ab",
+      "output": "248a1876ea8b7df499c559ca8c7046670abb13953e57b3136d22108a0ad1416b"
+    },
+    "tile-violet/favicon-32.png": {
+      "input": "9837ca0fce309233d0522e9ff573ac8d294e4650f1b62bd2878cde5241e4a6bc",
+      "output": "88225c9d94815fea96f1e0c01ebbed6e0c862ad10d307338f9fae02c76996bcf"
+    },
+    "tile-violet/favicon-48.png": {
+      "input": "004b23fec881f78cd9e440966c5a5b216cdd0702bb68d5741bc4a68e0eb03719",
+      "output": "830dce1648f76293ef0f8216783abc594c03a94c57cb5a08960e067c4d47b5e0"
+    },
+    "tile-violet/favicon-96.png": {
+      "input": "b750d14b7d5c6e7a78cd6253332fe7b894528b837838676bcc53dfedd45cec9c",
+      "output": "a93e52c2f1531b3f7f7268104c58753b523c8823f11e3530eb0e843247c0b7cf"
+    },
+    "tile-violet/favicon-192.png": {
+      "input": "0dc442fb19c2500c9edc8578107b0e647f172d68133cd7a231bfd018d2a7508d",
+      "output": "aaff77680d2f1b2d4b687552db5dc9c9e755bcdb79a94656d537c6637b2e7db8"
+    },
+    "tile-violet/favicon-512.png": {
+      "input": "dfc47fec0f6cbc6b29a8b98736dc5a718de0bc142c296d0225c8bb1b9dac8903",
+      "output": "5ba50e1723fd89f919291822b856a3bc2bb9a1e7bbe020593030c8b2cc0d5dd0"
+    },
+    "tile-violet/favicon.ico": {
+      "input": "a95b9bc734e49b4c69c65b68073825ea678b1236b44323e2d541495823f20d09",
+      "output": "e1e0013ca148848ac4148aadc9ae0c6f4960931338109e8daeff0eedd2abb64a"
+    },
+    "tile-violet/apple-touch-icon.png": {
+      "input": "2e50ae6f2bee9ffad5090a7429e01639923e89dcab5456753c1def493b86eb02",
+      "output": "e4d263132cefada3b4993849f746adf746148bb8f8b8d2e84532aa8bea7b4eb2"
+    },
     "tile-night/favicon.svg": {
       "input": "85498a2c8ac97927d6a502e73fed303cc6a08586ba203c7491007f9eaf6bb9a8",
       "output": "8f5903a38cd0f57559abb181f2f8276ed22048b080d3d9cdfc4cde3498daa08a"
