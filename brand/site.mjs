@@ -43,6 +43,8 @@ const widths = {
 /** The colors and surfaces of the logo until December 2026, and of the gradient one after it. */
 const LEGACY_COLORS = ['blue', 'black', 'white']
 const GRADIENT_BACKGROUNDS = ['blue', 'black', 'white', 'night']
+/** Violet marks what runs in development: it is not part of the public kit. */
+const published = (color) => color !== 'violet'
 
 /**
  * Every lockup in every color and background, as [path under the version folder, bytes].
@@ -50,12 +52,12 @@ const GRADIENT_BACKGROUNDS = ['blue', 'black', 'white', 'night']
  */
 function logoFiles({ legacy = false, gradient = false } = {}) {
   const files = []
-  const colors = legacy ? LEGACY_COLORS : Object.keys(logoColors)
+  const colors = legacy ? LEGACY_COLORS : Object.keys(logoColors).filter(published)
   const surfaces = legacy
     ? LEGACY_COLORS
     : gradient
       ? GRADIENT_BACKGROUNDS
-      : Object.keys(backgroundColors)
+      : Object.keys(backgroundColors).filter(published)
   const backgrounds = ['transparent', ...surfaces]
   const names = new Set()
   for (const lockup of Object.keys(lockups)) {
@@ -303,11 +305,13 @@ async function build() {
   const files = [...logoFiles(), ...socialFiles()]
   // The app icon set, as the package publishes it.
   const manifest = JSON.parse(await readFile(path.join(ICONS, 'manifest.json'), 'utf8'))
+  const icons = iconSet({ site: true })
+  const onSite = new Set(icons.map((file) => file.path))
   for (const file of Object.keys(manifest.files)) {
-    files.push([`icons/${file}`, await readFile(path.join(ICONS, file))])
+    if (onSite.has(file)) files.push([`icons/${file}`, await readFile(path.join(ICONS, file))])
   }
   // And the tiles too heavy for the package.
-  for (const file of iconSet({ site: true })) {
+  for (const file of icons) {
     if (!(file.path in manifest.files)) files.push([`icons/${file.path}`, file.render()])
   }
   await writeVersion(VERSION, files)

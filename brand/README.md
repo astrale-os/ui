@@ -18,6 +18,22 @@ This folder is repository tooling: it is not published, only what it generates i
 
 The symbol's color is `brandColors.orange`, safety orange `#FF5F00`.
 
+## Orange is production, violet is development
+
+What runs in development carries the logo in `brandColors.violet`, `#7C3AED`: the tab icon of a
+development build (`tile-violet/`), and the logo of a development app registered with another service,
+such as a GitHub App. It applies to icons only, never to buttons, themes or content. It is an internal
+mark, so brand.astrale.ai does not publish it.
+
+The logos of the GitHub Apps are the white symbol on a square of the color, at 96% of its width. GitHub
+sets the logo in the middle of a circle, at 30px of its 56, and fills the rest with the app's "Badge
+background color": give it the same color (`FF5F00`, or `7C3AED` in development), or the square shows.
+
+```bash
+pnpm brand --lockup tile --color white --background orange --radius 0 --glyph 0.96 --optical 0.5 --format png --size 1024
+pnpm brand --lockup tile --color white --background violet --radius 0 --glyph 0.96 --optical 0.5 --format png --size 1024
+```
+
 The symbol is a nut in a 100-unit square centred on (50, 50); its outside edge has not changed. The
 name is "Astrale" in Lexend Bold, outlined (`LEGACY_WORDMARK_PATH`), then thinned. In color, the name is
 `#14171D` on light surfaces and white on dark ones; the symbol keeps its orange on both.
@@ -44,13 +60,14 @@ pnpm brand --help
 | Option         | Values                                                     |
 | -------------- | ---------------------------------------------------------- |
 | `--lockup`     | `symbol`, `wordmark`, `horizontal`, `stacked`, `tile`      |
-| `--color`      | `light` and `dark` (the logo on a light or a dark surface), or one color: `blue` (`#003B82`), `black`, `white` |
-| `--background` | `transparent`, `orange` (`#FF5F00`), `blue`, `black`, `white`, `night` (`#080F24`) |
+| `--color`      | `light` and `dark` (the logo on a light or a dark surface), or one color: `blue` (`#003B82`), `violet` (`#7C3AED`), `black`, `white` |
+| `--background` | `transparent`, `orange` (`#FF5F00`), `blue`, `violet`, `black`, `white`, `night` (`#080F24`) |
 | `--format`     | `svg`, `png`, `ico` and `icns` (the last two with `tile`)  |
 | `--size`       | PNG width, or a comma-separated list; the side of a tile   |
 | `--padding`    | Space around a lockup; defaults to its clear space on a background |
 | `--radius`     | Tile corner radius over its side (`0.225`)                 |
 | `--glyph`      | Symbol width over the tile side (`0.68`)                   |
+| `--optical`    | How far a tile's symbol is raised to look centred, from `0` to `1` (`0`) |
 | `--legacy`     | The logo until December 2026, in `blue`, `black` or `white` |
 | `--out`        | Output directory, relative to where the command runs       |
 

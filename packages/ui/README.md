@@ -119,17 +119,23 @@ preset either, `geistFontFace` from `@astrale-os/ui/fonts/geist-inline` is the p
 same for Hanken Grotesk, the typeface of the Spatial theme (~46 kB).
 
 Generated files use fixed colors, exported as `logoColors`: `light` and `dark` (the orange symbol
-with the name in ink or in white), and `blue` (`#003B82`, the brand blue), `black` and `white` in one
+with the name in ink or in white), and `blue` (`#003B82`, the brand blue), `violet`, `black` and `white` in one
 color. `logoSettings` holds the settings the logo is drawn from. The package ships the icons an application serves
 itself under `@astrale-os/ui/brand/icons/`, so a new release updates them everywhere. Copy them at
 build time and serve them from the application's own origin: browsers look for `/favicon.ico` there,
 and MCP clients only trust icons from the server's origin.
+
+Production is orange and development is violet (`brandColors.violet`, `#7C3AED`): an application serves
+`tile-orange/` in production and `tile-violet/` in development, so a tab or an app list says which one it
+is. Only the icon changes. Buttons, themes and content keep their colors, so development still shows
+what production will.
 
 | Folder        | Icon                                       | For                         |
 | ------------- | ------------------------------------------ | --------------------------- |
 | `tile-blue/`  | The white symbol on the brand blue         | One-color surfaces          |
 | `tile-black/` | The white symbol on black                  | The back-office             |
 | `tile-orange/` | The white symbol on safety orange, with a smaller disc | Browser tabs, home screens and PWAs of the Astrale apps |
+| `tile-violet/` | The same tile on violet | An application running in development |
 | `tile-night/` | The orange symbol on the navy of the dark site | Systems that tile every icon on a dark ground |
 | `symbol-orange/` | The orange symbol, transparent background | Light and dark surfaces alike |
 | `symbol-blue/`  | The blue symbol, transparent background  | Light surfaces of a client  |

@@ -68,11 +68,13 @@ export const LEGACY_WORDMARK_PATH =
 
 /**
  * The solid colors of the brand. `orange` is the safety orange of the symbol, and `blue` the brand
- * blue; both are fixed apart from any theme.
+ * blue; both are fixed apart from any theme. `violet` marks what runs in development, where production
+ * is orange: the icon of a development app, never a button or a theme.
  */
 export const brandColors = {
   orange: '#FF5F00',
   blue: '#003B82',
+  violet: '#7C3AED',
   black: '#000000',
   white: '#FFFFFF',
 } as const
@@ -93,6 +95,7 @@ export const logoColors = {
   light: { symbol: brandColors.orange, name: '#14171D' },
   dark: { symbol: brandColors.orange, name: brandColors.white },
   blue: { symbol: brandColors.blue, name: brandColors.blue },
+  violet: { symbol: brandColors.violet, name: brandColors.violet },
   black: { symbol: brandColors.black, name: brandColors.black },
   white: { symbol: brandColors.white, name: brandColors.white },
 } as const satisfies Record<string, { symbol: string; name: string }>
@@ -330,13 +333,14 @@ export function tileSvg({
 /**
  * Why a logo cannot sit on a background, or null when it can. Blue and black are too close to read
  * on each other (2:1), and so is the orange symbol on the brand blue: the logo goes in white there.
- * On an orange tile, solid or gradient, only white reads.
+ * On an orange tile, solid or gradient, and on a violet one, only white reads.
  */
 export function contrastProblem(color: LogoColor, background: TileBackground): string | null {
   if (background === 'transparent') return null
-  const needsWhite = color === 'light' || color === 'blue' || color === 'black'
+  const needsWhite =
+    color === 'light' || color === 'blue' || color === 'violet' || color === 'black'
   const readable =
-    background === 'orange' || background === 'gradient'
+    background === 'orange' || background === 'gradient' || background === 'violet'
       ? color === 'white'
       : needsWhite
         ? background === 'white'
