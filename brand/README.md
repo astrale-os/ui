@@ -25,14 +25,13 @@ development build (`tile-violet/`), and the logo of a development app registered
 such as a GitHub App. It applies to icons only, never to buttons, themes or content. It is an internal
 mark, so brand.astrale.ai does not publish it.
 
-The logos of the GitHub Apps, for production and for development, draw the symbol at 87.5% of a
-white square and raise it halfway to its ring. In its list of apps GitHub shows the logo at about half the
-width of a white circle, so a margin in the file adds to that one and the symbol looks small. Elsewhere
-the logo fills a square or a circle, where 87.5% still clears the edge.
+The logos of the GitHub Apps are the white symbol on a square of the color, at 96% of its width. GitHub
+sets the logo in the middle of a circle, at 30px of its 56, and fills the rest with the app's "Badge
+background color": give it the same color (`FF5F00`, or `7C3AED` in development), or the square shows.
 
 ```bash
-pnpm brand --lockup tile --color light --background white --radius 0 --glyph 0.875 --optical 0.5 --format png --size 1024
-pnpm brand --lockup tile --color violet --background white --radius 0 --glyph 0.875 --optical 0.5 --format png --size 1024
+pnpm brand --lockup tile --color white --background orange --radius 0 --glyph 0.96 --optical 0.5 --format png --size 1024
+pnpm brand --lockup tile --color white --background violet --radius 0 --glyph 0.96 --optical 0.5 --format png --size 1024
 ```
 
 The symbol is a nut in a 100-unit square centred on (50, 50); its outside edge has not changed. The
