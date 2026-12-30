@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
@@ -34,6 +34,7 @@ import {
   type FinderChoice,
   type FinderMemoryGraph,
   type FinderOptions,
+  type FinderPage,
   type FinderRule,
   type FinderSource,
 } from './index.js'
@@ -146,6 +147,7 @@ function Layout() {
         <FinderHeader>{(column) => <FinderColumnHeader column={column} />}</FinderHeader>
         <FinderRows
           idle="Pick a Class"
+          loading="Loading Nodes"
           empty="No Nodes you can read match these filters"
           error={(retry) => <button onClick={retry}>Retry Nodes</button>}
         >
@@ -227,6 +229,68 @@ const rowNames = () =>
     .map((row) => within(row).getAllByRole('gridcell')[0]!.textContent)
 
 describe('Finder', () => {
+  test('empty pages keep loading until a row or the end', async () => {
+    const source = createMemoryFinderSource(graph)
+    const last = Promise.withResolvers<FinderPage>()
+    const nodes = vi.fn<FinderSource['nodes']>(async ({ after }) =>
+      after === undefined ? { nodes: [], next: '1' } : last.promise,
+    )
+    const { user } = renderFinder({ source: { ...source, nodes } })
+    const slot = (name: string) => table().querySelector(`[data-slot="finder-${name}"]`)
+    await user.click(await within(domains()).findByRole('option', { name: 'Product' }))
+    await user.click(await within(classes()).findByRole('option', { name: 'Area' }))
+    const seen = vi.fn()
+    const observer = new MutationObserver(() => slot('empty') && seen())
+    observer.observe(table(), { childList: true, subtree: true })
+    await waitFor(() => expect(nodes).toHaveBeenCalledTimes(2))
+    expect(slot('loading')).not.toBeNull()
+    expect(slot('empty')).toBeNull()
+    await act(async () => last.resolve({ nodes: [graph.nodes[2]!] }))
+    await waitFor(() => expect(rowNames()).toEqual(['Intents']))
+    observer.disconnect()
+    expect(seen).not.toHaveBeenCalled()
+
+    nodes.mockImplementation(async ({ after }) => ({
+      nodes: [],
+      ...(after === undefined ? { next: '1' } : {}),
+    }))
+    await user.click(screen.getByRole('button', { name: 'Name' }))
+    await waitFor(() => expect(slot('empty')).not.toBeNull())
+  })
+
+  test('reading ahead passes empty pages', async () => {
+    const source = createMemoryFinderSource(graph)
+    const pages: Record<string, FinderPage> = {
+      first: { nodes: [graph.nodes[2]!], next: 'gap' },
+      gap: { nodes: [], next: 'last' },
+      last: { nodes: [graph.nodes[3]!] },
+    }
+    const { user } = renderFinder({
+      source: { ...source, nodes: async ({ after = 'first' }) => pages[after]! },
+    })
+    await user.click(await within(domains()).findByRole('option', { name: 'Product' }))
+    await user.click(await within(classes()).findByRole('option', { name: 'Area' }))
+    await waitFor(() => expect(rowNames()).toEqual(['Intents']))
+    fireEvent.scroll(table())
+    await waitFor(() => expect(rowNames()).toEqual(['Intents', 'Access']))
+  })
+
+  test('a new range stops the reading of empty pages', async () => {
+    const source = createMemoryFinderSource(graph)
+    const first = Promise.withResolvers<FinderPage>()
+    const nodes = vi.fn<FinderSource['nodes']>(async ({ classes: [key] }) =>
+      key === 'product:class.Area' ? first.promise : { nodes: [graph.nodes[0]!] },
+    )
+    const { user } = renderFinder({ source: { ...source, nodes } })
+    await user.click(await within(domains()).findByRole('option', { name: 'Product' }))
+    await user.click(await within(classes()).findByRole('option', { name: 'Area' }))
+    await user.click(within(classes()).getByRole('option', { name: 'Product' }))
+    await waitFor(() => expect(rowNames()).toEqual(['Shell']))
+    const calls = nodes.mock.calls.length
+    await act(async () => first.resolve({ nodes: [], next: '1' }))
+    expect(nodes).toHaveBeenCalledTimes(calls)
+  })
+
   test('browses Domains › Classes › Nodes, the name first and ascending', async () => {
     const { user } = renderFinder({ maximum: 8 })
     await user.click(await within(domains()).findByRole('option', { name: 'Product' }))

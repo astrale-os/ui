@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
@@ -14,6 +14,7 @@ import {
   type IdentityFinderOptions,
   type IdentityFinderSource,
   type IdentityMemoryDirectory,
+  type IdentityPage,
 } from './index.js'
 
 afterEach(cleanup)
@@ -114,6 +115,29 @@ const options = () =>
     .map((option) => option.textContent)
 
 describe('identity finder', () => {
+  test.each([1, 2])('empty pages keep loading until a row, with %i kinds', async (count) => {
+    const source = createMemoryIdentitySource(directory)
+    const last = Promise.withResolvers<IdentityPage>()
+    const identities = vi.fn<IdentityFinderSource['identities']>(async ({ after }) =>
+      after === undefined ? { identities: [], next: '1' } : last.promise,
+    )
+    function Searching() {
+      return <p>{useIdentityFinder().searching ? 'searching' : 'settled'}</p>
+    }
+    render(
+      <IdentityFinder
+        source={{ ...source, kinds: async () => directory.kinds.slice(1, 1 + count), identities }}
+      >
+        <Searching />
+        <Rows />
+      </IdentityFinder>,
+    )
+    await waitFor(() => expect(identities).toHaveBeenCalledTimes(2 * count))
+    expect(screen.getByText('searching')).toBeInTheDocument()
+    await act(async () => last.resolve({ identities: [directory.identities[0]!] }))
+    await waitFor(() => expect(options()).toContain('Ada Lovelace'))
+  })
+
   test('lists every kind together, a few each, people first, with a row to open a fuller kind', async () => {
     renderFinder()
     await waitFor(() =>
