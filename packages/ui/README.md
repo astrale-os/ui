@@ -137,7 +137,6 @@ what production will.
 | `tile-orange/` | The white symbol on safety orange, with a smaller disc | Browser tabs, home screens and PWAs of the Astrale apps |
 | `tile-violet/` | The same tile on violet | An application running in development |
 | `tile-night/` | The orange symbol on the navy of the dark site | Systems that tile every icon on a dark ground |
-| `tile-white/` | The orange symbol on white | Systems that tile every icon on a light ground |
 | `symbol-orange/` | The orange symbol, transparent background | Light and dark surfaces alike |
 | `symbol-blue/`  | The blue symbol, transparent background  | Light surfaces of a client  |
 | `symbol-white/` | The white symbol, transparent background | Dark surfaces of a client   |

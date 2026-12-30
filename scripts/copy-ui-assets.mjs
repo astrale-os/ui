@@ -22,8 +22,9 @@ await cp(new URL('src/theme/fonts/', root), new URL('fonts/', dist), {
   filter: (source) => !sourceOnly.test(source),
 })
 // The brand icon set (`pnpm brand:build`), without its manifest, which only `brand:check` reads, nor the
-// macOS icon of the white tile: only the desktop app draws it, which takes it from this repository.
-const unpublished = ['manifest.json', 'tile-white/icon.icns', 'tile-white/icon.png']
+// white tile: the desktop app alone uses it, from this repository, and it would take the package over
+// its size limit.
+const unpublished = ['icons/manifest.json', 'icons/tile-white']
 await cp(new URL('src/brand/icons/', root), new URL('brand/icons/', dist), {
   recursive: true,
   filter: (source) => !unpublished.some((file) => source.endsWith(file)),

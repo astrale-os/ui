@@ -17,7 +17,7 @@ import { ICNS_TYPES, icns, ico, png } from './raster.mjs'
  *   an internal mark, so brand.astrale.ai does not publish it (`packageOnly`).
  * - `tile-night/`: the orange symbol on the navy of the dark site.
  * - `tile-white/`: the orange symbol on white. Its macOS icon is the desktop app's, with a larger
- *   symbol and a hairline edge (`MACOS_WHITE`).
+ *   symbol and a hairline edge (`MACOS_WHITE`). The package leaves this tile out, for its size.
  * - `tile-gradient/`: the white symbol on the traditional orange gradient. A gradient compresses badly as PNG, so this
  *   tile is published on brand.astrale.ai only (`siteOnly`): in the package it would take it over its
  *   size limit.
