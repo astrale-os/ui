@@ -137,14 +137,15 @@ what production will.
 | `tile-orange/` | The white symbol on safety orange, with a smaller disc | Browser tabs, home screens and PWAs of the Astrale apps |
 | `tile-violet/` | The same tile on violet | An application running in development |
 | `tile-night/` | The orange symbol on the navy of the dark site | Systems that tile every icon on a dark ground |
+| `tile-white/` | The orange symbol on white | Systems that tile every icon on a light ground |
 | `symbol-orange/` | The orange symbol, transparent background | Light and dark surfaces alike |
 | `symbol-blue/`  | The blue symbol, transparent background  | Light surfaces of a client  |
 | `symbol-white/` | The white symbol, transparent background | Dark surfaces of a client   |
 
 Each tile folder holds `favicon.svg`, `favicon.ico` (16, 32, 48), `favicon-{16,32,48,96,192,512}.png`
 and `apple-touch-icon.png` (180, full bleed); `tile-blue/` adds the macOS app icon,
-`icon.icns` and its 1024px `icon.png`. The desktop app's macOS icon, the white symbol on the traditional orange gradient,
-is on [brand.astrale.ai](https://brand.astrale.ai) (`tile-gradient/`): too heavy for the package. The orange tile draws
+`icon.icns` and its 1024px `icon.png`. The desktop app's macOS icon, the orange symbol on white,
+is on [brand.astrale.ai](https://brand.astrale.ai) (`tile-white/`), not in the package. The orange tile draws
 the disc inside the symbol smaller (`logoSettings.symbol.faviconDisc`), so its ring still reads on a 16px tab. The symbol
 folders hold `favicon.svg` and `favicon-{16,32,48,96,192,512}.png` only (`symbol-orange/` has a `favicon.ico` too).
 The blue and white ones are for a client that draws the icon on its own surface and picks one per

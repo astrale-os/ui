@@ -22,8 +22,8 @@ export const logoSettings = {
   /** Thickness taken off every edge of the name's letters, in units of the horizontal lockup. */
   name: { trim: 0.7, scale: 0.690094 },
   /**
-   * The traditional orange, a gradient from the top left corner to the bottom right one: the tile of
-   * the macOS app icon. The logo itself is drawn in `brandColors.orange`.
+   * The traditional orange, a gradient from the top left corner to the bottom right one: the
+   * gradient tile. The logo itself is drawn in `brandColors.orange`.
    */
   gradient: [
     { offset: 0, color: '#F7A456' },
@@ -281,6 +281,11 @@ export interface TileOptions {
    * centring its bounds leaves it looking low on a large tile. Defaults to 0.
    */
   readonly optical?: number
+  /**
+   * The color of a hairline just inside the tile's edge, a 206th of its side: 4px on the macOS icon.
+   * A white tile needs one to show on a white window. Defaults to none.
+   */
+  readonly edge?: string
   /** Draws the symbol with its smaller favicon disc (`logoSettings.symbol.faviconDisc`). */
   readonly favicon?: boolean
   /** Draws the symbol as it was until December 2026. Defaults to false. */
@@ -301,6 +306,7 @@ export function tileSvg({
   glyph,
   inset = 0,
   optical = 0,
+  edge,
   favicon = false,
   legacy = false,
   gradient = false,
@@ -318,10 +324,16 @@ export function tileSvg({
       : background === 'gradient'
         ? `${gradientDefinition}<rect x="${round(inset)}" y="${round(inset)}" width="${round(side)}" height="${round(side)}"${corner} fill="url(#${GRADIENT_ID})"/>`
         : `<rect x="${round(inset)}" y="${round(inset)}" width="${round(side)}" height="${round(side)}"${corner} fill="${backgroundColors[background]}"/>`
+  const hairline = side / 206
+  const outline =
+    edge === undefined
+      ? ''
+      : `<rect x="${round(inset + hairline / 2)}" y="${round(inset + hairline / 2)}" width="${round(side - hairline)}" height="${round(side - hairline)}"${radius > 0 ? ` rx="${round(side * radius - hairline / 2)}"` : ''} fill="none" stroke="${edge}" stroke-width="${round(hairline)}"/>`
   return svgDocument(
     size,
     size,
     surface +
+      outline +
       drawPart('symbol', color, `translate(${round(x)} ${round(y)}) scale(${round(scale, 4)})`, {
         legacy,
         favicon,

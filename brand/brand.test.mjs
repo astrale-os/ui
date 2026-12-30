@@ -186,6 +186,10 @@ test('the current set adds the orange and gradient tiles, and keeps the blue and
   assert.ok(!now.has('tile-gradient/icon.icns'))
   assert.ok(inputs(iconSet({ site: true })).has('tile-gradient/icon.icns'))
   assert.ok(!now.has('tile-night/icon.icns'))
+  // The desktop app's icon: the safety orange on white, with an edge that shows on a white window.
+  assert.match(now.get('tile-white/icon.png'), /fill="#FFFFFF"\/><rect [^>]*stroke="#DFE0E5"/u)
+  assert.match(now.get('tile-white/icon.png'), /<path fill="#FF5F00"/u)
+  assert.doesNotMatch(now.get('tile-white/favicon.svg'), /stroke/u)
   assert.ok(!now.has('symbol-gradient/favicon.svg'))
 })
 
