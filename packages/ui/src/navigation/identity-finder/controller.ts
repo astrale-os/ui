@@ -11,6 +11,8 @@ import type {
   IdentityPage,
 } from './source.js'
 
+import { readPage } from '../finder/page.js'
+
 export interface IdentityFinderOptions {
   /** What the finder reads: the host's Identities, read as the user. */
   source: IdentityFinderSource
@@ -170,6 +172,17 @@ function useDebounced(value: string, delay: number): string {
   return debounced
 }
 
+function readIdentities(
+  source: IdentityFinderSource,
+  input: Parameters<IdentityFinderSource['identities']>[0],
+) {
+  return readPage(
+    (page) => source.identities(page),
+    input,
+    (page) => page.identities,
+  )
+}
+
 export function useIdentityFinderController(
   options: IdentityFinderOptions,
 ): IdentityFinderController {
@@ -257,29 +270,26 @@ export function useIdentityFinderController(
         current.map((section) => (section.kind.key === key ? { ...section, ...next } : section)),
       )
     for (const each of kinds.list) {
-      source
-        .identities({
-          kinds: [each.key],
-          text: query,
-          ...(within === undefined ? {} : { within }),
-          size: sectionSize,
-          signal: reading.signal,
-        })
-        .then(
-          (page) => {
-            if (aborted(reading.signal)) return
-            settle(each.key, {
-              status: 'ready',
-              identities: page.identities,
-              more: page.next !== undefined,
-              answered: sectionsKey,
-            })
-          },
-          () => {
-            if (!aborted(reading.signal))
-              settle(each.key, { status: 'error', answered: sectionsKey })
-          },
-        )
+      readIdentities(source, {
+        kinds: [each.key],
+        text: query,
+        ...(within === undefined ? {} : { within }),
+        size: sectionSize,
+        signal: reading.signal,
+      }).then(
+        (page) => {
+          if (aborted(reading.signal)) return
+          settle(each.key, {
+            status: 'ready',
+            identities: page.identities,
+            more: page.next !== undefined,
+            answered: sectionsKey,
+          })
+        },
+        () => {
+          if (!aborted(reading.signal)) settle(each.key, { status: 'error', answered: sectionsKey })
+        },
+      )
     }
     return () => reading.abort()
     // `sectionsKey` stands for the text and the opened Identity.
@@ -309,32 +319,30 @@ export function useIdentityFinderController(
       loadingMore: false,
       moreFailed: false,
     }))
-    source
-      .identities({
-        kinds: listKindsKey === '' ? [] : listKindsKey.split('\n'),
-        text: query,
-        ...(within === undefined ? {} : { within }),
-        size: pageSize,
-        signal: controller.signal,
-      })
-      .then(
-        (page: IdentityPage) => {
-          if (aborted(controller.signal)) return
-          setList({
-            status: 'ready',
-            identities: page.identities,
-            more: page.next !== undefined,
-            ...(page.next === undefined ? {} : { next: page.next }),
-            loadingMore: false,
-            moreFailed: false,
-            answered: listKey,
-          })
-        },
-        () => {
-          if (!aborted(controller.signal))
-            setList((current) => ({ ...current, status: 'error', more: false, answered: listKey }))
-        },
-      )
+    readIdentities(source, {
+      kinds: listKindsKey === '' ? [] : listKindsKey.split('\n'),
+      text: query,
+      ...(within === undefined ? {} : { within }),
+      size: pageSize,
+      signal: controller.signal,
+    }).then(
+      (page: IdentityPage) => {
+        if (aborted(controller.signal)) return
+        setList({
+          status: 'ready',
+          identities: page.identities,
+          more: page.next !== undefined,
+          ...(page.next === undefined ? {} : { next: page.next }),
+          loadingMore: false,
+          moreFailed: false,
+          answered: listKey,
+        })
+      },
+      () => {
+        if (!aborted(controller.signal))
+          setList((current) => ({ ...current, status: 'error', more: false, answered: listKey }))
+      },
+    )
     return () => controller.abort()
     // `listKey` stands for the kinds, the text and the opened Identity.
   }, [view, kinds.status, source, listKey, pageSize, attempt])
@@ -345,38 +353,36 @@ export function useIdentityFinderController(
     if (list.status !== 'ready' || list.next === undefined || list.loadingMore) return
     const after = list.next
     setList((current) => ({ ...current, loadingMore: true, moreFailed: false }))
-    source
-      .identities({
-        kinds: listKinds,
-        text: query,
-        ...(within === undefined ? {} : { within }),
-        after,
-        size: pageSize,
-        signal: read.controller.signal,
-      })
-      .then(
-        (page) => {
-          if (aborted(read.controller.signal)) return
-          setList((current) => {
-            const seen = new Set(current.identities.map((identity) => identity.id))
-            const { next: _previous, ...rest } = current
-            return {
-              ...rest,
-              identities: [
-                ...current.identities,
-                ...page.identities.filter((identity) => !seen.has(identity.id)),
-              ],
-              more: page.next !== undefined,
-              ...(page.next === undefined ? {} : { next: page.next }),
-              loadingMore: false,
-            }
-          })
-        },
-        () => {
-          if (!aborted(read.controller.signal))
-            setList((current) => ({ ...current, loadingMore: false, moreFailed: true }))
-        },
-      )
+    readIdentities(source, {
+      kinds: listKinds,
+      text: query,
+      ...(within === undefined ? {} : { within }),
+      after,
+      size: pageSize,
+      signal: read.controller.signal,
+    }).then(
+      (page) => {
+        if (aborted(read.controller.signal)) return
+        setList((current) => {
+          const seen = new Set(current.identities.map((identity) => identity.id))
+          const { next: _previous, ...rest } = current
+          return {
+            ...rest,
+            identities: [
+              ...current.identities,
+              ...page.identities.filter((identity) => !seen.has(identity.id)),
+            ],
+            more: page.next !== undefined,
+            ...(page.next === undefined ? {} : { next: page.next }),
+            loadingMore: false,
+          }
+        })
+      },
+      () => {
+        if (!aborted(read.controller.signal))
+          setList((current) => ({ ...current, loadingMore: false, moreFailed: true }))
+      },
+    )
   }, [list, listKey, listKinds, pageSize, query, source, within])
 
   // ── Choices ──

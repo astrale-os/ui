@@ -1,5 +1,6 @@
 import * as React from 'react'
 
+import { readPage } from './page.js'
 import { draftFor, ruleOf, type FinderRuleDraft } from './rules.js'
 import {
   FINDER_ACCEPTED,
@@ -320,6 +321,14 @@ const LOADING_NODES: NodesState = Object.freeze({
   loadingMore: false,
 })
 
+function readNodes(source: FinderSource, input: Parameters<FinderSource['nodes']>[0]) {
+  return readPage(
+    (page) => source.nodes(page),
+    input,
+    (page) => page.nodes,
+  )
+}
+
 let ruleSequence = 0
 
 export function useFinderController(options: FinderOptions): FinderController {
@@ -635,39 +644,37 @@ export function useFinderController(options: FinderOptions): FinderController {
       items: previous.status === 'idle' || previous.scope !== scope ? [] : previous.items,
       loadingMore: false,
     }))
-    source
-      .nodes({
-        classes,
-        rules: activeRules,
-        order: activeOrder ? [activeOrder] : [],
-        size: pageSize,
-        signal: controller.signal,
-      })
-      .then(
-        (page) => {
-          if (controller.signal.aborted) return
+    readNodes(source, {
+      classes,
+      rules: activeRules,
+      order: activeOrder ? [activeOrder] : [],
+      size: pageSize,
+      signal: controller.signal,
+    }).then(
+      (page) => {
+        if (controller.signal.aborted) return
+        setNodes({
+          scope,
+          key: rangeKey,
+          status: 'ready',
+          items: page.nodes,
+          ...(page.next === undefined ? {} : { next: page.next }),
+          loadingMore: false,
+        })
+      },
+      (error: unknown) => {
+        if (!controller.signal.aborted) {
           setNodes({
             scope,
             key: rangeKey,
-            status: 'ready',
-            items: page.nodes,
-            ...(page.next === undefined ? {} : { next: page.next }),
+            status: 'error',
+            items: [],
+            error,
             loadingMore: false,
           })
-        },
-        (error: unknown) => {
-          if (!controller.signal.aborted) {
-            setNodes({
-              scope,
-              key: rangeKey,
-              status: 'error',
-              items: [],
-              error,
-              loadingMore: false,
-            })
-          }
-        },
-      )
+        }
+      },
+    )
     return () => controller.abort()
     // `range.current` is read for this key only.
   }, [rangeKey, nodesAttempt, source, scope, pageSize, selectedClasses.length])
@@ -688,37 +695,35 @@ export function useFinderController(options: FinderOptions): FinderController {
       const { moreError: _moreError, ...rest } = latest
       return { ...rest, loadingMore: true }
     })
-    source
-      .nodes({
-        classes,
-        rules: activeRules,
-        order: activeOrder ? [activeOrder] : [],
-        after,
-        size: pageSize,
-        signal: controller.signal,
-      })
-      .then(
-        (page) => {
-          if (controller.signal.aborted) return
-          setNodes((latest) => {
-            if (latest.key !== key) return latest
-            const seen = new Set(latest.items.map((node) => node.id))
-            const { next: _next, moreError: _error, ...rest } = latest
-            return {
-              ...rest,
-              items: [...latest.items, ...page.nodes.filter((node) => !seen.has(node.id))],
-              ...(page.next === undefined ? {} : { next: page.next }),
-              loadingMore: false,
-            }
-          })
-        },
-        (error: unknown) => {
-          if (controller.signal.aborted) return
-          setNodes((latest) =>
-            latest.key === key ? { ...latest, loadingMore: false, moreError: error } : latest,
-          )
-        },
-      )
+    readNodes(source, {
+      classes,
+      rules: activeRules,
+      order: activeOrder ? [activeOrder] : [],
+      after,
+      size: pageSize,
+      signal: controller.signal,
+    }).then(
+      (page) => {
+        if (controller.signal.aborted) return
+        setNodes((latest) => {
+          if (latest.key !== key) return latest
+          const seen = new Set(latest.items.map((node) => node.id))
+          const { next: _next, moreError: _error, ...rest } = latest
+          return {
+            ...rest,
+            items: [...latest.items, ...page.nodes.filter((node) => !seen.has(node.id))],
+            ...(page.next === undefined ? {} : { next: page.next }),
+            loadingMore: false,
+          }
+        })
+      },
+      (error: unknown) => {
+        if (controller.signal.aborted) return
+        setNodes((latest) =>
+          latest.key === key ? { ...latest, loadingMore: false, moreError: error } : latest,
+        )
+      },
+    )
   }, [source, pageSize])
 
   const countRead = useRead(
