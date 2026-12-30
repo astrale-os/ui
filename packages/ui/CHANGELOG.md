@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-beta.61](https://github.com/astrale-os/ui/compare/v1.0.0-beta.60...v1.0.0-beta.61) (2026-12-30)
+
+
+### Bug Fixes
+
+* **finder:** read on past empty pages ([#299](https://github.com/astrale-os/ui/issues/299)) ([e9347c6](https://github.com/astrale-os/ui/commit/e9347c637d40144fcc85ac91b850af265c4c3fb9))
+
 ## [1.0.0-beta.60](https://github.com/astrale-os/ui/compare/v1.0.0-beta.59...v1.0.0-beta.60) (2026-12-29)
 
 
