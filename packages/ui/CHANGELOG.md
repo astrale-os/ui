@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-beta.62](https://github.com/astrale-os/ui/compare/v1.0.0-beta.61...v1.0.0-beta.62) (2026-12-31)
+
+
+### Features
+
+* **brand:** add the white tile, the desktop app's icon ([#298](https://github.com/astrale-os/ui/issues/298)) ([e0a7a1e](https://github.com/astrale-os/ui/commit/e0a7a1eaae7f4805d9cf9cf22f3d25cefb786688))
+
 ## [1.0.0-beta.61](https://github.com/astrale-os/ui/compare/v1.0.0-beta.60...v1.0.0-beta.61) (2026-12-30)
 
 
