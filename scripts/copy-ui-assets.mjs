@@ -22,9 +22,9 @@ await cp(new URL('src/theme/fonts/', root), new URL('fonts/', dist), {
   filter: (source) => !sourceOnly.test(source),
 })
 // The brand icon set (`pnpm brand:build`), without its manifest, which only `brand:check` reads, nor the
-// macOS icon of the night tile: its gradient weighs 260 kB, half the size limit of the package. An
-// application that needs it takes it from brand.astrale.ai or from this repository.
-const unpublished = ['manifest.json', 'tile-night/icon.icns', 'tile-night/icon.png']
+// white tile: the desktop app alone uses it, from this repository, and it would take the package over
+// its size limit.
+const unpublished = ['icons/manifest.json', 'icons/tile-white']
 await cp(new URL('src/brand/icons/', root), new URL('brand/icons/', dist), {
   recursive: true,
   filter: (source) => !unpublished.some((file) => source.endsWith(file)),

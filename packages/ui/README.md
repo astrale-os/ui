@@ -143,8 +143,8 @@ what production will.
 
 Each tile folder holds `favicon.svg`, `favicon.ico` (16, 32, 48), `favicon-{16,32,48,96,192,512}.png`
 and `apple-touch-icon.png` (180, full bleed); `tile-blue/` adds the macOS app icon,
-`icon.icns` and its 1024px `icon.png`. The desktop app's macOS icon, the white symbol on the traditional orange gradient,
-is on [brand.astrale.ai](https://brand.astrale.ai) (`tile-gradient/`): too heavy for the package. The orange tile draws
+`icon.icns` and its 1024px `icon.png`. The desktop app's macOS icon, the orange symbol on white,
+is on [brand.astrale.ai](https://brand.astrale.ai) (`tile-white/`), not in the package. The orange tile draws
 the disc inside the symbol smaller (`logoSettings.symbol.faviconDisc`), so its ring still reads on a 16px tab. The symbol
 folders hold `favicon.svg` and `favicon-{16,32,48,96,192,512}.png` only (`symbol-orange/` has a `favicon.ico` too).
 The blue and white ones are for a client that draws the icon on its own surface and picks one per

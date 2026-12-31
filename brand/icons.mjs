@@ -16,8 +16,9 @@ import { ICNS_TYPES, icns, ico, png } from './raster.mjs'
  * - `tile-violet/`: the same tile on violet, the icon of an application running in development. It is
  *   an internal mark, so brand.astrale.ai does not publish it (`packageOnly`).
  * - `tile-night/`: the orange symbol on the navy of the dark site.
- * - `tile-gradient/`: the white symbol on the traditional orange gradient. Its macOS icon is the
- *   desktop app's, with a larger symbol (`MACOS_NIGHT`). A gradient compresses badly as PNG, so this
+ * - `tile-white/`: the orange symbol on white. Its macOS icon is the desktop app's, with a larger
+ *   symbol and a hairline edge (`MACOS_WHITE`). The package leaves this tile out, for its size.
+ * - `tile-gradient/`: the white symbol on the traditional orange gradient. A gradient compresses badly as PNG, so this
  *   tile is published on brand.astrale.ai only (`siteOnly`): in the package it would take it over its
  *   size limit.
  */
@@ -29,11 +30,13 @@ const TOUCH = { radius: 0, glyph: 0.6 }
 /** The macOS app icon: an 824px tile on Apple's 1024px grid. */
 const MACOS = { radius: 0.225, glyph: 0.6, inset: 100 }
 /**
- * The desktop app's macOS icon, on the gradient tile: the symbol fills 74% of the tile, as the marks of
+ * The macOS icon of the gradient tile, and of the night one before the safety orange: the symbol fills 74% of the tile, as the marks of
  * the apps beside it in the Dock do, and is raised halfway to its ring so it looks centred. It was
  * drawn as `MACOS` until December 2026.
  */
 const MACOS_NIGHT = { ...MACOS, glyph: 0.74, optical: 0.5 }
+/** The desktop app's macOS icon, on the white tile: the same, with an edge that shows on white. */
+const MACOS_WHITE = { ...MACOS_NIGHT, edge: '#DFE0E5' }
 
 const FAVICON_SIDES = [16, 32, 48, 96, 192, 512]
 
@@ -59,6 +62,7 @@ const tiles = [
     packageOnly: true,
   },
   { folder: 'tile-night', color: 'dark', background: 'night', macos: null },
+  { folder: 'tile-white', color: 'light', background: 'white', macos: MACOS_WHITE },
   {
     folder: 'tile-gradient',
     color: 'white',

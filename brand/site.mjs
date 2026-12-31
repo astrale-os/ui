@@ -253,7 +253,7 @@ code{font-size:.85em}
 <h2>Usage</h2>
 <ul>
 <li>The logo has an orange symbol. Use the <code>light</code> files on light backgrounds (name in <code>${logoColors.light.name}</code>) and the <code>dark</code> files on dark ones (name in white). The symbol alone, <code>orange</code>, goes on both.</li>
-<li>The orange is safety orange, <code>${brandColors.orange}</code>. The traditional gradient, ${logoSettings.gradient.map((stop) => `<code>${stop.color}</code>`).join(', ')}, is kept for the tile of the desktop app's icon.</li>
+<li>The orange is safety orange, <code>${brandColors.orange}</code>. The traditional gradient, ${logoSettings.gradient.map((stop) => `<code>${stop.color}</code>`).join(', ')}, is kept for the gradient tile.</li>
 <li>Where the orange does not hold (one-color print, photos, the brand blue), use one color: blue <code>${brandColors.blue}</code> or black on light backgrounds, white on dark ones and on photos.</li>
 <li>Leave clear space around the logo of at least half the symbol's height. The smallest sizes are 16px high for the symbol and 80px wide for the horizontal logo.</li>
 <li>Do not stretch, recolor, outline or shadow the logo, and do not retype the name: it is outlined from Lexend Bold and thinned.</li>
@@ -265,7 +265,7 @@ ${group('stacked', 'Stacked')}
 ${group('symbol', 'Symbol')}
 ${group('wordmark', 'Name')}
 <section><h2>Social profiles</h2><p>${socialLinks}</p></section>
-<section><h2>App icons</h2><p><strong>Blue tile</strong> (Astrale apps): ${iconLinks('tile-blue')}</p><p><strong>Black tile</strong> (back-office): ${iconLinks('tile-black')}</p><p><strong>Orange tile</strong> (favicons of astrale.ai and the Astrale apps): ${iconLinks('tile-orange')}</p><p><strong>Gradient tile</strong> (the desktop app): ${iconLinks('tile-gradient')}</p><p><strong>Night tile</strong> (the orange symbol on navy): ${iconLinks('tile-night')}</p><p><strong>Orange symbol</strong> (light and dark themes, transparent): ${iconLinks('symbol-orange')}</p><p><strong>Blue symbol</strong> (light themes, transparent): ${iconLinks('symbol-blue')}</p><p><strong>White symbol</strong> (dark themes, transparent): ${iconLinks('symbol-white')}</p></section>
+<section><h2>App icons</h2><p><strong>Blue tile</strong> (Astrale apps): ${iconLinks('tile-blue')}</p><p><strong>Black tile</strong> (back-office): ${iconLinks('tile-black')}</p><p><strong>Orange tile</strong> (favicons of astrale.ai and the Astrale apps): ${iconLinks('tile-orange')}</p><p><strong>Gradient tile</strong> (the traditional orange): ${iconLinks('tile-gradient')}</p><p><strong>White tile</strong> (the desktop app): ${iconLinks('tile-white')}</p><p><strong>Night tile</strong> (the orange symbol on navy): ${iconLinks('tile-night')}</p><p><strong>Orange symbol</strong> (light and dark themes, transparent): ${iconLinks('symbol-orange')}</p><p><strong>Blue symbol</strong> (light themes, transparent): ${iconLinks('symbol-blue')}</p><p><strong>White symbol</strong> (dark themes, transparent): ${iconLinks('symbol-white')}</p></section>
 </main>
 <footer>The Astrale logo and name are trademarks of Astrale.</footer>
 </body>

@@ -189,6 +189,50 @@
       "input": "b35bc42944b52e2dc9b6b154117a3c09769bc7464ec816442a953dccc5e0f784",
       "output": "b6e2c7c2226ae33ae40b233966b876df8a6148787c9d736efd93b39065ac6071"
     },
+    "tile-white/favicon.svg": {
+      "input": "947e326badfd73c099059902e57b7289747b92242f27257d475f6862562d706a",
+      "output": "e5b7fe2c02979faf18fdaf120dbbfb54e39fdb9a2d7299c2672362e2dea720ef"
+    },
+    "tile-white/favicon-16.png": {
+      "input": "4190291c085c29317753727bb5e1411842e0b5eef0e9465879455fc0046a7069",
+      "output": "5b04c08ff1c5e4ac4e1bc63a752d00f3c69beb86827ea22561495b8077908bb4"
+    },
+    "tile-white/favicon-32.png": {
+      "input": "8967b17494dedc91ad38dfac11d19989d52ec4ddffea19de763d9aaad38adaeb",
+      "output": "c3e4d44ff5a4b737593eb72e2ce3825883678636ca74c1d694855117284989b4"
+    },
+    "tile-white/favicon-48.png": {
+      "input": "16763da3d3583cff8eac4e46338e2679ee5d4524906d481691f0ffc799319d9c",
+      "output": "455a50a164349974922751df5f72c900bbaddf3b058c264c8de3c64be1ee0142"
+    },
+    "tile-white/favicon-96.png": {
+      "input": "f89d27bfa38a7af9fa0978f164f847fd26e3f749d365b3d7d909818ff697062d",
+      "output": "220341b837abec1b0471f1007be7c59cf587ddb74774dee168bbe5d00997831c"
+    },
+    "tile-white/favicon-192.png": {
+      "input": "15a049f2a41a6ec8a219fae6f6ee5113c5ae0f2ede885c97f032e5e99887db14",
+      "output": "a5cf6c9cb4f61570174423153435827a58d46f7876b0a4ac42b473aa55006539"
+    },
+    "tile-white/favicon-512.png": {
+      "input": "1ae992aa20f84f86b56820d72540d60f82acc9154e83f1227ec5ce9bd373763c",
+      "output": "f0fe46d9c121c2c269c847e098c87f57679bdcd6415bd31dfc471abf3c23c8dd"
+    },
+    "tile-white/favicon.ico": {
+      "input": "7b114f0da6b31044dca328d50f7aaa77d75258895f63926a33cf527efab6f3e4",
+      "output": "97eee717fb263d2ed61b43ec381ed758f7c1a9d13e84963458aad3e064e69d47"
+    },
+    "tile-white/apple-touch-icon.png": {
+      "input": "14c5ab4259bd95564390c328258302034261b4a99f59b4a03f2d309cd54d6a0c",
+      "output": "79c365dc0acc367599ef3914062e4331a3c9bb17586ceaf93906dc7d5c8dfef8"
+    },
+    "tile-white/icon.png": {
+      "input": "f60bf4e81cab3205dd4928e8dc7b3e1dd47ad7f5c6fc6aec20383e07bd086d3d",
+      "output": "59ebfb675a04ec5bf6f420846b054f006a8cdcc4ed09e7848371de5fb77c7353"
+    },
+    "tile-white/icon.icns": {
+      "input": "0fcaa4fd351c353d3162548511c02b692a7ca331ca28547d82c753c5112df866",
+      "output": "8a02e3d1f1ac17aafaf2b03762eb49dcf359c458c4b5f2b50f3220ff0a4c6fb6"
+    },
     "symbol-blue/favicon.svg": {
       "input": "2b8f753d352ed6cca37ce665a891c0232936f8954142f7fdba3f072c7e15fb43",
       "output": "e4b7051d86826788a99dbe3c9c189f6fa86328fb555a6eced51919acbf2f690b"

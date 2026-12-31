@@ -14,7 +14,7 @@ This folder is repository tooling: it is not published, only what it generates i
 | `symbol.disc`   | `18`                                    | Radius of the disc in the hole, which leaves an empty ring of 8     |
 | `symbol.faviconDisc` | `16`                              | The disc of the favicons, smaller so the ring reads at 16px         |
 | `name.trim`     | `0.7`                                   | Thickness taken off every edge of the letters, in lockup units      |
-| `gradient`      | `#F7A456`, `#EA6A3A` (half), `#CC3E2A`  | The traditional orange: the tile of the desktop app's macOS icon    |
+| `gradient`      | `#F7A456`, `#EA6A3A` (half), `#CC3E2A`  | The traditional orange: the gradient tile, on brand.astrale.ai only |
 
 The symbol's color is `brandColors.orange`, safety orange `#FF5F00`.
 
@@ -81,10 +81,11 @@ as `@astrale-os/ui/brand/icons/`. `pnpm brand:check` (part of `pnpm verify`) fai
 set no longer matches the geometry, the colors or the renderer, or when a file was edited by hand.
 Change the set in `icons.mjs`, then run `pnpm brand:build` and commit the result.
 
-The macOS icons sit on Apple's 1024px grid, an 824px tile. The gradient tile's, the desktop app's icon,
+The macOS icons sit on Apple's 1024px grid, an 824px tile. The white tile's, the desktop app's icon,
 draws the symbol at 74% of the tile, as the apps beside it in the Dock draw theirs, and raises it
 halfway from the centre of its bounds to the centre of its ring (`optical: 0.5` in `tileSvg`), so it
-looks centred. The blue tile's keeps 60%.
+looks centred. A hairline just inside its edge (`edge` in `tileSvg`) keeps it visible on a white window.
+The gradient tile's is drawn the same, without the hairline. The blue tile's keeps 60%.
 
 PNG rendering uses `@resvg/resvg-js`; ICO and ICNS files are assembled in `raster.mjs`, so the
 generator runs the same on Linux CI and macOS.
